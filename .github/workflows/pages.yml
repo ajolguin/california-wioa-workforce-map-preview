@@ -25,7 +25,7 @@ jobs:
           persist-credentials: false
       - uses: actions/configure-pages@v5
       - name: Package the static site
-        run: install -D -t _site index.html search-locations.js workforce-directory.js orientation-events.js pathways-academy-logo.png
+        run: install -D -t _site index.html directory-data.json search-locations.js workforce-directory.js orientation-events.js pathways-academy-logo.png
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

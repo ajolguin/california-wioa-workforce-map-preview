@@ -51,6 +51,11 @@
     .brand-mark:focus-visible{outline-color:var(--gold)}
     .filter-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
     .filter-row button{min-height:44px}
+    #programFilters{border:0;padding:0;margin:12px 0;min-width:0}
+    #programFilters legend{font-weight:700;font-size:.85rem;color:var(--navy)}
+    #unmappedPrograms{margin-top:20px}
+    #unmappedPrograms .center-list{margin-top:8px}
+    .pin.program,.legend-dot.program{background:#306945}
     .search-help{margin:8px 0 0;color:var(--muted);font-size:.82rem;line-height:1.4}
     .search-help:empty{display:none}
     .suggestions{margin:6px 0 0;padding:0;list-style:none}
@@ -169,6 +174,15 @@
             </select>
           </label>
         </div>
+        <fieldset id="programFilters" hidden>
+          <legend>Youth program filters</legend>
+          <div class="filter-row">
+            <label for="providerSelect">Provider<select id="providerSelect"><option value="">All providers</option></select></label>
+            <label for="categorySelect">Program category<select id="categorySelect"><option value="">All categories</option></select></label>
+            <label for="serviceSelect">Service<select id="serviceSelect"><option value="">All services</option></select></label>
+            <label for="residentialSelect">Housing<select id="residentialSelect"><option value="">All housing options</option></select></label>
+          </div>
+        </fieldset>
         <label for="countySelect">County
           <select id="countySelect"><option value="">All 58 counties</option></select>
         </label>
@@ -183,6 +197,11 @@
         <div id="empty" class="empty" hidden></div>
         <section id="centerDetails" tabindex="-1" aria-label="Selected workforce center" hidden></section>
         <div id="centerList" class="center-list"></div>
+        <section id="unmappedPrograms" aria-labelledby="unmappedTitle" hidden>
+          <h4 id="unmappedTitle">Programs without a mapped location</h4>
+          <p class="search-help">Check the service area with the provider. These programs are outside the radius calculation.</p>
+          <div id="unmappedList" class="center-list"></div>
+        </section>
         <details class="about">
           <summary>About this map and its data</summary>
           <p>American Job Centers are public one-stop access points for workforce services, including WIOA Title I Adult, Dislocated Worker, and Youth programs. Available services vary by location; contact a center before visiting.</p>
@@ -195,7 +214,7 @@
     <section class="map-wrap" aria-label="Interactive map of California workforce centers">
       <div id="map"></div>
       <p id="mapUnavailable" hidden>The map is unavailable. You can still search the directory and open center details.</p>
-      <div class="map-legend" aria-hidden="true"><strong>Center type</strong><div class="legend-row"><span class="legend-dot"></span>Comprehensive</div><div class="legend-row"><span class="legend-dot aff"></span>Affiliate</div></div>
+      <div class="map-legend" aria-hidden="true"><strong>Center type</strong><div class="legend-row"><span class="legend-dot"></span>Comprehensive</div><div class="legend-row"><span class="legend-dot aff"></span>Affiliate</div><div id="programLegend" class="legend-row" hidden><span class="legend-dot program"></span>Youth program</div></div>
     </section>
     <section class="events-view" id="orientations" aria-labelledby="events-heading" hidden>
       <div class="events-content">

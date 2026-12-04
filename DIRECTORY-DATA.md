@@ -1,0 +1,27 @@
+# Directory publishing
+
+The working preview reads `directory-data.json`. A null section uses the existing center or orientation snapshot. The preview contains no live importer or new provider records. The private master workbook stays separate from the public repository.
+
+## Publish an approved workbook export
+
+1. Review each proposed listing against its official source and clear the intended use. Add its source URL and verification date in YYYY-MM-DD format. Mark the row **Approved** only after review.
+2. Download the intended master tab as CSV. Keep CSVs, review notes, service credentials, and individual contacts outside the repository. The publisher allows only the fields defined in the Python exporter.
+3. Run the corresponding command against the current snapshot. Use multiple flags to publish the selected sections together.
+
+   ```sh
+   python3 scripts/export_directory.py --programs /path/to/approved-workbook-tab.csv --output directory-data.json
+   ```
+
+   The other flags are `--centers` and `--orientations`. Omitted sections keep their previous data. On validation failure, the existing file remains in place. Review large removals before using `--allow-large-removals`.
+4. Review the JSON diff, test the preview, and publish only that public snapshot. To roll back, restore the prior reviewed snapshot and redeploy.
+
+## Source checks before kickoff
+
+| Provider | Confirmed by the sample | Still to verify |
+| --- | --- | --- |
+| [California Conservation Corps](https://ccc.ca.gov/locations/) | The statewide locator lists addresses and separates residential and non-residential locations. The Los Angeles location page also describes its training areas. | Confirm which training is offered at each location and what reuse terms apply to a scheduled data export. |
+| [Job Corps](https://www.jobcorps.gov/explore/center-locations) | There is an official center locator and individual center pages, including campus life information for Long Beach. | Confirm active California sites, actual residence options per site, and whether there is an approved structured export. |
+| [Local Conservation Corps](https://ccc.ca.gov/collaborate/local-corps/) | The state certification page identifies certified organizations and links to them. | Verify each provider’s sites, programs, service area, and intake directly. A certified organization may operate several locations. |
+| [YouthBuild](https://youthbuild.org/contact-us/) | YouthBuild says its programs are individually operated and directs applicants to local programs. | Use the current locator and provider pages to verify local intake, eligibility, service area, and reuse rights. |
+
+Before enabling an automated job, confirm source permissions, the Pathways-owned private service identity, publication ownership, review cadence, and the alert recipient. Fetch proposed source updates into the Import Queue. A separate approved-data export should publish the public snapshot and leave staff edits intact.

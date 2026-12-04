@@ -1,7 +1,7 @@
-(() => {
+(async () => {
   // Update the listings from organizer pages. Dates and expiry are in Pacific Time.
   const checked = 'December 2, 2026';
-  const listings = [
+  const fallbackListings = [
     {
       title: 'Meet & Greet', county: 'Solano', venue: 'Vallejo Career Center · 1440 Marin Street',
       type: 'Meet & greet', date: '2026-12-03', when: '9–11 a.m. PT',
@@ -99,6 +99,11 @@
     }
   ];
 
+  const dataset = await DIRECTORY_DATA;
+  const listings = Array.isArray(dataset?.orientations)
+    ? dataset.orientations.map(item => ({...item, title:item.name, county:item.county?.replace(/ County$/, ''), url:item.sourceUrl}))
+    : fallbackListings;
+
   const filter = document.querySelector('#event-county');
   const mapFilter = document.querySelector('#countySelect');
   const mapNav = document.querySelector('#show-map');
@@ -152,7 +157,7 @@
     link.href = item.url;
     link.target = '_blank';
     link.rel = 'noopener';
-    article.append(link, textElement('p', item.type === 'Organizer calendar' ? 'Organizer calendar link' : 'Source checked ' + checked, 'event-meta'));
+    article.append(link, textElement('p', item.type === 'Organizer calendar' ? 'Organizer calendar link' : 'Source checked ' + (item.verified || checked), 'event-meta'));
     return article;
   }
 
