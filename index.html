@@ -53,6 +53,9 @@
     .filter-row button{min-height:44px}
     .search-help{margin:8px 0 0;color:var(--muted);font-size:.82rem;line-height:1.4}
     .search-help:empty{display:none}
+    .suggestions{margin:6px 0 0;padding:0;list-style:none}
+    .suggestions button{display:block;width:100%;min-height:44px;padding:8px 12px;text-align:left;background:var(--paper);color:var(--navy);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+    .suggestions li+li{margin-top:4px}
     select{padding:0 34px 0 12px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--navy) 50%),linear-gradient(135deg,var(--navy) 50%,transparent 50%);background-position:calc(100% - 17px) 18px,calc(100% - 12px) 18px;background-size:5px 5px;background-repeat:no-repeat}
     .reset{border:1px solid #95a4ba;border-radius:11px;background:var(--paper);color:var(--navy);font-weight:900;cursor:pointer}
     .results{padding:18px 24px 32px}
@@ -148,6 +151,10 @@
       <section class="controls" aria-label="Map filters">
         <label for="search">Search by city, ZIP, county, or center</label>
         <div class="search-wrap"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m16.2 16.2 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search" type="search" placeholder="e.g. Lakewood or 90712" autocomplete="off" maxlength="120" aria-describedby="searchHelp"></div>
+        <div id="searchSuggestions" hidden>
+          <p id="suggestionHeading" class="search-help">Suggested locations</p>
+          <ul class="suggestions" aria-labelledby="suggestionHeading"></ul>
+        </div>
         <p id="searchHelp" class="search-help">City and ZIP searches show nearby centers across county lines. Distances are straight-line estimates.</p>
         <div class="filter-row">
           <label for="radiusSelect">Search radius

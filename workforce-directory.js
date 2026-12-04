@@ -5,6 +5,8 @@
     const esc = value => String(value ?? '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
     const cleanCounty = name => name.replace(/ County$/, '');
     const search = document.querySelector('#search');
+    const suggestions = document.querySelector('#searchSuggestions');
+    const suggestionList = suggestions.querySelector('ul');
     const countySelect = document.querySelector('#countySelect');
     const radiusSelect = document.querySelector('#radiusSelect');
     const typeSelect = document.querySelector('#typeSelect');
@@ -38,6 +40,7 @@
       matches.push({label:name, lat, lng});
       places.set(key, matches);
     }
+    const sortedZipCodes = Object.keys(locationData.zipCodes).sort();
     const searchableCenters = CENTERS.map(center => ({
       center,
       fields: [center.name, center.city, center.zip, center.county, center.address, center.type].map(normalize)
@@ -120,6 +123,48 @@
       }
       const matches = places.get(place);
       return matches?.length === 1 ? matches[0] : null;
+    }
+
+    function oneEditApart(first, second){
+      if (Math.abs(first.length - second.length) > 1 || first === second) return false;
+      if (first.length > second.length) [first, second] = [second, first];
+      let index = 0;
+      while (index < first.length && first[index] === second[index]) index += 1;
+      if (first.length < second.length) return first.slice(index) === second.slice(index + 1);
+      return first.slice(index + 1) === second.slice(index + 1) ||
+        (first[index] === second[index + 1] && first[index + 1] === second[index] &&
+          first.slice(index + 2) === second.slice(index + 2));
+    }
+
+    function updateSuggestions(){
+      const query = placeQuery(normalize(search.value));
+      let options = [];
+      if (!browserLocation && !searchOrigin(query) && !places.has(query)) {
+        if (/^\d{3,4}$/.test(query)) {
+          options = sortedZipCodes.filter(zip => zip.startsWith(query));
+        } else if (/^\p{L}[\p{L} .'-]+$/u.test(query)) {
+          // Skip ambiguous city names, which require a ZIP to choose the right area.
+          const cities = [...places].filter(([, matches]) => matches.length === 1);
+          const prefixes = cities.filter(([name]) => name.startsWith(query));
+          const matches = prefixes.length || query.length < 5
+            ? prefixes : cities.filter(([name]) => oneEditApart(query, name));
+          options = matches.map(([, matches]) => matches[0].label);
+        }
+      }
+      suggestionList.replaceChildren(...options.slice(0, 5).map(label => {
+        const row = document.createElement('li');
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = label;
+        button.addEventListener('click', () => {
+          search.value = label;
+          search.dispatchEvent(new Event('input'));
+          search.focus();
+        });
+        row.append(button);
+        return row;
+      }));
+      suggestions.hidden = !suggestionList.children.length;
     }
 
     function distanceMiles(origin, center){
@@ -235,6 +280,7 @@
 
     countySelect.addEventListener('change', () => {
       clearBrowserLocation();
+      updateSuggestions();
       selectCounty(countySelect.value, true);
     });
     search.addEventListener('input', () => {
@@ -244,6 +290,7 @@
       }
       activeId = '';
       map?.closePopup();
+      updateSuggestions();
       renderList(true);
     });
     for (const filter of [radiusSelect, typeSelect]) {
@@ -272,6 +319,7 @@
         }
         browserLocation = {label:'your location', lat:coords.latitude, lng:coords.longitude};
         search.value = '';
+        updateSuggestions();
         activeId = '';
         locationStatus.textContent = 'Showing nearby California centers.';
         map?.closePopup();
@@ -288,6 +336,7 @@
     document.querySelector('#reset').addEventListener('click', () => {
       clearBrowserLocation();
       search.value = '';
+      updateSuggestions();
       radiusSelect.value = '25';
       typeSelect.value = '';
       selectCounty('', true);
