@@ -6,6 +6,10 @@
     const cleanCounty = name => name.replace(/ County$/, '');
     const search = document.querySelector('#search');
     const countySelect = document.querySelector('#countySelect');
+    const radiusSelect = document.querySelector('#radiusSelect');
+    const typeSelect = document.querySelector('#typeSelect');
+    const useLocation = document.querySelector('#useLocation');
+    const locationStatus = document.querySelector('#locationStatus');
     const centerList = document.querySelector('#centerList');
     const resultCount = document.querySelector('#resultCount');
     const resultsTitle = document.querySelector('#resultsTitle');
@@ -20,6 +24,24 @@
 
     let selectedCounty = '';
     let activeId = '';
+    let browserLocation = null;
+    let locationRequest = 0;
+    let visiblePins = new Set();
+    const normalize = value => String(value ?? '').normalize('NFD')
+      .replace(/\p{M}/gu, '').toLowerCase().trim().replace(/\s+/g, ' ');
+    const locationData = typeof SEARCH_LOCATIONS === 'undefined' ? {places:[], zipCodes:{}} : SEARCH_LOCATIONS;
+    const places = new Map();
+    const cityAliases = new Map([['la','los angeles'],['l.a.','los angeles'],['sf','san francisco'],['s.f.','san francisco']]);
+    for (const [name, lat, lng] of locationData.places) {
+      const key = normalize(name);
+      const matches = places.get(key) || [];
+      matches.push({label:name, lat, lng});
+      places.set(key, matches);
+    }
+    const searchableCenters = CENTERS.map(center => ({
+      center,
+      fields: [center.name, center.city, center.zip, center.county, center.address, center.type].map(normalize)
+    }));
     let map, countyLayer, markers;
     const countyLayers = new Map();
     const markerById = new Map();
@@ -61,7 +83,7 @@
           layer.on({
             mouseover: e => { if (selectedCounty !== county) e.target.setStyle({weight:2.5,fillOpacity:.38}); },
             mouseout: e => { if (selectedCounty !== county) e.target.setStyle(countyStyle(county)); },
-            click: () => selectCounty(county, true)
+            click: () => { if (!countySelect.disabled) selectCounty(county, true); }
           });
         }
       }).addTo(map);
@@ -77,32 +99,91 @@
         marker.bindTooltip(`<strong>${esc(c.name)}</strong><br>${esc(c.city)} · ${esc(c.type)}`,{direction:'top',offset:[0,-17],className:'center-tip'});
         marker.bindPopup(popupHtml(c),{maxWidth:330});
         marker.on('click', () => { activeId = c.id; centerDetails.innerHTML = popupHtml(c); renderList(); });
-        markerById.set(c.id,marker); markers.addLayer(marker);
+        markerById.set(c.id,marker);
       });
       map.addLayer(markers);
-      const selectedLayer = countyLayers.get(selectedCounty);
-      map.fitBounds(selectedLayer ? selectedLayer.getBounds() : countyLayer.getBounds(), {padding:[20,20]});
+      renderList(true);
     }
 
-    function visibleCenters(){
-      const q = search.value.trim().toLowerCase();
-      return CENTERS.filter(c => (!selectedCounty || c.county===selectedCounty) && (!q || [c.name,c.city,c.zip,c.county,c.address,c.type].some(v => String(v).toLowerCase().includes(q))));
+    function placeQuery(query){
+      const name = query.replace(/(?:,\s*|\s+)(?:ca|california)$/, '');
+      return cityAliases.get(name) || name;
     }
 
-    function renderList(){
-      const list = visibleCenters();
-      centerDetails.hidden = !list.some(center => center.id === activeId);
-      resultsTitle.textContent = selectedCounty ? `${cleanCounty(selectedCounty)} County` : (search.value.trim() ? 'Search results' : 'All California centers');
+    function searchOrigin(query){
+      if (browserLocation) return browserLocation;
+      const place = placeQuery(query);
+      const zip = /^(\d{5})(?:[-\s]\d{4})?$/.exec(place)?.[1];
+      if (zip && Object.hasOwn(locationData.zipCodes, zip)) {
+        const [lat, lng] = locationData.zipCodes[zip];
+        return {label:zip, lat, lng};
+      }
+      const matches = places.get(place);
+      return matches?.length === 1 ? matches[0] : null;
+    }
+
+    function distanceMiles(origin, center){
+      const radians = Math.PI / 180;
+      const dLat = (center.lat - origin.lat) * radians;
+      const dLng = (center.lng - origin.lng) * radians;
+      const a = Math.sin(dLat / 2) ** 2 +
+        Math.cos(origin.lat * radians) * Math.cos(center.lat * radians) * Math.sin(dLng / 2) ** 2;
+      return 3958.76 * 2 * Math.asin(Math.sqrt(Math.min(1, a)));
+    }
+
+    function visibleCenters(query, origin, radius){
+      const results = [];
+      for (const {center, fields} of searchableCenters) {
+        if (typeSelect.value && center.type !== typeSelect.value) continue;
+        if (origin) {
+          const miles = distanceMiles(origin, center);
+          if (miles <= radius) results.push({center, miles});
+        } else if ((!selectedCounty || center.county === selectedCounty) &&
+          (!query || fields.some(field => field.includes(query)))) {
+          results.push({center});
+        }
+      }
+      if (origin) results.sort((a,b) => a.miles - b.miles || a.center.name.localeCompare(b.center.name));
+      return results;
+    }
+
+    function updateMap(results, fit, origin){
+      if (!map) return;
+      const nextPins = new Set(results.map(({center}) => markerById.get(center.id)).filter(Boolean));
+      markers.removeLayers([...visiblePins].filter(marker => !nextPins.has(marker)));
+      markers.addLayers([...nextPins].filter(marker => !visiblePins.has(marker)));
+      visiblePins = nextPins;
+      if (!fit) return;
+      const county = !origin && countyLayers.get(selectedCounty);
+      const bounds = nextPins.size
+        ? markers.getBounds()
+        : county ? county.getBounds() : countyLayer.getBounds();
+      // A browser location stays in memory. Fit only to the public center coordinates.
+      map.fitBounds(bounds, {padding:[24,24], maxZoom:origin ? 11 : 9, animate:false});
+    }
+
+    function renderList(fit = false){
+      const query = normalize(search.value);
+      const origin = searchOrigin(query);
+      const radius = Number(radiusSelect.value);
+      const list = visibleCenters(query, origin, radius);
+      radiusSelect.disabled = !origin;
+      countySelect.disabled = Boolean(origin);
+      centerDetails.hidden = !list.some(({center}) => center.id === activeId);
+      resultsTitle.textContent = origin ? `Within ${radius} miles of ${origin.label}` :
+        selectedCounty ? `${cleanCounty(selectedCounty)} County` : (query ? 'Search results' : 'All California centers');
       resultCount.textContent = `${list.length} location${list.length===1?'':'s'}`;
       empty.hidden = list.length > 0;
       if (!list.length) {
-        const noCountyCenters = selectedCounty && counts[selectedCounty]===0;
-        const message = noCountyCenters
+        const noCountyCenters = !origin && selectedCounty && counts[selectedCounty]===0;
+        const message = origin
+          ? `No matching centers within ${radius} miles of ${origin.label}.`
+          : noCountyCenters
           ? `No American Job Centers are listed in ${cleanCounty(selectedCounty)} County.`
           : `No American Job Centers match “${search.value.trim()}”${selectedCounty ? ` in ${cleanCounty(selectedCounty)} County` : ''}.`;
-        const suggestion = noCountyCenters
-          ? 'Use “Reset map” to look for centers in nearby counties.'
-          : 'Try the county name or a nearby city to see more centers.';
+        const suggestion = origin
+          ? 'Try a larger radius or select all center types.'
+          : 'Try a California city or ZIP code, or clear the filters.';
         empty.innerHTML = `
           <strong>${esc(message)}</strong>
           <p>${suggestion} You can also explore these job training and education programs.</p>
@@ -116,8 +197,9 @@
           <p>Check each program’s full eligibility rules and availability before applying.</p>
         `;
       }
-      centerList.innerHTML = list.map(c => `<button class="center-card ${activeId===c.id?'is-active':''}" type="button" data-id="${esc(c.id)}"><span class="pill ${c.type==='Affiliate'?'affiliate':''}">${esc(c.type)}</span><strong>${esc(c.name)}</strong><span class="meta">${esc(c.city)}, CA ${esc(c.zip)} · ${esc(cleanCounty(c.county))} County</span></button>`).join('');
+      centerList.innerHTML = list.map(({center:c, miles}) => `<button class="center-card ${activeId===c.id?'is-active':''}" type="button" data-id="${esc(c.id)}"><span class="pill ${c.type==='Affiliate'?'affiliate':''}">${esc(c.type)}</span><strong>${esc(c.name)}</strong><span class="meta">${esc(c.city)}, CA ${esc(c.zip)} · ${esc(cleanCounty(c.county))} County${miles === undefined ? '' : ` · ${miles < 0.1 ? 'Less than 0.1' : miles.toFixed(1)} mi`}</span></button>`).join('');
       centerList.querySelectorAll('button').forEach(button => button.addEventListener('click',() => openCenter(button.dataset.id)));
+      updateMap(list, fit, origin);
     }
 
     function openCenter(id){
@@ -136,16 +218,80 @@
     }
 
     function selectCounty(county, fit){
-      map?.closePopup(); selectedCounty=county; countySelect.value=county; activeId='';
+      selectedCounty = county;
+      countySelect.value = county;
+      activeId = '';
       countyLayers.forEach((layer,name) => layer.setStyle(countyStyle(name)));
-      renderList();
-      if(fit){ const layer=countyLayers.get(county); if(layer) map.fitBounds(layer.getBounds(),{padding:[36,36],maxZoom:9}); }
+      map?.closePopup();
+      renderList(fit);
     }
 
-    countySelect.addEventListener('change',() => { if(countySelect.value) selectCounty(countySelect.value,true); else resetMap(); });
-    search.addEventListener('input',renderList);
-    document.querySelector('#reset').addEventListener('click',resetMap);
-    function resetMap(){ map?.closePopup(); selectedCounty=''; activeId=''; search.value=''; countySelect.value=''; countyLayers.forEach((layer,name)=>layer.setStyle(countyStyle(name))); renderList(); map?.fitBounds(countyLayer.getBounds(),{padding:[20,20]}); }
+    function clearBrowserLocation(){
+      locationRequest += 1;
+      browserLocation = null;
+      useLocation.removeAttribute('aria-disabled');
+      locationStatus.textContent = '';
+    }
+
+    countySelect.addEventListener('change', () => {
+      clearBrowserLocation();
+      selectCounty(countySelect.value, true);
+    });
+    search.addEventListener('input', () => {
+      clearBrowserLocation();
+      if (places.get(placeQuery(normalize(search.value)))?.length > 1) {
+        locationStatus.textContent = 'More than one California place has that name. Enter a ZIP code for nearby results.';
+      }
+      activeId = '';
+      map?.closePopup();
+      renderList(true);
+    });
+    for (const filter of [radiusSelect, typeSelect]) {
+      filter.addEventListener('change', () => {
+        activeId = '';
+        map?.closePopup();
+        renderList(true);
+      });
+    }
+
+    useLocation.addEventListener('click', () => {
+      if (useLocation.getAttribute('aria-disabled') === 'true') return;
+      if (!navigator.geolocation) {
+        locationStatus.textContent = 'Location is unavailable. Enter a city or ZIP code instead.';
+        return;
+      }
+      const request = ++locationRequest;
+      useLocation.setAttribute('aria-disabled', 'true');
+      locationStatus.textContent = 'Finding your location…';
+      navigator.geolocation.getCurrentPosition(({coords}) => {
+        if (request !== locationRequest) return;
+        useLocation.removeAttribute('aria-disabled');
+        if (!Number.isFinite(coords.latitude) || !Number.isFinite(coords.longitude)) {
+          locationStatus.textContent = 'Location is unavailable. Enter a city or ZIP code instead.';
+          return;
+        }
+        browserLocation = {label:'your location', lat:coords.latitude, lng:coords.longitude};
+        search.value = '';
+        activeId = '';
+        locationStatus.textContent = 'Showing nearby California centers.';
+        map?.closePopup();
+        renderList(true);
+      }, error => {
+        if (request !== locationRequest) return;
+        useLocation.removeAttribute('aria-disabled');
+        locationStatus.textContent = error.code === 1
+          ? 'Location access was denied. Enter a city or ZIP code instead.'
+          : 'Could not find your location. Enter a city or ZIP code instead.';
+      }, {timeout:10000, maximumAge:60000});
+    });
+
+    document.querySelector('#reset').addEventListener('click', () => {
+      clearBrowserLocation();
+      search.value = '';
+      radiusSelect.value = '25';
+      typeSelect.value = '';
+      selectCounty('', true);
+    });
 
     renderList();
     window.addEventListener('DOMContentLoaded', initializeMap, {once:true});

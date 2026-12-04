@@ -41,7 +41,7 @@
     .eyebrow{margin:0 0 8px;font-size:.78rem;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--red)}
     .intro h2{font:400 1.7rem/1.08 var(--heading-font);margin:0 0 10px;color:var(--navy)}
     .intro p{margin:0;color:var(--muted);line-height:1.55;font-size:.94rem}
-    .controls{padding:16px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);z-index:2}
+    .controls{padding:16px 24px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.97);backdrop-filter:blur(8px);z-index:2}
     label{font-size:.8rem;font-weight:800;color:var(--navy);display:block;margin-bottom:7px}
     .search-wrap{position:relative}
     .search-wrap svg{position:absolute;left:13px;top:12px;width:19px;height:19px;color:var(--muted);pointer-events:none}
@@ -49,7 +49,10 @@
     input[type=search]{padding:0 40px}
     input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
     .brand-mark:focus-visible{outline-color:var(--gold)}
-    .filter-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+    .filter-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+    .filter-row button{min-height:44px}
+    .search-help{margin:8px 0 0;color:var(--muted);font-size:.82rem;line-height:1.4}
+    .search-help:empty{display:none}
     select{padding:0 34px 0 12px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--navy) 50%),linear-gradient(135deg,var(--navy) 50%,transparent 50%);background-position:calc(100% - 17px) 18px,calc(100% - 12px) 18px;background-size:5px 5px;background-repeat:no-repeat}
     .reset{border:1px solid #95a4ba;border-radius:11px;background:var(--paper);color:var(--navy);font-weight:900;cursor:pointer}
     .results{padding:18px 24px 32px}
@@ -143,12 +146,30 @@
         <p>Choose a county, search your city, or select a map pin to find public workforce centers for career guidance, training referrals, job search support, and youth services.</p>
       </section>
       <section class="controls" aria-label="Map filters">
-        <label for="search">Search by county, city, ZIP, or center</label>
-        <div class="search-wrap"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m16.2 16.2 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search" type="search" placeholder="Search locations" autocomplete="off"></div>
+        <label for="search">Search by city, ZIP, county, or center</label>
+        <div class="search-wrap"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m16.2 16.2 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search" type="search" placeholder="e.g. Lakewood or 90712" autocomplete="off" maxlength="120" aria-describedby="searchHelp"></div>
+        <p id="searchHelp" class="search-help">City and ZIP searches show nearby centers across county lines. Distances are straight-line estimates.</p>
         <div class="filter-row">
-          <select id="countySelect" aria-label="Select county"><option value="">All 58 counties</option></select>
+          <label for="radiusSelect">Search radius
+            <select id="radiusSelect" disabled>
+              <option value="5">5 miles</option><option value="10">10 miles</option>
+              <option value="25" selected>25 miles</option><option value="50">50 miles</option><option value="100">100 miles</option>
+            </select>
+          </label>
+          <label for="typeSelect">Center type
+            <select id="typeSelect">
+              <option value="">All types</option><option value="Comprehensive">Comprehensive</option><option value="Affiliate">Affiliate</option>
+            </select>
+          </label>
+        </div>
+        <label for="countySelect">County
+          <select id="countySelect"><option value="">All 58 counties</option></select>
+        </label>
+        <div class="filter-row">
+          <button class="reset" id="useLocation" type="button">Use my location</button>
           <button class="reset" id="reset" type="button">Reset map</button>
         </div>
+        <p id="locationStatus" class="search-help" role="status"></p>
       </section>
       <section class="results" aria-labelledby="resultsTitle">
         <div class="results-head"><h3 id="resultsTitle">All California centers</h3><span class="count" id="resultCount" role="status"></span></div>
@@ -158,7 +179,7 @@
         <details class="about">
           <summary>About this map and its data</summary>
           <p>American Job Centers are public one-stop access points for workforce services, including WIOA Title I Adult, Dislocated Worker, and Youth programs. Available services vary by location; contact a center before visiting.</p>
-          <p><strong>Data snapshot:</strong> CareerOneStop Comprehensive and Affiliate American Job Centers, updated September 2026. County boundaries are from the U.S. Census Bureau TIGERweb. Center-to-county assignments use each center’s published coordinates.</p>
+          <p><strong>Data snapshot:</strong> CareerOneStop Comprehensive and Affiliate American Job Centers, updated September 2026. County boundaries are from the U.S. Census Bureau TIGERweb. Center-to-county assignments use each center’s published coordinates. City and ZIP searches use representative points from the <a href="https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html">U.S. Census Bureau Gazetteer Files</a>. Some postal-only ZIP codes are unavailable.</p>
           <p><a href="https://www.careeronestop.org/Developers/Data/comprehensive-and-affiliate-american-job-centers.aspx" target="_blank" rel="noopener">CareerOneStop data source</a> · <a href="https://edd.ca.gov/en/jobs_and_training/Local_Area_Listing" target="_blank" rel="noopener">California local workforce areas</a></p>
         </details>
       </section>
@@ -189,6 +210,7 @@
     </section>
   </main>
 
+  <script src="search-locations.js" defer></script>
   <script src="workforce-directory.js" defer></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous" defer></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr" crossorigin="anonymous" defer></script>
