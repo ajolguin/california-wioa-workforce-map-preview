@@ -182,7 +182,8 @@
       map.on('tooltipopen', ({tooltip}) => {
         if (!tooltip.getElement()?.classList.contains('center-tip')) return;
         currentTooltip = tooltip;
-        schedule();
+        if (frame) cancelAnimationFrame(frame);
+        reposition();
       });
       map.on('tooltipclose', ({tooltip}) => {
         if (currentTooltip === tooltip) currentTooltip = null;
