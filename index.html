@@ -103,12 +103,6 @@
     .popup-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
     .popup-actions a{display:inline-flex;align-items:center;min-height:36px;border-radius:9px;padding:0 11px;text-decoration:none;font-weight:900;font-size:.8rem;background:var(--red);color:#fff}
     .popup-actions a.secondary{background:var(--blue-light);color:var(--navy)}
-    #centerDetails{width:min(480px,calc(100% - 32px));max-height:calc(100% - 32px);padding:0;border:1px solid var(--line);border-radius:16px;color:var(--ink);box-shadow:var(--shadow);overscroll-behavior:contain}
-    #centerDetails::backdrop{background:rgb(16 39 73 / 54%)}
-    .dialog-bar{position:sticky;top:0;display:flex;justify-content:flex-end;padding:12px 16px;background:var(--white)}
-    .dialog-bar button{min-height:44px;padding:8px 14px}
-    #centerDetailsContent{padding:0 20px 22px;overflow-wrap:anywhere}
-    #centerDetailsContent h4{font-size:1.45rem}
     .about{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;line-height:1.55}
     .about summary{cursor:pointer;font-weight:800;color:var(--navy);font-size:.86rem}
     .about p{margin:10px 0 0}
@@ -142,11 +136,14 @@
     .map-jump{display:none}
     .center-card{cursor:default}
     .center-card:hover{transform:none;box-shadow:none}
+    .center-card[data-map-id]{cursor:pointer}
+    .listing-map-name{border:0;background:none;padding:0;min-height:24px;text-align:left;color:inherit;font-weight:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+    .pin-selected .pin{background:var(--red);box-shadow:0 0 0 3px var(--navy)}
+    #map-panel:focus-visible{outline:2px solid var(--navy);outline-offset:-2px}
     .center-card h4{margin:7px 0;color:var(--navy);line-height:1.25}
     .center-card p{margin:5px 0;font-size:.86rem;line-height:1.45}
     .card-actions{display:flex;flex-wrap:wrap;gap:6px 15px;align-items:center;margin-top:7px}
-    .card-actions a,.card-actions button{min-height:34px;display:inline-flex;align-items:center;font-size:.82rem;font-weight:800}
-    .card-actions button{background:none;border:0;padding:0;color:var(--navy);cursor:pointer;text-decoration:underline}
+    .card-actions a{min-height:34px;display:inline-flex;align-items:center;font-size:.82rem;font-weight:800}
     @media(max-width:820px){
       html,body{height:auto;min-height:100%}
       .app{height:auto;min-height:100vh;display:flex;flex-direction:column}
@@ -266,7 +263,7 @@
       </section>
     </aside>
 
-    <section id="map-panel" class="map-wrap" aria-label="Interactive map of California workforce programs">
+    <section id="map-panel" class="map-wrap" tabindex="-1" aria-label="Interactive map of California workforce programs">
       <div id="map"></div>
       <p id="mapUnavailable" hidden>The map is unavailable. You can still search the directory and open center details.</p>
       <div class="map-legend" aria-hidden="true"><div class="legend-row"><span class="legend-dot"></span>WIOA referral center</div><div id="programLegend" class="legend-row" hidden><span class="legend-dot program"></span>Program location</div></div>
@@ -290,13 +287,6 @@
       </div>
     </section>
   </main>
-
-  <dialog id="centerDetails" aria-label="Workforce listing details">
-    <form method="dialog" class="dialog-bar">
-      <button class="reset" type="submit" autofocus>Close</button>
-    </form>
-    <div id="centerDetailsContent"></div>
-  </dialog>
 
   <script src="search-locations.js" defer></script>
   <script src="workforce-directory.js" defer></script>

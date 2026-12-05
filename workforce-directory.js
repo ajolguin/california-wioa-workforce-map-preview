@@ -52,8 +52,7 @@
     const centerList = document.querySelector('#centerList');
     const resultCount = document.querySelector('#resultCount');
     const resultsTitle = document.querySelector('#resultsTitle');
-    const centerDetails = document.querySelector('#centerDetails');
-    const centerDetailsContent = document.querySelector('#centerDetailsContent');
+    const mapPanel = document.querySelector('#map-panel');
     const empty = document.querySelector('#empty');
     const startSearch = document.querySelector('#startSearch');
     const resetSearch = document.querySelector('#reset');
@@ -95,7 +94,7 @@
       center,
       fields: [center.name, center.city, center.zip, center.county, center.address, listingLabel(center), pathwayLabels.get(center.pathway), center.provider, center.category, center.serviceArea, ...(center.services || [])].map(normalize)
     }));
-    let map, countyLayer, markers;
+    let map, countyLayer, markers, selectedMarker;
     const countyLayers = new Map();
     const markerById = new Map();
 
@@ -180,7 +179,7 @@
       }).addTo(map);
 
       markers = L.markerClusterGroup({
-        showCoverageOnHover:false, maxClusterRadius:42, spiderfyOnMaxZoom:true,
+        showCoverageOnHover:false, maxClusterRadius:42, disableClusteringAtZoom:map.getMaxZoom(),
         iconCreateFunction: cluster => L.divIcon({html:`<div class="cluster">${cluster.getChildCount()}</div>`,className:'',iconSize:[38,38]})
       });
 
@@ -295,6 +294,9 @@
       markers.addLayers([...nextPins].filter(marker => !visiblePins.has(marker)));
       visiblePins = nextPins;
       if (!fit) return;
+      selectedMarker?.getElement()?.classList.remove('pin-selected');
+      selectedMarker?.setZIndexOffset(0);
+      selectedMarker = null;
       const county = !origin && countyLayers.get(selectedCounty);
       const bounds = nextPins.size
         ? markers.getBounds()
@@ -311,9 +313,11 @@
       const addressText = address(c) || c.serviceArea || c.delivery || '';
       const distance = miles === undefined ? '' : miles < 0.1 ? ' · Less than 0.1 mi' : ` · ${miles.toFixed(1)} mi`;
       const confirmPathways = ['local-conservation-corps', 'youthbuild'].includes(c.pathway);
-      return `<article class="center-card">
+      const name = esc(c.name);
+      const canShowOnMap = markerById.has(c.id);
+      return `<article class="center-card"${canShowOnMap ? ` data-map-id="${esc(c.id)}"` : ''}>
         <span class="pill">${esc(listingLabel(c))}</span>
-        <h4>${esc(c.name)}</h4>
+        <h4>${canShowOnMap ? `<button type="button" class="listing-map-name" aria-label="Show ${name} on map">${name}</button>` : name}</h4>
         <p class="meta">${esc(addressText + distance)}</p>
         ${service ? `<p>${esc(service)}</p>` : ''}
         ${c.residential && c.residential !== 'Not confirmed' ? `<p>Housing: ${esc(c.residential)}</p>` : ''}
@@ -323,7 +327,6 @@
           ${phone ? `<a href="${phone}">Call ${esc(c.phone)}</a>` : c.phone ? `<span>${esc(c.phone)}</span>` : ''}
           ${directions(c) ? `<a href="${directions(c)}" target="_blank" rel="noopener">Directions</a>` : ''}
           ${/^https?:\/\//i.test(website) ? `<a href="${esc(website)}" target="_blank" rel="noopener">${c.referral ? 'How to enroll' : website === c.fundingSourceUrl ? 'View federal award' : 'Visit website'}</a>` : ''}
-          <button type="button" data-id="${esc(c.id)}" aria-haspopup="dialog" aria-label="Details for ${esc(c.name)}">Details</button>
         </div>
       </article>`;
     }
@@ -370,20 +373,25 @@
       updateMap(list, fit, origin);
     }
 
-    for (const container of [centerList, unmappedList]) {
-      container.addEventListener('click', event => {
-        const button = event.target.closest('button[data-id]');
-        if (button) openCenter(button.dataset.id);
-      });
-    }
+    centerList.addEventListener('click', event => {
+      if (event.target.closest('a')) return;
+      const card = event.target.closest('[data-map-id]');
+      const marker = card && markerById.get(card.dataset.mapId);
+      if (!marker) return;
 
-    function openCenter(id){
-      const c = records.find(x => x.id===id);
-      if (!c) return;
-      centerDetails.setAttribute('aria-label', `Details for ${c.name}`);
-      centerDetailsContent.innerHTML = popupHtml(c);
-      centerDetails.showModal();
-    }
+      selectedMarker?.getElement()?.classList.remove('pin-selected');
+      selectedMarker?.setZIndexOffset(0);
+      map.closePopup();
+      // At street level clustering is disabled, so even shared coordinates reveal the selected pin.
+      map.setView(marker.getLatLng(), map.getMaxZoom(), {animate:false});
+      marker.setZIndexOffset(1000);
+      marker.getElement()?.classList.add('pin-selected');
+      selectedMarker = marker;
+      if (window.matchMedia('(max-width: 820px)').matches) {
+        mapPanel.focus({preventScroll:true});
+        mapPanel.scrollIntoView({block:'start'});
+      }
+    });
 
     function selectCounty(county, fit){
       selectedCounty = county;
