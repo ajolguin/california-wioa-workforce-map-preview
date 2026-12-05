@@ -52,11 +52,13 @@
       ['california-conservation-corps', 'California Conservation Corps'],
       ['job-corps', 'Federal Job Corps'],
       ['local-conservation-corps', 'Local Conservation Corps'],
-      ['youthbuild', 'Federally Funded YouthBuild']
+      ['youthbuild', 'YouthBuild']
     ]);
     const listingLabel = record => record.sample ? 'Sample only' :
       !isProgram(record) ? 'WIOA referral center' :
-      record.pathway === 'local-wioa' ? 'WIOA Title I funded program' : pathwayLabels.get(record.pathway) || 'Youth program';
+      record.pathway === 'local-wioa' ? 'WIOA Title I funded program' :
+      record.pathway === 'youthbuild' && record.fundingSourceUrl ? 'Federal YouthBuild grant listing' :
+      pathwayLabels.get(record.pathway) || 'Youth program';
 
     function updateProgramFilters(){
       const selected = records.filter(record => isProgram(record) && record.pathway === typeSelect.value);
@@ -145,7 +147,7 @@
           ['Pathways partner', c.partner ? 'Confirmed' : ''], ['Eligibility', c.eligibility],
           ['Age range', c.minAge !== undefined && c.maxAge !== undefined ? `${c.minAge}–${c.maxAge}` :
             c.minAge !== undefined ? `${c.minAge} and older` : c.maxAge !== undefined ? `Up to ${c.maxAge}` : ''],
-          ['Last verified', c.verified]
+          ['Intake location', c.intakeNote], ['Source checked', c.verified]
         ];
         const links = c.sample ? [] : [
           [c.sourceUrl, 'Official program page'], [c.referral, 'How to apply'],
@@ -296,7 +298,11 @@
           select.value && ![center[field]].flat().includes(select.value))) continue;
         if (origin) {
           if (!hasPin(center)) {
-            if (typeSelect.value && isProgram(center)) results.push({center});
+            const localities = places.get(normalize(center.city)) || [];
+            if (localities.some(place => distanceMiles(origin, place) <= radius) ||
+                (center.sample && typeSelect.value === 'samples')) {
+              results.push({center});
+            }
             continue;
           }
           const miles = distanceMiles(origin, center);
@@ -340,11 +346,12 @@
         <p class="meta">${esc(addressText + distance)}</p>
         ${service ? `<p>${esc(service)}</p>` : ''}
         ${c.residential && c.residential !== 'Not confirmed' ? `<p>Housing: ${esc(c.residential)}</p>` : ''}
+        ${c.intakeNote ? `<p>${esc(c.intakeNote)}</p>` : ''}
         ${confirmPathways ? '<p>Check with Pathways that this program counts before enrolling.</p>' : ''}
         <div class="card-actions">
           ${phone ? `<a href="${phone}">Call ${esc(c.phone)}</a>` : c.phone && !c.sample ? `<span>${esc(c.phone)}</span>` : ''}
           ${!c.sample && directions(c) ? `<a href="${directions(c)}" target="_blank" rel="noopener">Check drive time</a>` : ''}
-          ${!c.sample && /^https?:\/\//i.test(website) ? `<a href="${esc(website)}" target="_blank" rel="noopener">${c.referral ? 'How to enroll' : 'Visit website'}</a>` : ''}
+          ${!c.sample && /^https?:\/\//i.test(website) ? `<a href="${esc(website)}" target="_blank" rel="noopener">${c.referral ? 'How to enroll' : website === c.fundingSourceUrl ? 'View federal award' : 'Visit website'}</a>` : ''}
           <button type="button" data-id="${esc(c.id)}" aria-label="Details for ${esc(c.name)}">Details</button>
         </div>
       </article>`;
@@ -366,9 +373,9 @@
         origin ? `Within ${radius} miles of ${origin.label}` :
         selectedCounty ? `${cleanCounty(selectedCounty)} County` :
         query ? 'Search results' : browsing ? 'California listings' : 'Nearby programs';
-      const mapped = origin ? list.filter(({center}) => hasPin(center)) : list;
+      const mapped = list.filter(({center}) => hasPin(center));
       const nearby = !browsing ? [] : origin && !expandedResults ? mapped.slice(0, nearbyLimit) : mapped;
-      const unmapped = origin ? list.filter(({center}) => !hasPin(center)) : [];
+      const unmapped = browsing ? list.filter(({center}) => !hasPin(center)) : [];
       resultCount.textContent = !browsing ? '' : nearby.length < mapped.length
         ? `Showing ${nearby.length} of ${mapped.length}`
         : `${nearby.length} location${nearby.length === 1 ? '' : 's'}`;
