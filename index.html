@@ -82,7 +82,7 @@
     .meta{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:.82rem;line-height:1.35}
     .pill{display:inline-flex;border-radius:100px;padding:4px 8px;font-size:.7rem;font-weight:900;text-transform:uppercase;letter-spacing:.04em;background:var(--blue-light);color:var(--navy)}
     .pill.affiliate{background:var(--red-light);color:var(--red)}
-    .map-wrap{position:relative;min-width:0}
+    .map-wrap{position:relative;min-width:0;container-type:inline-size}
     #map{width:100%;height:100%;background:#e5edf8}
     .map-legend{position:absolute;right:14px;bottom:25px;z-index:450;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:0 8px 24px rgba(9,63,80,.12);font-size:.78rem;color:var(--muted)}
     .legend-row{display:flex;align-items:center;gap:8px;margin:5px 0}
@@ -94,7 +94,8 @@
     .cluster{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;border:4px solid rgba(255,255,255,.82);font-size:.78rem;font-weight:900;box-shadow:0 5px 14px rgba(9,63,80,.35)}
     .leaflet-tooltip.county-tip{border:0;border-radius:10px;background:var(--navy);color:#fff;box-shadow:var(--shadow);padding:9px 11px;font-size:.82rem}
     .leaflet-tooltip.county-tip:before{border-top-color:var(--navy)}
-    .leaflet-tooltip.center-tip{border:0;border-radius:10px;background:#fff;color:var(--ink);box-shadow:var(--shadow);padding:10px 12px;max-width:260px;font-size:.82rem;line-height:1.35}
+    .leaflet-tooltip.center-tip{border:0;border-radius:10px;background:#fff;color:var(--ink);box-shadow:var(--shadow);padding:10px 12px;width:max-content;max-width:min(260px,calc(100cqw - 24px));white-space:normal;overflow-wrap:anywhere;font-size:.82rem;line-height:1.35}
+    .leaflet-tooltip.center-tip.edge-adjusted::before{display:none}
     .leaflet-popup-content-wrapper{border-radius:16px;box-shadow:var(--shadow)}
     .leaflet-popup-content{margin:16px;max-width:calc(100vw - 76px);overflow-wrap:anywhere}
     .popup-type{display:inline-flex;margin-bottom:8px}

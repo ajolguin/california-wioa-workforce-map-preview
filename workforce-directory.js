@@ -149,10 +149,52 @@
       return {color: active ? '#b21b2b' : '#567095', weight:active?3:1, fillColor:active?'#b21b2b':counts[county]?'#8ca9ce':'#d8e1ed', fillOpacity:active?.18:.2};
     }
 
+    function keepMarkerTooltipsInsideMap(){
+      const container = map.getContainer();
+      let currentTooltip;
+      let frame = 0;
+
+      function reposition(){
+        frame = 0;
+        const tip = currentTooltip?.getElement();
+        if (!tip) return;
+        tip.style.translate = 'none';
+        const bounds = container.getBoundingClientRect();
+        const rect = tip.getBoundingClientRect();
+        const inset = 8;
+        const left = Math.max(bounds.left + inset, Math.min(rect.left, bounds.right - inset - rect.width));
+        let top = rect.top;
+        if (top < bounds.top + inset) {
+          const pin = map.latLngToContainerPoint(currentTooltip.getLatLng());
+          top = bounds.top + pin.y + 10;
+        }
+        top = Math.max(bounds.top + inset, Math.min(top, bounds.bottom - inset - rect.height));
+        const x = left - rect.left;
+        const y = top - rect.top;
+        tip.style.translate = `${x}px ${y}px`;
+        tip.classList.toggle('edge-adjusted', Math.abs(x) > 1 || Math.abs(y) > 1);
+      }
+
+      function schedule(){
+        if (currentTooltip && !frame) frame = requestAnimationFrame(reposition);
+      }
+
+      map.on('tooltipopen', ({tooltip}) => {
+        if (!tooltip.getElement()?.classList.contains('center-tip')) return;
+        currentTooltip = tooltip;
+        schedule();
+      });
+      map.on('tooltipclose', ({tooltip}) => {
+        if (currentTooltip === tooltip) currentTooltip = null;
+      });
+      map.on('move zoom resize', schedule);
+    }
+
     function initializeMap(){
       const mapAvailable = typeof L !== 'undefined' && typeof L.markerClusterGroup === 'function';
       map = mapAvailable ? L.map('map', {zoomControl:false, minZoom:5, maxZoom:17, preferCanvas:true}).setView([37.3,-119.7],6) : null;
       if (map) {
+        keepMarkerTooltipsInsideMap();
         map.attributionControl.setPrefix('<a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a>');
         L.control.zoom({position:'topright'}).addTo(map);
         L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(map);
