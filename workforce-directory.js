@@ -121,8 +121,7 @@
         ];
         const links = [
           [c.sourceUrl !== c.referral ? c.sourceUrl : '', 'Official program page'], [c.referral, 'How to apply'],
-          [directions(c), 'Directions'],
-          [c.fundingSourceUrl, 'Funding source']
+          [directions(c), 'Directions']
         ];
         return `<div class="popup"><h4>${esc(c.name)}</h4>
           ${details.filter(([,value]) => value).map(([label,value]) => `<p><strong>${label}:</strong> ${esc(value)}</p>`).join('')}
