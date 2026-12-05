@@ -11,7 +11,11 @@
     const dataset = await DIRECTORY_DATA;
     const centers = Array.isArray(dataset?.centers) ? dataset.centers : CENTERS;
     const programs = Array.isArray(dataset?.programs) ? dataset.programs : [];
-    const records = [...centers, ...programs.map(program => ({...program, id:'program:' + program.id}))];
+    const samples = Array.isArray(dataset?.samplePrograms)
+      ? dataset.samplePrograms.map(program => ({...program, id:'sample:' + program.id, sample:true}))
+      : [];
+    const allPrograms = [...programs, ...samples];
+    const records = [...centers, ...programs.map(program => ({...program, id:'program:' + program.id})), ...samples];
     const hasPin = record => Number.isFinite(record.lat) && Number.isFinite(record.lng);
     const esc = value => String(value ?? '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
     const cleanCounty = name => name.replace(/ County$/, '');
@@ -31,17 +35,18 @@
       [document.querySelector('#serviceSelect'), 'services'],
       [document.querySelector('#residentialSelect'), 'residential']
     ];
-    if (programs.length) {
+    if (allPrograms.length) {
       typeSelect.append(new Option('Youth programs', 'Youth program'));
       document.querySelector('#programLegend').hidden = false;
       for (const [select, field] of programSelections) {
-        const values = new Set(programs.flatMap(program => program[field] || []));
+        const values = new Set(allPrograms.flatMap(program => program[field] || []));
         for (const value of [...values].sort((a,b) => a.localeCompare(b))) {
           select.append(new Option(value, value));
         }
         select.disabled = values.size === 0;
       }
     }
+    document.querySelector('#sampleNotice').hidden = !samples.length;
     const locationStatus = document.querySelector('#locationStatus');
     const centerList = document.querySelector('#centerList');
     const resultCount = document.querySelector('#resultCount');
@@ -50,7 +55,7 @@
     const empty = document.querySelector('#empty');
     const counts = Object.fromEntries(COUNTIES.features.map(f => [f.properties.name, 0]));
     for (const record of records) {
-      if (Object.hasOwn(counts, record.county)) counts[record.county] += 1;
+      if (!record.sample && Object.hasOwn(counts, record.county)) counts[record.county] += 1;
     }
 
     Object.keys(counts).sort((a,b) => a.localeCompare(b)).forEach(county => {
@@ -94,8 +99,9 @@
             c.minAge !== undefined ? `${c.minAge} and older` : c.maxAge !== undefined ? `Up to ${c.maxAge}` : ''],
           ['Last verified', c.verified]
         ];
-        const links = [[c.sourceUrl, 'Official program page'], [c.referral, 'How to apply']];
+        const links = c.sample ? [] : [[c.sourceUrl, 'Official program page'], [c.referral, 'How to apply']];
         return `<div class="popup"><h4>${esc(c.name)}</h4>
+          ${c.sample ? '<p><strong>Sample only. This is a fictional listing with illustrative details.</strong></p>' : ''}
           ${details.filter(([,value]) => value).map(([label,value]) => `<p><strong>${label}:</strong> ${esc(value)}</p>`).join('')}
           <div class="popup-actions">${links.filter(([url]) => /^https?:\/\//i.test(url || '')).map(([url,label]) =>
             `<a href="${esc(url)}" target="_blank" rel="noopener">${label}</a>`).join('')}</div></div>`;
@@ -231,6 +237,7 @@
     function visibleCenters(query, origin, radius){
       const results = [];
       for (const {center, fields} of searchableCenters) {
+        if (center.sample && typeSelect.value !== 'Youth program') continue;
         if (typeSelect.value && center.type !== typeSelect.value) continue;
         if (typeSelect.value === 'Youth program' && programSelections.some(([select, field]) =>
           select.value && ![center[field]].flat().includes(select.value))) continue;
@@ -303,7 +310,7 @@
           <p>Check each program’s full eligibility rules and availability before applying.</p>
         `;
       }
-      const card = ({center:c, miles}) => `<button class="center-card ${activeId===c.id?'is-active':''}" type="button" data-id="${esc(c.id)}"><span class="pill ${c.type==='Affiliate'?'affiliate':''}">${esc(c.type)}</span><strong>${esc(c.name)}</strong><span class="meta">${esc([c.city && [c.city, 'CA', c.zip].filter(Boolean).join(' '), c.county].filter(Boolean).join(' · ') || c.serviceArea || c.delivery || '')}${miles === undefined ? '' : ` · ${miles < 0.1 ? 'Less than 0.1' : miles.toFixed(1)} mi`}</span></button>`;
+      const card = ({center:c, miles}) => `<button class="center-card ${activeId===c.id?'is-active':''}" type="button" data-id="${esc(c.id)}"><span class="pill ${c.type==='Affiliate'?'affiliate':''}">${c.sample ? 'Sample only' : esc(c.type)}</span><strong>${esc(c.name)}</strong><span class="meta">${esc([c.city && [c.city, 'CA', c.zip].filter(Boolean).join(' '), c.county].filter(Boolean).join(' · ') || c.serviceArea || c.delivery || '')}${miles === undefined ? '' : ` · ${miles < 0.1 ? 'Less than 0.1' : miles.toFixed(1)} mi`}</span></button>`;
       for (const [container, items] of [[centerList, nearby], [unmappedList, unmapped]]) {
         container.innerHTML = items.map(card).join('');
         container.querySelectorAll('button').forEach(button => button.addEventListener('click', () => openCenter(button.dataset.id)));

@@ -1,6 +1,6 @@
 # Directory publishing
 
-The working preview reads `directory-data.json`. A null section uses the existing center or orientation snapshot. The preview contains no live importer or new provider records. The private master workbook stays separate from the public repository.
+The working preview reads `directory-data.json`. A null section uses the existing center or orientation snapshot. The preview contains two fictional youth program examples in a separate sample section. They appear only under the Youth programs filter and are excluded from approved CSV exports. The preview has no live importer. The private master workbook stays separate from the public repository.
 
 ## Publish an approved workbook export
 
