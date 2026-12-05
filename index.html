@@ -132,11 +132,7 @@
     .event-card a,.event-help a{font-weight:700}
     .event-help{margin-top:24px;padding:18px;border:1px solid var(--line);border-radius:14px;background:white}
     .event-help h3{margin:0;font-size:1.1rem}
-    .guide{margin-top:12px;color:var(--navy);font-size:.88rem}
-    .guide summary,.more-filters summary{cursor:pointer;font-weight:800}
-    .guide ol{margin:8px 0 0;padding-left:21px;line-height:1.5}
-    .guide li+li{margin-top:4px}
-    .guide p{margin-top:9px}
+    .more-filters summary{cursor:pointer;font-weight:800}
     .more-filters{margin:0;color:var(--navy);font-size:.85rem}
     .more-filters summary{min-height:44px;align-content:center}.more-filters[open] summary{margin-bottom:8px}
     .search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px}
@@ -176,7 +172,7 @@
   <main class="app">
     <header>
       <div class="brand">
-        <a class="brand-mark" href="https://pathwayscharterschool.org/" aria-label="Pathways Academy Charter School website"><img src="pathways-academy-logo.png" width="64" height="64" alt=""></a>
+        <a class="brand-mark" href="https://pathwayscharterschool.org/" aria-label="Pathways Academy Charter School website" target="_blank" rel="noopener"><img src="pathways-academy-logo.png" width="64" height="64" alt=""></a>
         <div><span class="school-name">Pathways Academy Charter School</span><h1>California Workforce Connections</h1></div>
       </div>
       <nav class="site-nav" aria-label="Main navigation">
@@ -244,27 +240,16 @@
         <div class="results-actions">
           <a class="map-jump" href="#map-panel">View map</a>
         </div>
-        <details class="guide">
-          <summary>See the enrollment steps</summary>
-          <ol>
-            <li>Call a program and ask for an orientation or information session.</li>
-            <li>Sign up and complete enrollment with the program.</li>
-            <li>Tell your Pathways advisor who your case manager is.</li>
-            <li>Pathways verifies enrollment and lets your teacher know.</li>
-          </ol>
-          <p><strong>What to say when you call</strong><br>“Hi, I’m a Pathways student. I’d like to attend an orientation and learn how to enroll.”</p>
-        </details>
         <div id="centerList" class="center-list"></div>
         <div class="results-actions"><button id="showAllResults" class="reset" type="button" hidden></button></div>
         <details id="officialDirectories" class="about">
           <summary>Official program directories</summary>
           <ul>
-            <li><a href="https://edd.ca.gov/en/office_locator/">Local WIOA and job centers</a></li>
-            <li><a href="https://ccc.ca.gov/locations/">California Conservation Corps</a></li>
-            <li><a href="https://www.jobcorps.gov/explore/center-locations">Federal Job Corps</a></li>
-            <li><a href="https://ccc.ca.gov/collaborate/local-corps/">Local Conservation Corps</a></li>
-            <li><a href="https://www.dol.gov/agencies/eta/youth/youthbuild">Federally funded YouthBuild</a></li>
-            <li><a href="https://youthbuild.org/our-programs/">Other local YouthBuild programs</a> · Ask Pathways if a program counts.</li>
+            <li><a href="https://edd.ca.gov/en/office_locator/" target="_blank" rel="noopener">Local WIOA and job centers</a></li>
+            <li><a href="https://ccc.ca.gov/locations/" target="_blank" rel="noopener">California Conservation Corps</a></li>
+            <li><a href="https://www.jobcorps.gov/explore/center-locations" target="_blank" rel="noopener">Federal Job Corps</a></li>
+            <li><a href="https://ccc.ca.gov/collaborate/local-corps/" target="_blank" rel="noopener">Local Conservation Corps</a></li>
+            <li><a href="https://www.dol.gov/agencies/eta/youth/youthbuild" target="_blank" rel="noopener">Federally funded YouthBuild</a></li>
           </ul>
         </details>
         <section id="unmappedPrograms" aria-labelledby="unmappedTitle" hidden>
@@ -275,7 +260,7 @@
         <details class="about">
           <summary>About this map and its data</summary>
           <p>American Job Centers are public one-stop access points for workforce services, including WIOA Title I Adult, Dislocated Worker, and Youth programs. Available services vary by location; contact a center before visiting.</p>
-          <p><strong>Data snapshot:</strong> CareerOneStop American Job Centers, updated September 2026. Additional program locations are checked against provider and agency sources. County boundaries are from the U.S. Census Bureau TIGERweb. Center-to-county assignments use each center’s published coordinates. City and ZIP searches use representative points from the <a href="https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html">U.S. Census Bureau Gazetteer Files</a>. Some postal-only ZIP codes are unavailable.</p>
+          <p><strong>Data snapshot:</strong> CareerOneStop American Job Centers, updated September 2026. Additional program locations are checked against provider and agency sources. County boundaries are from the U.S. Census Bureau TIGERweb. Center-to-county assignments use each center’s published coordinates. City and ZIP searches use representative points from the <a href="https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html" target="_blank" rel="noopener">U.S. Census Bureau Gazetteer Files</a>. Some postal-only ZIP codes are unavailable.</p>
           <p><a href="https://www.careeronestop.org/Developers/Data/comprehensive-and-affiliate-american-job-centers.aspx" target="_blank" rel="noopener">CareerOneStop data source</a> · <a href="https://edd.ca.gov/en/jobs_and_training/Local_Area_Listing" target="_blank" rel="noopener">California local workforce areas</a></p>
         </details>
       </section>

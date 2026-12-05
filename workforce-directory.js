@@ -154,8 +154,9 @@
       const mapAvailable = typeof L !== 'undefined' && typeof L.markerClusterGroup === 'function';
       map = mapAvailable ? L.map('map', {zoomControl:false, minZoom:5, maxZoom:17, preferCanvas:true}).setView([37.3,-119.7],6) : null;
       if (map) {
+        map.attributionControl.setPrefix('<a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a>');
         L.control.zoom({position:'topright'}).addTo(map);
-        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(map);
         const californiaBounds = L.latLngBounds([32.2,-124.8],[42.2,-113.8]);
         map.setMaxBounds(californiaBounds.pad(.25));
       } else {
