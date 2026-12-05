@@ -5,7 +5,7 @@ The working preview reads `directory-data.json`. A null section uses the existin
 ## Publish an approved workbook export
 
 1. Review each proposed listing against its official source and clear the intended use. Add its source URL and verification date in YYYY-MM-DD format. Mark the row **Approved** only after review.
-2. Download the intended master tab as CSV. Use the **Program pathway** and optional **Federal grant source URL** columns for categorized providers. The labels accepted by the exporter are Local WIOA, California Conservation Corps, Federal Job Corps, Local Conservation Corps, and Federally Funded YouthBuild. Keep CSVs, review notes, service credentials, and individual contacts outside the repository. The publisher allows only the fields defined in the Python exporter.
+2. Download the intended master tab as CSV. Use the **Program pathway** and optional **Federal grant source URL** columns for categorized providers. The labels accepted by the exporter are Local WIOA, California Conservation Corps, Federal Job Corps, Local Conservation Corps, Federally Funded YouthBuild, and YouthBuild. Use YouthBuild when the listing has no federal award source. Keep CSVs, review notes, service credentials, and individual contacts outside the repository. The publisher allows only the fields defined in the Python exporter.
 3. Run the corresponding command against the current snapshot. Use multiple flags to publish the selected sections together.
 
    ```sh

@@ -18,6 +18,7 @@ PROGRAM_PATHWAYS = {
     "Federal Job Corps": "job-corps",
     "Local Conservation Corps": "local-conservation-corps",
     "Federally Funded YouthBuild": "youthbuild",
+    "YouthBuild": "youthbuild",
 }
 RESIDENTIAL = {"Residential", "Non-residential", "Both", "Not confirmed"}
 KINDS = {
