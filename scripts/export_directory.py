@@ -62,11 +62,11 @@ def record_from_row(kind, row):
     record_id = required(row, id_key)
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", record_id):
         raise ValueError(f"{id_key} must use letters, digits, hyphens, or underscores")
+    iso_date(required(row, date_key))
     record = {field: row[key] for key, field in FIELDS.items() if row.get(key)}
     record.update(
         id=record_id, name=required(row, name_key),
         sourceUrl=url(required(row, source_key)),
-        verified=iso_date(required(row, date_key)),
     )
     if "county" in record and not record["county"].endswith(" County"):
         raise ValueError("County must end in ' County'")

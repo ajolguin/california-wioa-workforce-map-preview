@@ -116,8 +116,7 @@
           ['Service area', c.serviceArea], ['Delivery', c.delivery], ['Housing', c.residential],
           ['Pathways partner', c.partner ? 'Confirmed' : ''],
           ['Age range', c.minAge !== undefined && c.maxAge !== undefined ? `${c.minAge}–${c.maxAge}` :
-            c.minAge !== undefined ? `${c.minAge} and older` : c.maxAge !== undefined ? `Up to ${c.maxAge}` : ''],
-          ['Source checked', c.verified]
+            c.minAge !== undefined ? `${c.minAge} and older` : c.maxAge !== undefined ? `Up to ${c.maxAge}` : '']
         ];
         const links = [
           [c.sourceUrl !== c.referral ? c.sourceUrl : '', 'Official program page'], [c.referral, 'How to apply'],
@@ -131,11 +130,11 @@
       const addr = esc(address(c));
       const website = /^https?:\/\//i.test(c.website) ? c.website : '';
       const contact = [phoneLink(c) ? `<a href="${phoneLink(c)}">${esc(c.phone)}</a>` : esc(c.phone || ''), c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : ''].filter(Boolean).join(' · ');
-      const verification = c.verified && /^https?:\/\//i.test(c.sourceUrl || '')
-        ? `<p>Last verified ${esc(c.verified)} · <a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener">Listing source</a></p>`
+      const listingSource = /^https?:\/\//i.test(c.sourceUrl || '')
+        ? `<p><a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener">Listing source</a></p>`
         : '';
       const youth = c.youthContact ? `<p><strong>Youth contact:</strong> ${esc(c.youthContact)}${c.youthPhone?` · <a href="tel:${esc(c.youthPhone.replace(/[^+\d]/g,''))}">${esc(c.youthPhone)}</a>`:''}</p>` : '';
-      return `<div class="popup"><h4>${esc(c.name)}</h4><p>${addr}</p>${contact?`<p>${contact}</p>`:''}${youth}${verification}<div class="popup-actions"><a href="${directions(c)}" target="_blank" rel="noopener">Directions</a>${website?`<a class="secondary" href="${esc(website)}" target="_blank" rel="noopener">Visit website</a>`:''}</div></div>`;
+      return `<div class="popup"><h4>${esc(c.name)}</h4><p>${addr}</p>${contact?`<p>${contact}</p>`:''}${youth}${listingSource}<div class="popup-actions"><a href="${directions(c)}" target="_blank" rel="noopener">Directions</a>${website?`<a class="secondary" href="${esc(website)}" target="_blank" rel="noopener">Visit website</a>`:''}</div></div>`;
     }
 
     function countyStyle(county){

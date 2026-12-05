@@ -32,6 +32,7 @@ class DirectoryExportTest(unittest.TestCase):
             self.assertEqual(snapshot["programs"][0]["id"], "test-one")
             self.assertIsNone(snapshot["centers"])
             self.assertNotIn("Internal information", before)
+            self.assertNotIn("verified", snapshot["programs"][0])
             self.assertNotIn("test-two", before)
             for invalid in (
                 [approved, approved],

@@ -1,6 +1,5 @@
 (async () => {
   // Update the listings from organizer pages. Dates and expiry are in Pacific Time.
-  const checked = 'December 2, 2026';
   const fallbackListings = [
     {
       title: 'Meet & Greet', county: 'Solano', venue: 'Vallejo Career Center · 1440 Marin Street',
@@ -157,7 +156,8 @@
     link.href = item.url;
     link.target = '_blank';
     link.rel = 'noopener';
-    article.append(link, textElement('p', item.type === 'Organizer calendar' ? 'Organizer calendar link' : 'Source checked ' + (item.verified || checked), 'event-meta'));
+    article.append(link);
+    if (item.type === 'Organizer calendar') article.append(textElement('p', 'Organizer calendar link', 'event-meta'));
     return article;
   }
 
