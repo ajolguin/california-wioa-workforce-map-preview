@@ -80,8 +80,6 @@
     .center-card:hover{transform:translateY(-2px);border-color:#95a4ba;box-shadow:0 8px 24px rgb(16 39 73 / 10%)}
     .center-card strong{display:block;font-size:.97rem;line-height:1.25;color:var(--navy);margin:5px 0 7px}
     .meta{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:.82rem;line-height:1.35}
-    .pill{display:inline-flex;border-radius:100px;padding:4px 8px;font-size:.7rem;font-weight:900;text-transform:uppercase;letter-spacing:.04em;background:var(--blue-light);color:var(--navy)}
-    .pill.affiliate{background:var(--red-light);color:var(--red)}
     .map-wrap{position:relative;min-width:0;container-type:inline-size}
     #map{width:100%;height:100%;background:#e5edf8}
     .map-legend{position:absolute;right:14px;bottom:25px;z-index:450;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:0 8px 24px rgba(9,63,80,.12);font-size:.78rem;color:var(--muted)}
@@ -98,7 +96,7 @@
     .leaflet-tooltip.center-tip.edge-adjusted::before{display:none}
     .leaflet-popup-content-wrapper{border-radius:16px;box-shadow:var(--shadow)}
     .leaflet-popup-content{margin:16px;max-width:calc(100vw - 76px);overflow-wrap:anywhere}
-    .popup-type{display:inline-flex;margin-bottom:8px}
+    .popup{overflow-wrap:anywhere}
     .popup h4{font:400 1.2rem/1.2 var(--heading-font);color:var(--navy);margin:0 0 9px}
     .popup p{font-size:.86rem;line-height:1.45;margin:6px 0;color:var(--muted)}
     .popup-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
@@ -267,7 +265,7 @@
     <section id="map-panel" class="map-wrap" tabindex="-1" aria-label="Interactive map of California workforce programs">
       <div id="map"></div>
       <p id="mapUnavailable" hidden>The map is unavailable. You can still search the directory and open center details.</p>
-      <div class="map-legend" aria-hidden="true"><div class="legend-row"><span class="legend-dot"></span>WIOA referral center</div><div id="programLegend" class="legend-row" hidden><span class="legend-dot program"></span>Program location</div></div>
+      <div class="map-legend" aria-hidden="true"><div class="legend-row"><span class="legend-dot"></span>American Job Center</div><div id="programLegend" class="legend-row" hidden><span class="legend-dot program"></span>Program location</div></div>
     </section>
     <section class="events-view" id="orientations" aria-labelledby="events-heading" hidden>
       <div class="events-content">

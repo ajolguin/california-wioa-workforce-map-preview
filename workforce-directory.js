@@ -42,16 +42,12 @@
       typeSelect.append(new Option('Other youth programs', 'other-programs'));
     }
     const pathwayLabels = new Map([
+      ['local-wioa', 'Local WIOA'],
       ['california-conservation-corps', 'California Conservation Corps'],
       ['job-corps', 'Federal Job Corps'],
       ['local-conservation-corps', 'Local Conservation Corps'],
       ['youthbuild', 'YouthBuild']
     ]);
-    const listingLabel = record => !isProgram(record) ? 'WIOA referral center' :
-      record.pathway === 'local-wioa' ? 'WIOA Title I funded program' :
-      record.pathway === 'youthbuild' && record.fundingSourceUrl ? 'Federal YouthBuild grant listing' :
-      pathwayLabels.get(record.pathway) || 'Youth program';
-
     document.querySelector('#programLegend').hidden = !programs.length;
     const locationStatus = document.querySelector('#locationStatus');
     const centerList = document.querySelector('#centerList');
@@ -97,7 +93,7 @@
     const sortedZipCodes = Object.keys(locationData.zipCodes).sort();
     const searchableCenters = records.map(center => ({
       center,
-      fields: [center.name, center.city, center.zip, center.county, center.address, listingLabel(center), pathwayLabels.get(center.pathway), center.provider, center.category, center.serviceArea, ...(center.services || [])].map(normalize)
+      fields: [center.name, center.city, center.zip, center.county, center.address, pathwayLabels.get(center.pathway), center.provider, center.category, center.serviceArea, ...(center.services || [])].map(normalize)
     }));
     let map, countyLayer, markers, selectedMarker;
     const countyLayers = new Map();
@@ -120,21 +116,20 @@
     function popupHtml(c){
       if (isProgram(c)) {
         const details = [
-          ['Provider', c.provider], ['Phone', c.phone], ['Category', c.category], ['Services', c.services?.join(', ')],
+          ['Provider', c.provider], ['Phone', c.phone],
           ['Location', [c.address, c.address2, c.city && [c.city, 'CA', c.zip].filter(Boolean).join(' ')].filter(Boolean).join(', ')],
           ['Service area', c.serviceArea], ['Delivery', c.delivery], ['Housing', c.residential],
-          ['Pathways partner', c.partner ? 'Confirmed' : ''], ['Eligibility', c.eligibility],
+          ['Pathways partner', c.partner ? 'Confirmed' : ''],
           ['Age range', c.minAge !== undefined && c.maxAge !== undefined ? `${c.minAge}–${c.maxAge}` :
             c.minAge !== undefined ? `${c.minAge} and older` : c.maxAge !== undefined ? `Up to ${c.maxAge}` : ''],
-          ['Intake location', c.intakeNote], ['Source checked', c.verified]
+          ['Source checked', c.verified]
         ];
         const links = [
           [c.sourceUrl, 'Official program page'], [c.referral, 'How to apply'],
           [directions(c), 'Directions'],
           [c.fundingSourceUrl, 'Funding source']
         ];
-        return `<div class="popup"><span class="pill popup-type">${esc(listingLabel(c))}</span><h4>${esc(c.name)}</h4>
-          <p>Confirm eligibility and current intake with the provider.</p>
+        return `<div class="popup"><h4>${esc(c.name)}</h4>
           ${details.filter(([,value]) => value).map(([label,value]) => `<p><strong>${label}:</strong> ${esc(value)}</p>`).join('')}
           <div class="popup-actions">${links.filter(([url]) => /^https?:\/\//i.test(url || '')).map(([url,label]) =>
             `<a href="${esc(url)}" target="_blank" rel="noopener">${label}</a>`).join('')}</div></div>`;
@@ -146,7 +141,7 @@
         ? `<p>Last verified ${esc(c.verified)} · <a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener">Listing source</a></p>`
         : '';
       const youth = c.youthContact ? `<p><strong>Youth contact:</strong> ${esc(c.youthContact)}${c.youthPhone?` · <a href="tel:${esc(c.youthPhone.replace(/[^+\d]/g,''))}">${esc(c.youthPhone)}</a>`:''}</p>` : '';
-      return `<div class="popup"><span class="pill popup-type">${esc(listingLabel(c))}</span><h4>${esc(c.name)}</h4><p>${addr}</p><p>Ask this center about local WIOA Title I programs and how to apply.</p>${contact?`<p>${contact}</p>`:''}${youth}${c.sourceSnapshot ? `<p>Source snapshot: ${esc(c.sourceSnapshot)}</p>` : ''}${verification}<div class="popup-actions"><a href="${directions(c)}" target="_blank" rel="noopener">Directions</a>${website?`<a class="secondary" href="${esc(website)}" target="_blank" rel="noopener">Visit website</a>`:''}</div></div>`;
+      return `<div class="popup"><h4>${esc(c.name)}</h4><p>${addr}</p>${contact?`<p>${contact}</p>`:''}${youth}${c.sourceSnapshot ? `<p>Source snapshot: ${esc(c.sourceSnapshot)}</p>` : ''}${verification}<div class="popup-actions"><a href="${directions(c)}" target="_blank" rel="noopener">Directions</a>${website?`<a class="secondary" href="${esc(website)}" target="_blank" rel="noopener">Visit website</a>`:''}</div></div>`;
     }
 
     function countyStyle(county){
@@ -185,7 +180,7 @@
       }
 
       map.on('tooltipopen', ({tooltip}) => {
-        if (!tooltip.getElement()?.classList.contains('center-tip')) return;
+        if (!tooltip.isOpen() || !tooltip.getElement()?.classList.contains('center-tip')) return;
         currentTooltip = tooltip;
         if (frame) cancelAnimationFrame(frame);
         reposition();
@@ -233,9 +228,19 @@
 
       records.filter(hasPin).forEach(c => {
         const icon = L.divIcon({className:'',html:`<div class="pin ${isProgram(c)?'program':''}"><span></span></div>`,iconSize:[20,24],iconAnchor:[10,22],popupAnchor:[0,-20]});
-        const marker = L.marker([c.lat,c.lng],{icon,title:c.name,keyboard:true});
-        marker.bindTooltip(`<strong>${esc(c.name)}</strong><br>${esc(c.city)} · ${esc(listingLabel(c))}`,{direction:'top',offset:[0,-17],className:'center-tip'});
-        marker.bindPopup(popupHtml(c),{maxWidth:330});
+        const marker = L.marker([c.lat,c.lng],{icon,keyboard:true});
+        marker.on('add', () => marker.getElement()?.setAttribute('aria-label', c.name));
+        marker.bindTooltip(`<strong>${esc(c.name)}</strong>`,{direction:'top',offset:[0,-17],className:'center-tip'});
+        marker.bindPopup(popupHtml(c),{
+          maxWidth:330,
+          maxHeight:Math.max(100, Math.min(220, map.getSize().y - 136)),
+          autoPanPaddingTopLeft:[12,90],
+          autoPanPaddingBottomRight:[12,12]
+        });
+        marker.on('popupopen', () => marker.closeTooltip());
+        marker.on('tooltipopen', () => {
+          if (marker.isPopupOpen()) marker.closeTooltip();
+        });
         markerById.set(c.id,marker);
       });
       map.addLayer(markers);
@@ -354,23 +359,15 @@
     }
 
     function resultCard({center:c, miles}){
-      const service = c.services?.length ? c.services.join(' · ') : c.category ||
-        (isProgram(c) ? '' : 'Ask about WIOA enrollment, training and job support.');
       const phone = phoneLink(c);
       const website = c.referral || c.sourceUrl || c.website || '';
       const addressText = address(c) || c.serviceArea || c.delivery || '';
       const distance = miles === undefined ? '' : miles < 0.1 ? ' · Less than 0.1 mi' : ` · ${miles.toFixed(1)} mi`;
-      const confirmPathways = ['local-conservation-corps', 'youthbuild'].includes(c.pathway);
       const name = esc(c.name);
       const canShowOnMap = markerById.has(c.id);
       return `<article class="center-card"${canShowOnMap ? ` data-map-id="${esc(c.id)}"` : ''}>
-        <span class="pill">${esc(listingLabel(c))}</span>
         <h4>${canShowOnMap ? `<button type="button" class="listing-map-name" aria-label="Show ${name} on map">${name}</button>` : name}</h4>
         <p class="meta">${esc(addressText + distance)}</p>
-        ${service ? `<p>${esc(service)}</p>` : ''}
-        ${c.residential && c.residential !== 'Not confirmed' ? `<p>Housing: ${esc(c.residential)}</p>` : ''}
-        ${c.intakeNote ? `<p>${esc(c.intakeNote)}</p>` : ''}
-        ${confirmPathways ? '<p>Check with Pathways that this program counts before enrolling.</p>' : ''}
         <div class="card-actions">
           ${phone ? `<a href="${phone}">Call ${esc(c.phone)}</a>` : c.phone ? `<span>${esc(c.phone)}</span>` : ''}
           ${directions(c) ? `<a href="${directions(c)}" target="_blank" rel="noopener">Directions</a>` : ''}
@@ -435,6 +432,7 @@
       marker.setZIndexOffset(1000);
       marker.getElement()?.classList.add('pin-selected');
       selectedMarker = marker;
+      marker.openPopup();
       if (window.matchMedia('(max-width: 820px)').matches) {
         mapPanel.focus({preventScroll:true});
         mapPanel.scrollIntoView({block:'start'});
