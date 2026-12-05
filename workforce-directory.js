@@ -120,7 +120,7 @@
           ['Source checked', c.verified]
         ];
         const links = [
-          [c.sourceUrl, 'Official program page'], [c.referral, 'How to apply'],
+          [c.sourceUrl !== c.referral ? c.sourceUrl : '', 'Official program page'], [c.referral, 'How to apply'],
           [directions(c), 'Directions'],
           [c.fundingSourceUrl, 'Funding source']
         ];
@@ -129,7 +129,7 @@
           <div class="popup-actions">${links.filter(([url]) => /^https?:\/\//i.test(url || '')).map(([url,label]) =>
             `<a href="${esc(url)}" target="_blank" rel="noopener">${label}</a>`).join('')}</div></div>`;
       }
-      const addr = [c.address,c.address2,`${c.city}, CA ${c.zip}`].filter(Boolean).map(esc).join('<br>');
+      const addr = esc(address(c));
       const website = /^https?:\/\//i.test(c.website) ? c.website : '';
       const contact = [phoneLink(c) ? `<a href="${phoneLink(c)}">${esc(c.phone)}</a>` : esc(c.phone || ''), c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : ''].filter(Boolean).join(' · ');
       const verification = c.verified && /^https?:\/\//i.test(c.sourceUrl || '')
@@ -228,9 +228,8 @@
         marker.bindTooltip(`<strong>${esc(c.name)}</strong>`,{direction:'top',offset:[0,-17],className:'center-tip'});
         marker.bindPopup(popupHtml(c),{
           maxWidth:330,
-          maxHeight:Math.max(100, Math.min(220, map.getSize().y - 136)),
-          autoPanPaddingTopLeft:[12,90],
-          autoPanPaddingBottomRight:[12,12]
+          autoPanPaddingTopLeft:[12,12],
+          autoPanPaddingBottomRight:[52,12]
         });
         marker.on('popupopen', () => marker.closeTooltip());
         marker.on('tooltipopen', () => {

@@ -95,12 +95,12 @@
     .leaflet-tooltip.center-tip{border:0;border-radius:10px;background:#fff;color:var(--ink);box-shadow:var(--shadow);padding:10px 12px;width:max-content;max-width:min(260px,calc(100cqw - 24px));white-space:normal;overflow-wrap:anywhere;font-size:.82rem;line-height:1.35}
     .leaflet-tooltip.center-tip.edge-adjusted::before{display:none}
     .leaflet-popup-content-wrapper{border-radius:16px;box-shadow:var(--shadow)}
-    .leaflet-popup-content{margin:16px;max-width:calc(100vw - 76px);overflow-wrap:anywhere}
+    .leaflet-popup-content{margin:14px 16px;max-width:calc(100vw - 96px);max-width:calc(100cqw - 96px);overflow-wrap:anywhere}
     .popup{overflow-wrap:anywhere}
-    .popup h4{font:400 1.2rem/1.2 var(--heading-font);color:var(--navy);margin:0 0 9px}
-    .popup p{font-size:.86rem;line-height:1.45;margin:6px 0;color:var(--muted)}
-    .popup-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-    .popup-actions a{display:inline-flex;align-items:center;min-height:36px;border-radius:9px;padding:0 11px;text-decoration:none;font-weight:900;font-size:.8rem;background:var(--red);color:#fff}
+    .popup h4{font:400 1.15rem/1.16 var(--heading-font);color:var(--navy);margin:0 10px 8px 0}
+    .leaflet-popup-content .popup p{font-size:.86rem;line-height:1.35;margin:5px 0;color:var(--muted)}
+    .popup-actions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+    .popup-actions a{display:inline-flex;align-items:center;min-height:34px;border-radius:9px;padding:0 8px;text-decoration:none;font-weight:900;font-size:.8rem;background:var(--red);color:#fff}
     .popup-actions a.secondary{background:var(--blue-light);color:var(--navy)}
     .about{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;line-height:1.55}
     .about summary{cursor:pointer;font-weight:800;color:var(--navy);font-size:.86rem}
@@ -157,7 +157,7 @@
       .sidebar{order:1;overflow:visible;border:0}
       .intro{padding:20px 18px 16px}
       .controls,.results{padding:18px}
-      .map-wrap{height:52vh;min-height:320px;order:2}
+      .map-wrap{height:52vh;min-height:360px;order:2}
       .map-legend{bottom:20px}
       .map-jump{display:inline-flex;align-items:center;min-height:42px;font-size:.85rem;font-weight:800}
     }
