@@ -79,15 +79,12 @@
     .center-card strong{display:block;font-size:.97rem;line-height:1.25;color:var(--navy);margin:5px 0 7px}
     .meta{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:.82rem;line-height:1.35}
     .pill{display:inline-flex;border-radius:100px;padding:4px 8px;font-size:.7rem;font-weight:900;text-transform:uppercase;letter-spacing:.04em;background:var(--blue-light);color:var(--navy)}
-    .pill.affiliate{background:var(--red-light);color:var(--red)}
     .map-wrap{position:relative;min-width:0}
     #map{width:100%;height:100%;background:#e5edf8}
     .map-legend{position:absolute;right:14px;bottom:25px;z-index:450;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:0 8px 24px rgba(9,63,80,.12);font-size:.78rem;color:var(--muted)}
     .legend-row{display:flex;align-items:center;gap:8px;margin:5px 0}
     .legend-dot{width:12px;height:12px;border-radius:50%;background:var(--navy);border:2px solid #fff;box-shadow:0 0 0 1px var(--navy)}
-    .legend-dot.aff{background:var(--red);box-shadow:0 0 0 1px var(--red)}
     .pin{width:18px;height:18px;border:2px solid white;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--navy);box-shadow:0 3px 9px rgb(16 39 73 / 40%)}
-    .pin.affiliate{background:var(--red)}
     .pin span{display:block;width:5px;height:5px;border-radius:50%;background:#fff;margin:4.5px;opacity:.95}
     .cluster{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;border:4px solid rgba(255,255,255,.82);font-size:.78rem;font-weight:900;box-shadow:0 5px 14px rgba(9,63,80,.35)}
     .leaflet-tooltip.county-tip{border:0;border-radius:10px;background:var(--navy);color:#fff;box-shadow:var(--shadow);padding:9px 11px;font-size:.82rem}
@@ -142,41 +139,38 @@
       </div>
       <div class="header-stat"><strong id="totalStat">182</strong><span>California<br>service locations</span></div>
       <nav class="site-nav" aria-label="Main navigation">
-        <a id="show-map" href="#map-view" aria-current="page">Center map</a>
+        <a id="show-map" href="#map-view" aria-current="page">Program map</a>
         <a id="show-events" href="#orientations">Orientations &amp; Info Sessions</a>
       </nav>
     </header>
 
-    <aside class="sidebar" aria-label="Workforce center finder">
+    <aside class="sidebar" aria-label="Workforce program finder">
       <section class="intro">
-        <p class="eyebrow">WIOA Title I access points</p>
+        <p class="eyebrow">Workforce development programs</p>
         <h2>Find support close to home.</h2>
-        <p>Choose a county, search your city, or select a map pin to find public workforce centers for career guidance, training referrals, job search support, and youth services.</p>
+        <p>Find a workforce program or a local WIOA referral center. Check directly with the provider for application steps and current availability.</p>
       </section>
       <section class="controls" aria-label="Map filters">
-        <label for="search">Search by city, ZIP, county, or center</label>
+        <label for="search">Search by city, ZIP, county, or program</label>
         <div class="search-wrap"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m16.2 16.2 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search" type="search" placeholder="e.g. Lakewood or 90712" autocomplete="off" maxlength="120" aria-describedby="searchHelp"></div>
         <div id="searchSuggestions" hidden>
           <p id="suggestionHeading" class="search-help">Suggested locations</p>
           <ul class="suggestions" aria-labelledby="suggestionHeading"></ul>
         </div>
-        <p id="searchHelp" class="search-help">City and ZIP searches show nearby centers across county lines. Distances are straight-line estimates.</p>
-        <div class="filter-row">
-          <label for="radiusSelect">Search radius
-            <select id="radiusSelect" disabled>
-              <option value="5">5 miles</option><option value="10">10 miles</option>
-              <option value="25" selected>25 miles</option><option value="50">50 miles</option><option value="100">100 miles</option>
-            </select>
-          </label>
-          <label for="typeSelect">Center type
-            <select id="typeSelect">
-              <option value="">All types</option><option value="Comprehensive">Comprehensive</option><option value="Affiliate">Affiliate</option>
-            </select>
-          </label>
-        </div>
-        <p id="sampleNotice" class="search-help" hidden><strong>Preview samples</strong> — Choose Youth programs under Center type to see fictional examples.</p>
+        <p id="searchHelp" class="search-help">City and ZIP searches show nearby listings across county lines. Distances are straight-line estimates.</p>
+        <label for="typeSelect">Program type
+          <select id="typeSelect">
+            <option value="">All programs and centers</option>
+            <option value="local-wioa">Local WIOA</option>
+            <option value="california-conservation-corps">California Conservation Corps</option>
+            <option value="job-corps">Federal Job Corps</option>
+            <option value="local-conservation-corps">Local Conservation Corps</option>
+            <option value="youthbuild">Federally Funded YouthBuild</option>
+          </select>
+        </label>
+        <p id="sampleNotice" class="search-help" hidden><strong>Preview samples</strong> — Choose Sample programs to see fictional examples.</p>
         <fieldset id="programFilters" hidden>
-          <legend>Youth program filters</legend>
+          <legend>Additional program filters</legend>
           <div class="filter-row">
             <label for="providerSelect">Provider<select id="providerSelect"><option value="">All providers</option></select></label>
             <label for="categorySelect">Program category<select id="categorySelect"><option value="">All categories</option></select></label>
@@ -184,9 +178,17 @@
             <label for="residentialSelect">Housing<select id="residentialSelect"><option value="">All housing options</option></select></label>
           </div>
         </fieldset>
-        <label for="countySelect">County
-          <select id="countySelect"><option value="">All 58 counties</option></select>
-        </label>
+        <div class="filter-row">
+          <label for="radiusSelect">Search radius
+            <select id="radiusSelect" disabled>
+              <option value="5">5 miles</option><option value="10">10 miles</option>
+              <option value="25" selected>25 miles</option><option value="50">50 miles</option><option value="100">100 miles</option>
+            </select>
+          </label>
+          <label for="countySelect">County
+            <select id="countySelect"><option value="">All 58 counties</option></select>
+          </label>
+        </div>
         <div class="filter-row">
           <button class="reset" id="useLocation" type="button">Use my location</button>
           <button class="reset" id="reset" type="button">Reset map</button>
@@ -194,9 +196,21 @@
         <p id="locationStatus" class="search-help" role="status"></p>
       </section>
       <section class="results" aria-labelledby="resultsTitle">
-        <div class="results-head"><h3 id="resultsTitle">All California centers</h3><span class="count" id="resultCount" role="status"></span></div>
-        <div id="empty" class="empty" hidden></div>
-        <section id="centerDetails" tabindex="-1" aria-label="Selected workforce center" hidden></section>
+        <div class="results-head"><h3 id="resultsTitle">All California listings</h3><span class="count" id="resultCount" role="status"></span></div>
+        <div id="empty" class="empty" hidden>
+          <strong id="emptyMessage"></strong>
+          <p id="emptySuggestion"></p>
+          <h4>Official program directories</h4>
+          <ul>
+            <li><a href="https://edd.ca.gov/en/office_locator/">Local WIOA</a></li>
+            <li><a href="https://ccc.ca.gov/locations/">California Conservation Corps</a></li>
+            <li><a href="https://www.jobcorps.gov/explore/center-locations">Federal Job Corps</a></li>
+            <li><a href="https://ccc.ca.gov/collaborate/local-corps/">Local Conservation Corps</a></li>
+            <li><a href="https://www.dol.gov/agencies/eta/youth/youthbuild">Federally Funded YouthBuild</a></li>
+          </ul>
+          <p>Check each program’s eligibility and availability before applying.</p>
+        </div>
+        <section id="centerDetails" tabindex="-1" aria-label="Selected workforce listing" hidden></section>
         <div id="centerList" class="center-list"></div>
         <section id="unmappedPrograms" aria-labelledby="unmappedTitle" hidden>
           <h4 id="unmappedTitle">Programs without a mapped location</h4>
@@ -205,17 +219,17 @@
         </section>
         <details class="about">
           <summary>About this map and its data</summary>
-          <p>American Job Centers are public one-stop access points for workforce services, including WIOA Title I Adult, Dislocated Worker, and Youth programs. Available services vary by location; contact a center before visiting.</p>
-          <p><strong>Data snapshot:</strong> CareerOneStop Comprehensive and Affiliate American Job Centers, updated September 2026. County boundaries are from the U.S. Census Bureau TIGERweb. Center-to-county assignments use each center’s published coordinates. City and ZIP searches use representative points from the <a href="https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html">U.S. Census Bureau Gazetteer Files</a>. Some postal-only ZIP codes are unavailable.</p>
+          <p>Local WIOA includes program listings with enrollment information and referral centers that can help you find Title I services. Available programs vary by location. This preview adds an initial set of programs from official sources.</p>
+          <p><strong>Data snapshot:</strong> CareerOneStop American Job Centers, updated September 2026. County boundaries are from the U.S. Census Bureau TIGERweb. Center-to-county assignments use each center’s published coordinates. City and ZIP searches use representative points from the <a href="https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html">U.S. Census Bureau Gazetteer Files</a>. Some postal-only ZIP codes are unavailable.</p>
           <p><a href="https://www.careeronestop.org/Developers/Data/comprehensive-and-affiliate-american-job-centers.aspx" target="_blank" rel="noopener">CareerOneStop data source</a> · <a href="https://edd.ca.gov/en/jobs_and_training/Local_Area_Listing" target="_blank" rel="noopener">California local workforce areas</a></p>
         </details>
       </section>
     </aside>
 
-    <section class="map-wrap" aria-label="Interactive map of California workforce centers">
+    <section class="map-wrap" aria-label="Interactive map of California workforce programs">
       <div id="map"></div>
-      <p id="mapUnavailable" hidden>The map is unavailable. You can still search the directory and open center details.</p>
-      <div class="map-legend" aria-hidden="true"><strong>Center type</strong><div class="legend-row"><span class="legend-dot"></span>Comprehensive</div><div class="legend-row"><span class="legend-dot aff"></span>Affiliate</div><div id="programLegend" class="legend-row" hidden><span class="legend-dot program"></span>Youth program</div></div>
+      <p id="mapUnavailable" hidden>The map is unavailable. You can still search the directory and open listing details.</p>
+      <div class="map-legend" aria-hidden="true"><div class="legend-row"><span class="legend-dot"></span>WIOA referral center</div><div id="programLegend" class="legend-row" hidden><span class="legend-dot program"></span>Program location</div></div>
     </section>
     <section class="events-view" id="orientations" aria-labelledby="events-heading" hidden>
       <div class="events-content">
