@@ -4,7 +4,7 @@ The working preview reads `directory-data.json`. A null section uses the existin
 
 ## Center dates and refresh
 
-September 2026 is the release label on CareerOneStop’s American Job Centers bulk download used for the built-in center directory. The workbook preserves this in **Source snapshot**. A newer date on CareerOneStop’s live finder can coexist with that snapshot. **Last verified** is the date staff checked the individual row. The exporter keeps these fields separate and does not set a verification date on its own.
+September 2026 is the release label on CareerOneStop’s American Job Centers bulk download used for the built-in center directory. The workbook preserves this in **Source snapshot**. A newer date on CareerOneStop’s live finder can coexist with that snapshot. **Last verified** is the date staff checked the individual row. The bulk release label stays in the workbook. The exporter does not set a verification date on its own.
 
 The Pages workflow packages the checked-in snapshot on push or manual dispatch. It does not contact CareerOneStop, and the CSV exporter only publishes approved workbook data. Live refresh requires a supported source with authorized access. Once that is available, compare on a schedule by stable center ID, retain the last good data on fetch or validation errors, and surface the last successful check. Keep upstream updates subject to review before publication when they conflict with staff edits.
 
