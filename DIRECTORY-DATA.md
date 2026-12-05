@@ -2,6 +2,12 @@
 
 The working preview reads `directory-data.json`. A null section uses the existing center or orientation snapshot. The preview has no live importer. The private master workbook stays separate from the public repository.
 
+## Center dates and refresh
+
+September 2026 is the release label on CareerOneStop’s American Job Centers bulk download used for the built-in center directory. The workbook preserves this in **Source snapshot**. A newer date on CareerOneStop’s live finder can coexist with that snapshot. **Last verified** is the date staff checked the individual row. The exporter keeps these fields separate and does not set a verification date on its own.
+
+The Pages workflow packages the checked-in snapshot on push or manual dispatch. It does not contact CareerOneStop, and the CSV exporter only publishes approved workbook data. Live refresh requires a supported source with authorized access. Once that is available, compare on a schedule by stable center ID, retain the last good data on fetch or validation errors, and surface the last successful check. Keep upstream updates subject to review before publication when they conflict with staff edits.
+
 ## Publish an approved workbook export
 
 1. Review each proposed listing against its official source and clear the intended use. Add its source URL and verification date in YYYY-MM-DD format. Mark the row **Approved** only after review.

@@ -9,12 +9,17 @@
   (async () => {
     const mapReady = new Promise(resolve => window.addEventListener('DOMContentLoaded', resolve, {once:true}));
     const dataset = await DIRECTORY_DATA;
-    const centers = Array.isArray(dataset?.centers) ? dataset.centers : CENTERS;
+    const hasCenterExport = Array.isArray(dataset?.centers);
+    const centers = hasCenterExport ? dataset.centers : CENTERS;
+    if (hasCenterExport) {
+      document.querySelector('#centerDataSource').textContent = 'The center directory uses the latest export published to this preview.';
+    }
     const programs = Array.isArray(dataset?.programs) ? dataset.programs : [];
     const referralCenters = centers.map(center => ({
       ...center,
       name: center.name.replace(/[\s-]*\bAffiliate\b.*$/i, '').replace(/\s+Comprehensive\b/i, '').trim(),
-      pathway: 'local-wioa'
+      pathway: 'local-wioa',
+      sourceSnapshot: hasCenterExport ? center.sourceSnapshot : 'September 2026'
     }));
     const records = [
       ...programs.map(program => ({...program, id:'program:' + program.id, pathway:program.pathway || 'other-programs'})),
@@ -141,7 +146,7 @@
         ? `<p>Last verified ${esc(c.verified)} · <a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener">Listing source</a></p>`
         : '';
       const youth = c.youthContact ? `<p><strong>Youth contact:</strong> ${esc(c.youthContact)}${c.youthPhone?` · <a href="tel:${esc(c.youthPhone.replace(/[^+\d]/g,''))}">${esc(c.youthPhone)}</a>`:''}</p>` : '';
-      return `<div class="popup"><span class="pill popup-type">${esc(listingLabel(c))}</span><h4>${esc(c.name)}</h4><p>${addr}</p><p>Ask this center about local WIOA Title I programs and how to apply.</p>${contact?`<p>${contact}</p>`:''}${youth}${verification}<div class="popup-actions"><a href="${directions(c)}" target="_blank" rel="noopener">Directions</a>${website?`<a class="secondary" href="${esc(website)}" target="_blank" rel="noopener">Visit website</a>`:''}</div></div>`;
+      return `<div class="popup"><span class="pill popup-type">${esc(listingLabel(c))}</span><h4>${esc(c.name)}</h4><p>${addr}</p><p>Ask this center about local WIOA Title I programs and how to apply.</p>${contact?`<p>${contact}</p>`:''}${youth}${c.sourceSnapshot ? `<p>Source snapshot: ${esc(c.sourceSnapshot)}</p>` : ''}${verification}<div class="popup-actions"><a href="${directions(c)}" target="_blank" rel="noopener">Directions</a>${website?`<a class="secondary" href="${esc(website)}" target="_blank" rel="noopener">Visit website</a>`:''}</div></div>`;
     }
 
     function countyStyle(county){

@@ -93,6 +93,9 @@ def record_from_row(kind, row):
     if kind == "centers":
         for field in ("County", "City", "State", "ZIP", "Street address"):
             required(row, field)
+        # The bulk release label and the date a person checked the record are separate fields.
+        if row.get("Source snapshot"):
+            record["sourceSnapshot"] = row["Source snapshot"]
         record["type"] = required(row, "Center type")
         if record["type"] not in {"Comprehensive", "Affiliate"}:
             raise ValueError("unknown center type")
