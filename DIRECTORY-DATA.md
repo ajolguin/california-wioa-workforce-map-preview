@@ -1,6 +1,6 @@
 # Directory publishing
 
-The working preview reads `directory-data.json`. A null section uses the existing center or orientation snapshot. The preview contains two fictional youth program examples in a separate sample section. They appear only under the Sample programs filter and are excluded from approved CSV exports. The preview has no live importer. The private master workbook stays separate from the public repository.
+The working preview reads `directory-data.json`. A null section uses the existing center or orientation snapshot. The preview has no live importer. The private master workbook stays separate from the public repository.
 
 ## Publish an approved workbook export
 
@@ -21,7 +21,7 @@ The 182 resource-center records remain searchable. Individual programs that have
 
 ## Source checks before kickoff
 
-| Provider | Confirmed by the sample | Still to verify |
+| Provider | Directory information | Still to verify |
 | --- | --- | --- |
 | [California Conservation Corps](https://ccc.ca.gov/locations/) | The statewide locator lists addresses and separates residential and non-residential locations. The Los Angeles location page also describes its training areas. | Confirm which training is offered at each location and what reuse terms apply to a scheduled data export. |
 | [Job Corps](https://www.jobcorps.gov/explore/center-locations) | There is an official center locator and individual center pages, including campus life information for Long Beach. | Confirm active California sites, actual residence options per site, and whether there is an approved structured export. |

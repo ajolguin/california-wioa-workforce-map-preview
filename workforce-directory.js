@@ -11,9 +11,6 @@
     const dataset = await DIRECTORY_DATA;
     const centers = Array.isArray(dataset?.centers) ? dataset.centers : CENTERS;
     const programs = Array.isArray(dataset?.programs) ? dataset.programs : [];
-    const samples = Array.isArray(dataset?.samplePrograms)
-      ? dataset.samplePrograms.map(program => ({...program, id:'sample:' + program.id, sample:true}))
-      : [];
     const referralCenters = centers.map(center => ({
       ...center,
       name: center.name.replace(/[\s-]*\bAffiliate\b.*$/i, '').replace(/\s+Comprehensive\b/i, '').trim(),
@@ -21,8 +18,7 @@
     }));
     const records = [
       ...programs.map(program => ({...program, id:'program:' + program.id, pathway:program.pathway || 'other-programs'})),
-      ...referralCenters,
-      ...samples.map(sample => ({...sample, pathway:'samples'}))
+      ...referralCenters
     ];
     const isProgram = record => record.type === 'Program' || record.type === 'Youth program';
     const hasPin = record => Number.isFinite(record.lat) && Number.isFinite(record.lng);
@@ -35,45 +31,23 @@
     const radiusSelect = document.querySelector('#radiusSelect');
     const typeSelect = document.querySelector('#typeSelect');
     const useLocation = document.querySelector('#useLocation');
-    const programFilters = document.querySelector('#programFilters');
     const unmappedSection = document.querySelector('#unmappedPrograms');
     const unmappedList = document.querySelector('#unmappedList');
-    const programSelections = [
-      [document.querySelector('#providerSelect'), 'provider'],
-      [document.querySelector('#categorySelect'), 'category'],
-      [document.querySelector('#serviceSelect'), 'services'],
-      [document.querySelector('#residentialSelect'), 'residential']
-    ];
     if (records.some(record => record.pathway === 'other-programs')) {
       typeSelect.append(new Option('Other youth programs', 'other-programs'));
     }
-    if (samples.length) typeSelect.append(new Option('Sample programs', 'samples'));
     const pathwayLabels = new Map([
       ['california-conservation-corps', 'California Conservation Corps'],
       ['job-corps', 'Federal Job Corps'],
       ['local-conservation-corps', 'Local Conservation Corps'],
       ['youthbuild', 'YouthBuild']
     ]);
-    const listingLabel = record => record.sample ? 'Sample only' :
-      !isProgram(record) ? 'WIOA referral center' :
+    const listingLabel = record => !isProgram(record) ? 'WIOA referral center' :
       record.pathway === 'local-wioa' ? 'WIOA Title I funded program' :
       record.pathway === 'youthbuild' && record.fundingSourceUrl ? 'Federal YouthBuild grant listing' :
       pathwayLabels.get(record.pathway) || 'Youth program';
 
-    function updateProgramFilters(){
-      const selected = records.filter(record => isProgram(record) && record.pathway === typeSelect.value);
-      for (const [select, field] of programSelections) {
-        select.options.length = 1;
-        const values = new Set(selected.flatMap(program => program[field] || []));
-        for (const value of [...values].sort((a,b) => a.localeCompare(b))) {
-          select.append(new Option(value, value));
-        }
-        select.closest('label').hidden = values.size < 2;
-      }
-      programFilters.hidden = programSelections.every(([select]) => select.closest('label').hidden);
-    }
     document.querySelector('#programLegend').hidden = !programs.length;
-    updateProgramFilters();
     const locationStatus = document.querySelector('#locationStatus');
     const centerList = document.querySelector('#centerList');
     const resultCount = document.querySelector('#resultCount');
@@ -81,6 +55,7 @@
     const centerDetails = document.querySelector('#centerDetails');
     const empty = document.querySelector('#empty');
     const startSearch = document.querySelector('#startSearch');
+    const resetSearch = document.querySelector('#reset');
     const browseAll = document.querySelector('#browseAll');
     const browseCampuses = document.querySelector('#browseCampuses');
     const showAllResults = document.querySelector('#showAllResults');
@@ -89,7 +64,7 @@
     const campusPathways = new Set(['job-corps', 'california-conservation-corps']);
     const counts = Object.fromEntries(COUNTIES.features.map(f => [f.properties.name, 0]));
     for (const record of records) {
-      if (!record.sample && Object.hasOwn(counts, record.county)) counts[record.county] += 1;
+      if (Object.hasOwn(counts, record.county)) counts[record.county] += 1;
     }
 
     Object.keys(counts).sort((a,b) => a.localeCompare(b)).forEach(county => {
@@ -149,13 +124,13 @@
             c.minAge !== undefined ? `${c.minAge} and older` : c.maxAge !== undefined ? `Up to ${c.maxAge}` : ''],
           ['Intake location', c.intakeNote], ['Source checked', c.verified]
         ];
-        const links = c.sample ? [] : [
+        const links = [
           [c.sourceUrl, 'Official program page'], [c.referral, 'How to apply'],
           [directions(c), 'Check drive time'],
           [c.fundingSourceUrl, 'Funding source']
         ];
         return `<div class="popup"><span class="pill popup-type">${esc(listingLabel(c))}</span><h4>${esc(c.name)}</h4>
-          ${c.sample ? '<p><strong>Sample only. This is a fictional listing with illustrative details.</strong></p>' : '<p>Confirm eligibility and current intake with the provider.</p>'}
+          <p>Confirm eligibility and current intake with the provider.</p>
           ${details.filter(([,value]) => value).map(([label,value]) => `<p><strong>${label}:</strong> ${esc(value)}</p>`).join('')}
           <div class="popup-actions">${links.filter(([url]) => /^https?:\/\//i.test(url || '')).map(([url,label]) =>
             `<a href="${esc(url)}" target="_blank" rel="noopener">${label}</a>`).join('')}</div></div>`;
@@ -291,16 +266,12 @@
     function visibleCenters(query, origin, radius){
       const results = [];
       for (const {center, fields} of searchableCenters) {
-        if (center.sample && typeSelect.value !== 'samples') continue;
         if (residentialOnly && !['Residential', 'Both'].includes(center.residential)) continue;
         if (typeSelect.value && center.pathway !== typeSelect.value) continue;
-        if (typeSelect.value && programSelections.some(([select, field]) =>
-          select.value && ![center[field]].flat().includes(select.value))) continue;
         if (origin) {
           if (!hasPin(center)) {
             const localities = places.get(normalize(center.city)) || [];
-            if (localities.some(place => distanceMiles(origin, place) <= radius) ||
-                (center.sample && typeSelect.value === 'samples')) {
+            if (localities.some(place => distanceMiles(origin, place) <= radius)) {
               results.push({center});
             }
             continue;
@@ -334,8 +305,8 @@
 
     function resultCard({center:c, miles}){
       const service = c.services?.length ? c.services.join(' · ') : c.category ||
-        (c.sample ? '' : isProgram(c) ? '' : 'Ask about WIOA enrollment, training and job support.');
-      const phone = c.sample ? '' : phoneLink(c);
+        (isProgram(c) ? '' : 'Ask about WIOA enrollment, training and job support.');
+      const phone = phoneLink(c);
       const website = c.referral || c.sourceUrl || c.website || '';
       const addressText = address(c) || c.serviceArea || c.delivery || '';
       const distance = miles === undefined ? '' : miles < 0.1 ? ' · Less than 0.1 mi' : ` · ${miles.toFixed(1)} mi`;
@@ -349,9 +320,9 @@
         ${c.intakeNote ? `<p>${esc(c.intakeNote)}</p>` : ''}
         ${confirmPathways ? '<p>Check with Pathways that this program counts before enrolling.</p>' : ''}
         <div class="card-actions">
-          ${phone ? `<a href="${phone}">Call ${esc(c.phone)}</a>` : c.phone && !c.sample ? `<span>${esc(c.phone)}</span>` : ''}
-          ${!c.sample && directions(c) ? `<a href="${directions(c)}" target="_blank" rel="noopener">Check drive time</a>` : ''}
-          ${!c.sample && /^https?:\/\//i.test(website) ? `<a href="${esc(website)}" target="_blank" rel="noopener">${c.referral ? 'How to enroll' : website === c.fundingSourceUrl ? 'View federal award' : 'Visit website'}</a>` : ''}
+          ${phone ? `<a href="${phone}">Call ${esc(c.phone)}</a>` : c.phone ? `<span>${esc(c.phone)}</span>` : ''}
+          ${directions(c) ? `<a href="${directions(c)}" target="_blank" rel="noopener">Check drive time</a>` : ''}
+          ${/^https?:\/\//i.test(website) ? `<a href="${esc(website)}" target="_blank" rel="noopener">${c.referral ? 'How to enroll' : website === c.fundingSourceUrl ? 'View federal award' : 'Visit website'}</a>` : ''}
           <button type="button" data-id="${esc(c.id)}" aria-label="Details for ${esc(c.name)}">Details</button>
         </div>
       </article>`;
@@ -365,8 +336,11 @@
       const list = visibleCenters(residentialOnly ? '' : query, origin, radius);
       radiusSelect.disabled = !origin;
       countySelect.disabled = Boolean(origin || residentialOnly);
+      radiusSelect.closest('label').hidden = radiusSelect.disabled;
+      countySelect.closest('label').hidden = countySelect.disabled;
+      resetSearch.hidden = !browsing;
       browseCampuses.setAttribute('aria-pressed', String(residentialOnly));
-      browseAll.hidden = browsing;
+      browseAll.hidden = Boolean(query || origin || selectedCounty || typeSelect.value || statewide || residentialOnly);
       startSearch.hidden = browsing || Boolean(activeId);
       centerDetails.hidden = !list.some(({center}) => center.id === activeId);
       resultsTitle.textContent = residentialOnly ? 'Residential campuses in California' :
@@ -386,7 +360,7 @@
         document.querySelector('#emptyMessage').textContent = origin
           ? `No matching listings within ${radius} miles of ${origin.label}.` : 'No listings match this search.';
         document.querySelector('#emptySuggestion').textContent = origin
-          ? 'Try a larger radius under More search options or check the official directories below.'
+          ? 'Try a larger radius under More options or check the official directories below.'
           : 'Try a California city or ZIP code or check the official directories below.';
         officialDirectories.open = true;
       }
@@ -453,11 +427,10 @@
       updateSuggestions();
       renderList(true);
     });
-    for (const filter of [radiusSelect, typeSelect, ...programSelections.map(([select]) => select)]) {
+    for (const filter of [radiusSelect, typeSelect]) {
       filter.addEventListener('change', () => {
-        if (filter === typeSelect) {
-          if (typeSelect.value && !campusPathways.has(typeSelect.value)) residentialOnly = false;
-          updateProgramFilters();
+        if (filter === typeSelect && typeSelect.value && !campusPathways.has(typeSelect.value)) {
+          residentialOnly = false;
         }
         expandedResults = false;
         activeId = '';
@@ -520,7 +493,6 @@
       residentialOnly = !residentialOnly;
       if (residentialOnly && !campusPathways.has(typeSelect.value)) {
         typeSelect.value = '';
-        updateProgramFilters();
       }
       expandedResults = false;
       activeId = '';
@@ -535,7 +507,7 @@
       centerList.children[nearbyLimit]?.querySelector('a, button')?.focus();
     });
 
-    document.querySelector('#reset').addEventListener('click', () => {
+    resetSearch.addEventListener('click', () => {
       statewide = false;
       residentialOnly = false;
       officialDirectories.open = false;
@@ -544,8 +516,8 @@
       updateSuggestions();
       radiusSelect.value = '25';
       typeSelect.value = '';
-      updateProgramFilters();
       selectCounty('', true);
+      search.focus();
     });
 
     renderList();

@@ -51,10 +51,11 @@
     input:focus,select:focus{outline:2px solid var(--navy);outline-offset:-2px}
     button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
     .brand-mark:focus-visible{outline-color:var(--gold)}
-    .filter-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
-    .filter-row button{min-width:0;min-height:44px;padding:8px 10px;line-height:1.2;overflow-wrap:anywhere}
-    #programFilters{border:0;padding:0;margin:12px 0;min-width:0}
-    #programFilters legend{font-weight:700;font-size:.85rem;color:var(--navy)}
+    .search-tools{display:flex;align-items:flex-start;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-top:8px}
+    .text-action{min-height:44px;padding:0;border:0;background:none;color:var(--navy);font-size:.85rem;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+    .text-action[aria-pressed="true"]{color:var(--red)}
+    .more-filters > label{max-width:300px}
+    .more-filters .text-action{display:block;text-align:left}
     #unmappedPrograms{margin-top:20px}
     #unmappedPrograms .center-list{margin-top:8px}
     .pin.program,.legend-dot.program{background:#306945}
@@ -133,8 +134,8 @@
     .guide ol{margin:8px 0 0;padding-left:21px;line-height:1.5}
     .guide li+li{margin-top:4px}
     .guide p{margin-top:9px}
-    .more-filters{margin:12px 0;color:var(--navy);font-size:.85rem}
-    .more-filters summary{margin-bottom:8px}
+    .more-filters{margin:0;color:var(--navy);font-size:.85rem}
+    .more-filters summary{min-height:44px;align-content:center}.more-filters[open] summary{margin-bottom:8px}
     .search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px}
     .search-submit{min-height:44px;padding:0 14px;color:#fff;background:var(--navy)}
     .results-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
@@ -207,9 +208,9 @@
             <p id="suggestionHeading" class="search-help">Suggested locations</p>
             <ul class="suggestions" aria-labelledby="suggestionHeading"></ul>
           </div>
-          <p id="searchHelp" class="search-help">Distances are straight-line estimates. Open directions to check drive time.</p>
+          <p id="searchHelp" class="search-help">Distances are approximate. Use directions to check drive time.</p>
         </form>
-        <label for="typeSelect">What are you interested in?
+        <label for="typeSelect">Program type
           <select id="typeSelect">
             <option value="">All programs and job centers</option>
             <option value="local-wioa">Local WIOA</option>
@@ -219,31 +220,23 @@
             <option value="youthbuild">YouthBuild</option>
           </select>
         </label>
-        <div class="filter-row">
-          <button class="reset" id="useLocation" type="button">Use my location</button>
-          <button class="reset" id="browseCampuses" type="button" aria-pressed="false">Browse campuses statewide</button>
+        <div class="search-tools">
+          <button class="text-action" id="useLocation" type="button">Use my location</button>
+          <button class="text-action" id="reset" type="button" hidden>Clear search</button>
         </div>
         <details class="more-filters">
-          <summary>More search options</summary>
-          <div class="filter-row">
-            <label for="radiusSelect">Search radius
-              <select id="radiusSelect" disabled>
-                <option value="5">5 miles</option><option value="10">10 miles</option>
-                <option value="25" selected>25 miles</option><option value="50">50 miles</option><option value="100">100 miles</option>
-              </select>
-            </label>
-            <label for="countySelect">County<select id="countySelect"><option value="">All 58 counties</option></select></label>
-          </div>
-          <fieldset id="programFilters" hidden>
-            <legend>Additional program filters</legend>
-            <div class="filter-row">
-              <label for="providerSelect">Provider<select id="providerSelect"><option value="">All providers</option></select></label>
-              <label for="categorySelect">Program category<select id="categorySelect"><option value="">All categories</option></select></label>
-              <label for="serviceSelect">Service<select id="serviceSelect"><option value="">All services</option></select></label>
-              <label for="residentialSelect">Housing<select id="residentialSelect"><option value="">All housing options</option></select></label>
-            </div>
-          </fieldset>
-          <button class="reset" id="reset" type="button">Reset search</button>
+          <summary>More options</summary>
+          <label for="radiusSelect" hidden>Distance
+            <select id="radiusSelect" disabled>
+              <option value="5">5 miles</option><option value="10">10 miles</option>
+              <option value="25" selected>25 miles</option><option value="50">50 miles</option><option value="100">100 miles</option>
+            </select>
+          </label>
+          <label for="countySelect">County
+            <select id="countySelect"><option value="">All 58 counties</option></select>
+          </label>
+          <button class="text-action" id="browseCampuses" type="button" aria-pressed="false">Browse residential campuses</button>
+          <button class="text-action" id="browseAll" type="button">Browse all locations</button>
         </details>
         <p id="locationStatus" class="search-help" role="status"></p>
       </section>
@@ -255,7 +248,6 @@
           <p id="emptySuggestion"></p>
         </div>
         <div class="results-actions">
-          <button id="browseAll" class="reset" type="button">Browse all locations</button>
           <a class="map-jump" href="#map-panel">View map</a>
         </div>
         <section id="centerDetails" tabindex="-1" aria-label="Selected workforce listing" hidden></section>
