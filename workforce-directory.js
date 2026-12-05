@@ -53,6 +53,7 @@
     const resultCount = document.querySelector('#resultCount');
     const resultsTitle = document.querySelector('#resultsTitle');
     const centerDetails = document.querySelector('#centerDetails');
+    const centerDetailsContent = document.querySelector('#centerDetailsContent');
     const empty = document.querySelector('#empty');
     const startSearch = document.querySelector('#startSearch');
     const resetSearch = document.querySelector('#reset');
@@ -75,7 +76,6 @@
     let statewide = false;
     let residentialOnly = false;
     let expandedResults = false;
-    let activeId = '';
     let browserLocation = null;
     let locationRequest = 0;
     let visiblePins = new Set();
@@ -126,7 +126,7 @@
         ];
         const links = [
           [c.sourceUrl, 'Official program page'], [c.referral, 'How to apply'],
-          [directions(c), 'Check drive time'],
+          [directions(c), 'Directions'],
           [c.fundingSourceUrl, 'Funding source']
         ];
         return `<div class="popup"><span class="pill popup-type">${esc(listingLabel(c))}</span><h4>${esc(c.name)}</h4>
@@ -142,7 +142,7 @@
         ? `<p>Last verified ${esc(c.verified)} · <a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener">Listing source</a></p>`
         : '';
       const youth = c.youthContact ? `<p><strong>Youth contact:</strong> ${esc(c.youthContact)}${c.youthPhone?` · <a href="tel:${esc(c.youthPhone.replace(/[^+\d]/g,''))}">${esc(c.youthPhone)}</a>`:''}</p>` : '';
-      return `<div class="popup"><span class="pill popup-type">${esc(listingLabel(c))}</span><h4>${esc(c.name)}</h4><p>${addr}</p><p>Ask this center about local WIOA Title I programs and how to apply.</p>${contact?`<p>${contact}</p>`:''}${youth}${verification}<div class="popup-actions"><a href="${directions(c)}" target="_blank" rel="noopener">Get directions</a>${website?`<a class="secondary" href="${esc(website)}" target="_blank" rel="noopener">Visit website</a>`:''}</div></div>`;
+      return `<div class="popup"><span class="pill popup-type">${esc(listingLabel(c))}</span><h4>${esc(c.name)}</h4><p>${addr}</p><p>Ask this center about local WIOA Title I programs and how to apply.</p>${contact?`<p>${contact}</p>`:''}${youth}${verification}<div class="popup-actions"><a href="${directions(c)}" target="_blank" rel="noopener">Directions</a>${website?`<a class="secondary" href="${esc(website)}" target="_blank" rel="noopener">Visit website</a>`:''}</div></div>`;
     }
 
     function countyStyle(county){
@@ -188,7 +188,6 @@
         const marker = L.marker([c.lat,c.lng],{icon,title:c.name,keyboard:true});
         marker.bindTooltip(`<strong>${esc(c.name)}</strong><br>${esc(c.city)} · ${esc(listingLabel(c))}`,{direction:'top',offset:[0,-17],className:'center-tip'});
         marker.bindPopup(popupHtml(c),{maxWidth:330});
-        marker.on('click', () => { activeId = c.id; centerDetails.innerHTML = popupHtml(c); renderList(); });
         markerById.set(c.id,marker);
       });
       map.addLayer(markers);
@@ -311,7 +310,7 @@
       const addressText = address(c) || c.serviceArea || c.delivery || '';
       const distance = miles === undefined ? '' : miles < 0.1 ? ' · Less than 0.1 mi' : ` · ${miles.toFixed(1)} mi`;
       const confirmPathways = ['local-conservation-corps', 'youthbuild'].includes(c.pathway);
-      return `<article class="center-card ${activeId === c.id ? 'is-active' : ''}">
+      return `<article class="center-card">
         <span class="pill">${esc(listingLabel(c))}</span>
         <h4>${esc(c.name)}</h4>
         <p class="meta">${esc(addressText + distance)}</p>
@@ -321,9 +320,9 @@
         ${confirmPathways ? '<p>Check with Pathways that this program counts before enrolling.</p>' : ''}
         <div class="card-actions">
           ${phone ? `<a href="${phone}">Call ${esc(c.phone)}</a>` : c.phone ? `<span>${esc(c.phone)}</span>` : ''}
-          ${directions(c) ? `<a href="${directions(c)}" target="_blank" rel="noopener">Check drive time</a>` : ''}
+          ${directions(c) ? `<a href="${directions(c)}" target="_blank" rel="noopener">Directions</a>` : ''}
           ${/^https?:\/\//i.test(website) ? `<a href="${esc(website)}" target="_blank" rel="noopener">${c.referral ? 'How to enroll' : website === c.fundingSourceUrl ? 'View federal award' : 'Visit website'}</a>` : ''}
-          <button type="button" data-id="${esc(c.id)}" aria-label="Details for ${esc(c.name)}">Details</button>
+          <button type="button" data-id="${esc(c.id)}" aria-haspopup="dialog" aria-label="Details for ${esc(c.name)}">Details</button>
         </div>
       </article>`;
     }
@@ -341,8 +340,7 @@
       resetSearch.hidden = !browsing;
       browseCampuses.setAttribute('aria-pressed', String(residentialOnly));
       browseAll.hidden = Boolean(query || origin || selectedCounty || typeSelect.value || statewide || residentialOnly);
-      startSearch.hidden = browsing || Boolean(activeId);
-      centerDetails.hidden = !list.some(({center}) => center.id === activeId);
+      startSearch.hidden = browsing;
       resultsTitle.textContent = residentialOnly ? 'Residential campuses in California' :
         origin ? `Within ${radius} miles of ${origin.label}` :
         selectedCounty ? `${cleanCounty(selectedCounty)} County` :
@@ -381,23 +379,15 @@
     function openCenter(id){
       const c = records.find(x => x.id===id);
       if (!c) return;
-      activeId = id;
-      centerDetails.innerHTML = popupHtml(c);
-      renderList();
-      centerDetails.focus();
-      const marker = markerById.get(id);
-      if (marker) {
-        const point = marker.getLatLng();
-        map.setView(point, Math.max(map.getZoom(),12), {animate:false});
-        L.popup({maxWidth:330}).setLatLng(point).setContent(popupHtml(c)).openOn(map);
-      }
+      centerDetails.setAttribute('aria-label', `Details for ${c.name}`);
+      centerDetailsContent.innerHTML = popupHtml(c);
+      centerDetails.showModal();
     }
 
     function selectCounty(county, fit){
       selectedCounty = county;
       expandedResults = false;
       countySelect.value = county;
-      activeId = '';
       countyLayers.forEach((layer,name) => layer.setStyle(countyStyle(name)));
       map?.closePopup();
       renderList(fit);
@@ -422,7 +412,6 @@
       if (places.get(placeQuery(normalize(search.value)))?.length > 1) {
         locationStatus.textContent = 'More than one California place has that name. Enter a ZIP code for nearby results.';
       }
-      activeId = '';
       map?.closePopup();
       updateSuggestions();
       renderList(true);
@@ -433,7 +422,6 @@
           residentialOnly = false;
         }
         expandedResults = false;
-        activeId = '';
         map?.closePopup();
         renderList(true);
       });
@@ -460,7 +448,6 @@
         expandedResults = false;
         search.value = '';
         updateSuggestions();
-        activeId = '';
         locationStatus.textContent = 'Showing nearby California listings.';
         map?.closePopup();
         renderList(true);
@@ -495,7 +482,6 @@
         typeSelect.value = '';
       }
       expandedResults = false;
-      activeId = '';
       map?.closePopup();
       renderList(true);
       if (residentialOnly) officialDirectories.open = true;
