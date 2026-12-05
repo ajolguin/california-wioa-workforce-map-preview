@@ -12,6 +12,13 @@ import tempfile
 from urllib.parse import urlsplit
 
 STATUSES = {"Needs review", "Approved", "Archived"}
+PROGRAM_PATHWAYS = {
+    "Local WIOA": "local-wioa",
+    "California Conservation Corps": "california-conservation-corps",
+    "Federal Job Corps": "job-corps",
+    "Local Conservation Corps": "local-conservation-corps",
+    "Federally Funded YouthBuild": "youthbuild",
+}
 RESIDENTIAL = {"Residential", "Non-residential", "Both", "Not confirmed"}
 KINDS = {
     "centers": ("Center ID", "Center name", "Source URL", "Last verified"),
@@ -92,7 +99,14 @@ def record_from_row(kind, row):
             record["website"] = url(row["Website"])
         return record
 
+    pathway = row.get("Program pathway")
     record["type"] = "Youth program"
+    if pathway:
+        if pathway not in PROGRAM_PATHWAYS:
+            raise ValueError("unknown program pathway")
+        record.update(type="Program", pathway=PROGRAM_PATHWAYS[pathway])
+    if row.get("Federal grant source URL"):
+        record["fundingSourceUrl"] = url(row["Federal grant source URL"])
     record["provider"] = required(row, "Provider")
     if not any(record.get(field) for field in ("county", "city", "serviceArea", "delivery")):
         raise ValueError("provide a location, service area, or delivery mode")

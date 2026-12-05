@@ -27,7 +27,7 @@
     button,input,select{font:inherit}
     button,a{touch-action:manipulation}
     a{color:var(--red)}
-    .app{height:100%;display:grid;grid-template-columns:minmax(340px,430px) 1fr;grid-template-rows:auto 1fr}
+    .app{height:100%;display:grid;grid-template-columns:minmax(370px,470px) 1fr;grid-template-rows:auto 1fr}
     header{grid-column:1/-1;background:var(--navy);color:#fff;padding:12px 24px;border-bottom:4px solid var(--red);display:flex;gap:24px;align-items:center;justify-content:space-between;position:relative;z-index:900;box-shadow:0 6px 24px rgb(16 39 73 / 20%)}
     .brand{display:flex;gap:16px;align-items:center;min-width:0}
     .brand-mark{display:block;flex:0 0 auto;border-radius:12px;background:var(--white);padding:4px}
@@ -128,8 +128,28 @@
     .event-help h3{margin:0;font-size:1.1rem}
     @media(max-width:800px){header{flex-wrap:wrap;gap:8px}.site-nav{width:100%}.events-view{order:1}.events-content{padding:24px 18px 36px}}
     @media(max-width:800px){
-      html,body{height:auto;min-height:100%}.app{height:auto;min-height:100vh;display:flex;flex-direction:column}header{padding:12px 16px}.brand{gap:12px}.brand-mark img{width:52px;height:52px}.school-name{font-size:.73rem}.header-stat{display:none}.map-wrap{height:56vh;min-height:420px;order:1}.sidebar{order:2;overflow:visible;border:0}.intro{padding:20px 18px 14px}.controls{padding:14px 18px}.results{padding:18px}.map-legend{bottom:20px}
+      html,body{height:auto;min-height:100%}.app{height:auto;min-height:100vh;display:flex;flex-direction:column}header{padding:12px 16px}.brand{gap:12px}.brand-mark img{width:52px;height:52px}.school-name{font-size:.73rem}.header-stat{display:none}.map-wrap{height:52vh;min-height:320px;order:2}.sidebar{order:1;overflow:visible;border:0}.intro{padding:20px 18px 14px}.controls{padding:14px 18px}.results{padding:18px}.map-legend{bottom:20px}
     }
+    .guide{margin-top:12px;color:var(--navy);font-size:.88rem}
+    .guide summary,.more-filters summary{cursor:pointer;font-weight:800}
+    .guide ol{margin:8px 0 0;padding-left:21px;line-height:1.5}
+    .guide li+li{margin-top:4px}
+    .guide p{margin-top:9px}
+    .more-filters{margin:12px 0;color:var(--navy);font-size:.85rem}
+    .more-filters summary{margin-bottom:8px}
+    .search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px}
+    .search-submit{min-height:44px;padding:0 14px;color:#fff;background:var(--navy)}
+    .results-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+    .results-actions .reset{min-height:42px;padding:8px 12px}
+    .map-jump{display:none}
+    .center-card{cursor:default}
+    .center-card:hover{transform:none;box-shadow:none}
+    .center-card h4{margin:7px 0;color:var(--navy);line-height:1.25}
+    .center-card p{margin:5px 0;font-size:.86rem;line-height:1.45}
+    .card-actions{display:flex;flex-wrap:wrap;gap:6px 15px;align-items:center;margin-top:7px}
+    .card-actions a,.card-actions button{min-height:34px;display:inline-flex;align-items:center;font-size:.82rem;font-weight:800}
+    .card-actions button{background:none;border:0;padding:0;color:var(--navy);cursor:pointer;text-decoration:underline}
+    @media(max-width:800px){.map-jump{display:inline-flex;align-items:center;min-height:42px;font-size:.85rem;font-weight:800}}
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
@@ -140,64 +160,103 @@
         <a class="brand-mark" href="https://pathwayscharterschool.org/" aria-label="Pathways Academy Charter School website"><img src="pathways-academy-logo.png" width="64" height="64" alt=""></a>
         <div><span class="school-name">Pathways Academy Charter School</span><h1>California Workforce Connections</h1></div>
       </div>
-      <div class="header-stat"><strong id="totalStat">182</strong><span>California<br>service locations</span></div>
       <nav class="site-nav" aria-label="Main navigation">
-        <a id="show-map" href="#map-view" aria-current="page">Center map</a>
+        <a id="show-map" href="#map-view" aria-current="page">Find a program</a>
         <a id="show-events" href="#orientations">Orientations &amp; Info Sessions</a>
       </nav>
     </header>
 
-    <aside class="sidebar" aria-label="Workforce center finder">
+    <aside class="sidebar" aria-label="Workforce program finder">
       <section class="intro">
-        <p class="eyebrow">WIOA Title I access points</p>
-        <h2>Find support close to home.</h2>
-        <p>Choose a county, search your city, or select a map pin to find public workforce centers for career guidance, training referrals, job search support, and youth services.</p>
+        <h2>Find a program for graduation</h2>
+        <p>Pathways requires enrollment in a designated workforce development program to earn your diploma.</p>
+        <details class="guide">
+          <summary>See the enrollment steps</summary>
+          <ol>
+            <li>Call a program and ask for an orientation or information session.</li>
+            <li>Sign up and complete enrollment with the program.</li>
+            <li>Tell your Pathways advisor who your case manager is.</li>
+            <li>Pathways verifies enrollment and lets your teacher know.</li>
+          </ol>
+          <p><strong>What to say when you call</strong><br>“Hi, I’m a Pathways student. I’d like to attend an orientation and learn how to enroll.”</p>
+        </details>
       </section>
-      <section class="controls" aria-label="Map filters">
-        <label for="search">Search by city, ZIP, county, or center</label>
-        <div class="search-wrap"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m16.2 16.2 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search" type="search" placeholder="e.g. Lakewood or 90712" autocomplete="off" maxlength="120" aria-describedby="searchHelp"></div>
-        <div id="searchSuggestions" hidden>
-          <p id="suggestionHeading" class="search-help">Suggested locations</p>
-          <ul class="suggestions" aria-labelledby="suggestionHeading"></ul>
-        </div>
-        <p id="searchHelp" class="search-help">City and ZIP searches show nearby centers across county lines. Distances are straight-line estimates.</p>
-        <div class="filter-row">
-          <label for="radiusSelect">Search radius
-            <select id="radiusSelect" disabled>
-              <option value="5">5 miles</option><option value="10">10 miles</option>
-              <option value="25" selected>25 miles</option><option value="50">50 miles</option><option value="100">100 miles</option>
-            </select>
-          </label>
-          <label for="typeSelect">Center type
-            <select id="typeSelect">
-              <option value="">All types</option><option value="Comprehensive">Comprehensive</option><option value="Affiliate">Affiliate</option>
-            </select>
-          </label>
-        </div>
-        <p id="sampleNotice" class="search-help" hidden><strong>Preview samples</strong> — Choose Youth programs under Center type to see fictional examples.</p>
-        <fieldset id="programFilters" hidden>
-          <legend>Youth program filters</legend>
-          <div class="filter-row">
-            <label for="providerSelect">Provider<select id="providerSelect"><option value="">All providers</option></select></label>
-            <label for="categorySelect">Program category<select id="categorySelect"><option value="">All categories</option></select></label>
-            <label for="serviceSelect">Service<select id="serviceSelect"><option value="">All services</option></select></label>
-            <label for="residentialSelect">Housing<select id="residentialSelect"><option value="">All housing options</option></select></label>
+      <section class="controls" aria-label="Find nearby programs">
+        <form id="locationSearch" role="search">
+          <label for="search">Enter your California city or ZIP code</label>
+          <div class="search-row">
+            <div class="search-wrap"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m16.2 16.2 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search" type="search" placeholder="e.g. Santa Maria or 93454" autocomplete="off" maxlength="120" aria-describedby="searchHelp"></div>
+            <button class="reset search-submit" type="submit">Search</button>
           </div>
-        </fieldset>
-        <label for="countySelect">County
-          <select id="countySelect"><option value="">All 58 counties</option></select>
+          <div id="searchSuggestions" hidden>
+            <p id="suggestionHeading" class="search-help">Suggested locations</p>
+            <ul class="suggestions" aria-labelledby="suggestionHeading"></ul>
+          </div>
+          <p id="searchHelp" class="search-help">Distances are straight-line estimates. Open directions to check drive time.</p>
+        </form>
+        <label for="typeSelect">What are you interested in?
+          <select id="typeSelect">
+            <option value="">All programs and job centers</option>
+            <option value="local-wioa">Get job or training help · Local WIOA</option>
+            <option value="california-conservation-corps">Get paid to train outdoors · California Conservation Corps</option>
+            <option value="job-corps">Explore career training · Federal Job Corps</option>
+            <option value="local-conservation-corps">Find local conservation work · Local Conservation Corps</option>
+            <option value="youthbuild">Finish school and learn a trade · YouthBuild</option>
+          </select>
         </label>
         <div class="filter-row">
           <button class="reset" id="useLocation" type="button">Use my location</button>
-          <button class="reset" id="reset" type="button">Reset map</button>
+          <button class="reset" id="browseCampuses" type="button" aria-pressed="false">Browse campuses statewide</button>
         </div>
+        <details class="more-filters">
+          <summary>More search options</summary>
+          <div class="filter-row">
+            <label for="radiusSelect">Search radius
+              <select id="radiusSelect" disabled>
+                <option value="5">5 miles</option><option value="10">10 miles</option>
+                <option value="25" selected>25 miles</option><option value="50">50 miles</option><option value="100">100 miles</option>
+              </select>
+            </label>
+            <label for="countySelect">County<select id="countySelect"><option value="">All 58 counties</option></select></label>
+          </div>
+          <fieldset id="programFilters" hidden>
+            <legend>Additional program filters</legend>
+            <div class="filter-row">
+              <label for="providerSelect">Provider<select id="providerSelect"><option value="">All providers</option></select></label>
+              <label for="categorySelect">Program category<select id="categorySelect"><option value="">All categories</option></select></label>
+              <label for="serviceSelect">Service<select id="serviceSelect"><option value="">All services</option></select></label>
+              <label for="residentialSelect">Housing<select id="residentialSelect"><option value="">All housing options</option></select></label>
+            </div>
+          </fieldset>
+          <button class="reset" id="reset" type="button">Reset search</button>
+        </details>
         <p id="locationStatus" class="search-help" role="status"></p>
       </section>
       <section class="results" aria-labelledby="resultsTitle">
-        <div class="results-head"><h3 id="resultsTitle">All California centers</h3><span class="count" id="resultCount" role="status"></span></div>
-        <div id="empty" class="empty" hidden></div>
-        <section id="centerDetails" tabindex="-1" aria-label="Selected workforce center" hidden></section>
+        <div class="results-head"><h3 id="resultsTitle" tabindex="-1">Nearby programs</h3><span class="count" id="resultCount" role="status"></span></div>
+        <p id="startSearch" class="search-help">Enter a city or ZIP code to see nearby options.</p>
+        <div id="empty" class="empty" hidden>
+          <strong id="emptyMessage"></strong>
+          <p id="emptySuggestion"></p>
+        </div>
+        <div class="results-actions">
+          <button id="browseAll" class="reset" type="button">Browse all locations</button>
+          <a class="map-jump" href="#map-panel">View map</a>
+        </div>
+        <section id="centerDetails" tabindex="-1" aria-label="Selected workforce listing" hidden></section>
         <div id="centerList" class="center-list"></div>
+        <div class="results-actions"><button id="showAllResults" class="reset" type="button" hidden></button></div>
+        <details id="officialDirectories" class="about">
+          <summary>Official program directories</summary>
+          <ul>
+            <li><a href="https://edd.ca.gov/en/office_locator/">Local WIOA and job centers</a></li>
+            <li><a href="https://ccc.ca.gov/locations/">California Conservation Corps</a></li>
+            <li><a href="https://www.jobcorps.gov/explore/center-locations">Federal Job Corps</a></li>
+            <li><a href="https://ccc.ca.gov/collaborate/local-corps/">Local Conservation Corps</a></li>
+            <li><a href="https://www.dol.gov/agencies/eta/youth/youthbuild">Federally funded YouthBuild</a></li>
+            <li><a href="https://youthbuild.org/our-programs/">Other local YouthBuild programs</a> · Ask Pathways if a program counts.</li>
+          </ul>
+        </details>
         <section id="unmappedPrograms" aria-labelledby="unmappedTitle" hidden>
           <h4 id="unmappedTitle">Programs without a mapped location</h4>
           <p class="search-help">Check the service area with the provider. These programs are outside the radius calculation.</p>
@@ -206,16 +265,16 @@
         <details class="about">
           <summary>About this map and its data</summary>
           <p>American Job Centers are public one-stop access points for workforce services, including WIOA Title I Adult, Dislocated Worker, and Youth programs. Available services vary by location; contact a center before visiting.</p>
-          <p><strong>Data snapshot:</strong> CareerOneStop Comprehensive and Affiliate American Job Centers, updated September 2026. County boundaries are from the U.S. Census Bureau TIGERweb. Center-to-county assignments use each center’s published coordinates. City and ZIP searches use representative points from the <a href="https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html">U.S. Census Bureau Gazetteer Files</a>. Some postal-only ZIP codes are unavailable.</p>
+          <p><strong>Data snapshot:</strong> CareerOneStop American Job Centers, updated September 2026. Additional program locations are checked against provider and agency sources. County boundaries are from the U.S. Census Bureau TIGERweb. Center-to-county assignments use each center’s published coordinates. City and ZIP searches use representative points from the <a href="https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html">U.S. Census Bureau Gazetteer Files</a>. Some postal-only ZIP codes are unavailable.</p>
           <p><a href="https://www.careeronestop.org/Developers/Data/comprehensive-and-affiliate-american-job-centers.aspx" target="_blank" rel="noopener">CareerOneStop data source</a> · <a href="https://edd.ca.gov/en/jobs_and_training/Local_Area_Listing" target="_blank" rel="noopener">California local workforce areas</a></p>
         </details>
       </section>
     </aside>
 
-    <section class="map-wrap" aria-label="Interactive map of California workforce centers">
+    <section id="map-panel" class="map-wrap" aria-label="Interactive map of California workforce programs">
       <div id="map"></div>
       <p id="mapUnavailable" hidden>The map is unavailable. You can still search the directory and open center details.</p>
-      <div class="map-legend" aria-hidden="true"><strong>Center type</strong><div class="legend-row"><span class="legend-dot"></span>Comprehensive</div><div class="legend-row"><span class="legend-dot aff"></span>Affiliate</div><div id="programLegend" class="legend-row" hidden><span class="legend-dot program"></span>Youth program</div></div>
+      <div class="map-legend" aria-hidden="true"><div class="legend-row"><span class="legend-dot"></span>WIOA referral center</div><div id="programLegend" class="legend-row" hidden><span class="legend-dot program"></span>Program location</div></div>
     </section>
     <section class="events-view" id="orientations" aria-labelledby="events-heading" hidden>
       <div class="events-content">

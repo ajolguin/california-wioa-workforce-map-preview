@@ -1,11 +1,11 @@
 # Directory publishing
 
-The working preview reads `directory-data.json`. A null section uses the existing center or orientation snapshot. The preview contains two fictional youth program examples in a separate sample section. They appear only under the Youth programs filter and are excluded from approved CSV exports. The preview has no live importer. The private master workbook stays separate from the public repository.
+The working preview reads `directory-data.json`. A null section uses the existing center or orientation snapshot. The preview contains two fictional youth program examples in a separate sample section. They appear only under the Sample programs filter and are excluded from approved CSV exports. The preview has no live importer. The private master workbook stays separate from the public repository.
 
 ## Publish an approved workbook export
 
 1. Review each proposed listing against its official source and clear the intended use. Add its source URL and verification date in YYYY-MM-DD format. Mark the row **Approved** only after review.
-2. Download the intended master tab as CSV. Keep CSVs, review notes, service credentials, and individual contacts outside the repository. The publisher allows only the fields defined in the Python exporter.
+2. Download the intended master tab as CSV. Use the **Program pathway** and optional **Federal grant source URL** columns for categorized providers. The labels accepted by the exporter are Local WIOA, California Conservation Corps, Federal Job Corps, Local Conservation Corps, and Federally Funded YouthBuild. Keep CSVs, review notes, service credentials, and individual contacts outside the repository. The publisher allows only the fields defined in the Python exporter.
 3. Run the corresponding command against the current snapshot. Use multiple flags to publish the selected sections together.
 
    ```sh
@@ -14,6 +14,10 @@ The working preview reads `directory-data.json`. A null section uses the existin
 
    The other flags are `--centers` and `--orientations`. Omitted sections keep their previous data. On validation failure, the existing file remains in place. Review large removals before using `--allow-large-removals`.
 4. Review the JSON diff, test the preview, and publish only that public snapshot. To roll back, restore the prior reviewed snapshot and redeploy.
+
+## Preview listings
+
+The 182 resource-center records remain searchable. Individual programs that have published enrollment contacts and addresses are stored as separate records. Local WIOA programs need evidence of Title I funding. Residential status comes from the cited provider. The preview publishes selected campuses and links to full provider directories. Confirm Pathways eligibility for local conservation corps and YouthBuild referrals before claiming that a particular program fulfills the graduation requirement.
 
 ## Source checks before kickoff
 

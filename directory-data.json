@@ -1,1 +1,234 @@
-{"schemaVersion":1,"centers":null,"programs":[],"orientations":null,"samplePrograms":[{"id":"sample-training","name":"Sample: In-person youth training","type":"Youth program","provider":"Sample provider","category":"Workforce training","county":"Los Angeles County","city":"Lakewood","lat":33.852,"lng":-118.121,"residential":"Non-residential","delivery":"In person","minAge":16,"maxAge":24,"services":["Career coaching"]},{"id":"sample-virtual","name":"Sample: Virtual youth program","type":"Youth program","provider":"Sample provider","category":"Career readiness","serviceArea":"Illustrative statewide service area","residential":"Not confirmed","delivery":"Virtual","services":["Career coaching"]}]}
+{
+  "schemaVersion": 1,
+  "centers": null,
+  "programs": [
+    {
+      "id": "goodwill-santa-maria-youth",
+      "name": "Goodwill Youth Career Services · Santa Maria",
+      "type": "Program",
+      "pathway": "local-wioa",
+      "provider": "Goodwill Industries of Ventura and Santa Barbara Counties",
+      "address": "204 East Enos Drive",
+      "city": "Santa Maria",
+      "zip": "93454",
+      "county": "Santa Barbara County",
+      "lat": 34.934,
+      "lng": -120.435757,
+      "phone": "805-928-5282",
+      "sourceUrl": "https://gwvsb.org/youth-services/",
+      "referral": "https://gwvsb.org/youth-services/",
+      "verified": "2026-12-05",
+      "address2": "Suite A",
+      "services": [
+        "Job preparation",
+        "Training",
+        "Youth career support"
+      ],
+      "fundingSourceUrl": "https://santabarbara.legistar.com/LegislationDetail.aspx?ID=8086002"
+    },
+    {
+      "id": "lbwin-wioa-youth",
+      "name": "Long Beach WIOA Youth Program",
+      "type": "Program",
+      "pathway": "local-wioa",
+      "provider": "Long Beach Workforce Innovation Network",
+      "address": "508 W Willow St",
+      "city": "Long Beach",
+      "zip": "90806",
+      "county": "Los Angeles County",
+      "lat": 33.804325,
+      "lng": -118.198213,
+      "sourceUrl": "https://longbeach.gov/edo/talent-workforce/youth-services/wioa-youth/",
+      "referral": "https://longbeach.gov/edo/talent-workforce/youth-services/wioa-youth/",
+      "verified": "2026-12-05",
+      "category": "Youth employment and training",
+      "minAge": 16,
+      "maxAge": 24,
+      "eligibility": "Ask the youth center about enrollment and out-of-school youth eligibility.",
+      "phone": "562-570-4700"
+    },
+    {
+      "id": "sdwp-wioa-metro",
+      "name": "San Diego WIOA Training and Job Search",
+      "type": "Program",
+      "pathway": "local-wioa",
+      "provider": "San Diego Workforce Partnership",
+      "address": "4389 Imperial Ave",
+      "city": "San Diego",
+      "zip": "92113",
+      "county": "San Diego County",
+      "lat": 32.704079,
+      "lng": -117.10218,
+      "sourceUrl": "https://workforce.org/training-wioa/",
+      "referral": "https://www.workforce.org/career-centers/",
+      "verified": "2026-12-05",
+      "category": "Employment and training",
+      "phone": "619-319-9675"
+    },
+    {
+      "id": "job-corps-long-beach",
+      "name": "Long Beach Job Corps Center",
+      "type": "Program",
+      "pathway": "job-corps",
+      "provider": "Job Corps",
+      "address": "1903 Santa Fe Ave",
+      "city": "Long Beach",
+      "zip": "90810",
+      "county": "Los Angeles County",
+      "lat": 33.791786,
+      "lng": -118.215518,
+      "sourceUrl": "https://longbeach.jobcorps.gov/campus-life",
+      "referral": "https://longbeach.jobcorps.gov/connect-with-job-corps",
+      "verified": "2026-12-05",
+      "phone": "800-733-5627",
+      "residential": "Residential",
+      "services": [
+        "Career training",
+        "On-campus housing"
+      ]
+    },
+    {
+      "id": "fresno-eoc-local-corps",
+      "name": "Fresno EOC Local Conservation Corps",
+      "type": "Program",
+      "pathway": "local-conservation-corps",
+      "provider": "Fresno Economic Opportunities Commission",
+      "address": "1805 E California Ave",
+      "city": "Fresno",
+      "zip": "93706",
+      "county": "Fresno County",
+      "lat": 36.721458,
+      "lng": -119.790447,
+      "sourceUrl": "https://fresnoeoc.org/lcc/",
+      "referral": "https://fresnoeoc.org/lcc-application/",
+      "verified": "2026-12-05",
+      "phone": "559-264-1048",
+      "services": [
+        "Paid conservation experience",
+        "Job training"
+      ]
+    },
+    {
+      "id": "compton-youthbuild",
+      "name": "Compton YouthBuild",
+      "type": "Program",
+      "pathway": "youthbuild",
+      "provider": "EntreNous Community Empowerment",
+      "address": "1108 N Oleander Ave",
+      "city": "Compton",
+      "zip": "90222",
+      "county": "Los Angeles County",
+      "lat": 33.903427,
+      "lng": -118.229959,
+      "sourceUrl": "https://www.youthbuildcharter.org/apps/pages/comptonsite",
+      "referral": "https://www.entrenousempower.org/apply/",
+      "verified": "2026-12-05",
+      "fundingSourceUrl": "https://www.dol.gov/sites/dolgov/files/ETA/youth/pdfs/2024YB.pdf#page=9",
+      "phone": "310-631-2000",
+      "services": [
+        "High school diploma support",
+        "Construction training"
+      ]
+    },
+    {
+      "id": "ccc-camarillo",
+      "name": "California Conservation Corps Camarillo Center",
+      "type": "Program",
+      "pathway": "california-conservation-corps",
+      "provider": "California Conservation Corps",
+      "address": "3200 Wright Road",
+      "city": "Camarillo",
+      "zip": "93010",
+      "county": "Ventura County",
+      "lat": 34.245138,
+      "lng": -119.103868,
+      "phone": "805-278-2787",
+      "sourceUrl": "https://ccc.ca.gov/locations/Camarillo/",
+      "referral": "https://ccc.ca.gov/join-the-ccc/",
+      "verified": "2026-12-05",
+      "residential": "Residential",
+      "services": [
+        "Paid conservation training",
+        "On-campus housing"
+      ]
+    },
+    {
+      "id": "ccc-los-padres",
+      "name": "California Conservation Corps Los Padres Center",
+      "type": "Program",
+      "pathway": "california-conservation-corps",
+      "provider": "California Conservation Corps",
+      "address": "1530 Madera Avenue",
+      "city": "San Luis Obispo",
+      "zip": "93401",
+      "county": "San Luis Obispo County",
+      "lat": 35.322269,
+      "lng": -120.742948,
+      "phone": "805-549-3561",
+      "sourceUrl": "https://ccc.ca.gov/locations/los-padres/",
+      "referral": "https://ccc.ca.gov/join-the-ccc/",
+      "verified": "2026-12-05",
+      "residential": "Residential",
+      "services": [
+        "Paid conservation training",
+        "On-campus housing"
+      ]
+    },
+    {
+      "id": "job-corps-sacramento",
+      "name": "Sacramento Job Corps Center",
+      "type": "Program",
+      "pathway": "job-corps",
+      "provider": "Job Corps",
+      "address": "3100 Meadowview Road",
+      "city": "Sacramento",
+      "zip": "95832",
+      "county": "Sacramento County",
+      "lat": 38.481436,
+      "lng": -121.472349,
+      "phone": "800-733-5627",
+      "sourceUrl": "https://sacramento.jobcorps.gov/campus-life",
+      "referral": "https://sacramento.jobcorps.gov/connect-with-job-corps",
+      "verified": "2026-12-05",
+      "residential": "Residential",
+      "services": [
+        "Career training",
+        "On-campus housing"
+      ]
+    }
+  ],
+  "orientations": null,
+  "samplePrograms": [
+    {
+      "id": "sample-training",
+      "name": "Sample: In-person youth training",
+      "type": "Youth program",
+      "provider": "Sample provider",
+      "category": "Workforce training",
+      "county": "Los Angeles County",
+      "city": "Lakewood",
+      "lat": 33.852,
+      "lng": -118.121,
+      "residential": "Non-residential",
+      "delivery": "In person",
+      "minAge": 16,
+      "maxAge": 24,
+      "services": [
+        "Career coaching"
+      ]
+    },
+    {
+      "id": "sample-virtual",
+      "name": "Sample: Virtual youth program",
+      "type": "Youth program",
+      "provider": "Sample provider",
+      "category": "Career readiness",
+      "serviceArea": "Illustrative statewide service area",
+      "residential": "Not confirmed",
+      "delivery": "Virtual",
+      "services": [
+        "Career coaching"
+      ]
+    }
+  ]
+}
