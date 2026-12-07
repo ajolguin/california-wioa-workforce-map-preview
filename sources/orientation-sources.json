@@ -170,6 +170,25 @@
     },
 
     {
+      "id": "santa-ana-work-center",
+      "organizer": "City of Santa Ana WORK Center",
+      "venue": "Santa Ana WORK Center",
+      "county": "Orange County",
+      "centerIds": ["32499766"],
+      "adapter": "ics",
+      "url": "https://santa-ana.gov/events/categories/work-center/ical/",
+      "page": "https://santa-ana.gov/events/?filter_categories%5B%5D=WORK+Center",
+      "include": "^Orientation\\s+[–-]\\s+Santa Ana WORK Center$",
+      "delivery": "In person",
+      "descriptionMustMatch": "every other Monday from 10:00 a\\.m\\. to 11:00 a\\.m\\.",
+      "expectedWeekdays": ["Mon"],
+      "minUpcoming": 0,
+      "horizonDays": 60,
+      "verifiedOn": "2026-12-07",
+      "notes": "Every other Monday, 10–11 a.m. The city posts one session at a time, so an empty result is normal between postings (minUpcoming 0); the description check catches schedule or format changes. The center website on the map (santa-ana.org) redirects to santa-ana.gov."
+    },
+
+    {
       "id": "watch-oakland-pic",
       "organizer": "Oakland Private Industry Council",
       "adapter": "watch",

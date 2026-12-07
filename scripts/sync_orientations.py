@@ -81,7 +81,11 @@ def main(argv=None):
     if unknown:
         parser.error(f"unknown source: {', '.join(sorted(unknown))}")
     snapshot = json.loads(args.file.read_text(encoding="utf-8"))
-    pipeline.refresh(snapshot, status, sources, args.today, now=now, only=set(args.only or []) or None)
+    candidates_path = args.sources.with_name("orientation-candidates.json")
+    candidates = (json.loads(candidates_path.read_text(encoding="utf-8")).get("candidates", [])
+                  if candidates_path.exists() else None)
+    pipeline.refresh(snapshot, status, sources, args.today, now=now, only=set(args.only or []) or None,
+                     candidates=candidates)
     report = pipeline.markdown(status, sources, args.today, pipeline.problems(status, sources, args.today))
     if args.report:
         args.report.write_text(report, encoding="utf-8")

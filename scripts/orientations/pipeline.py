@@ -227,7 +227,7 @@ def accept_watch(status, sid, now):
     state.update(status="ok", lastError=None)
 
 
-def refresh(snapshot, status, sources, today, now=None, only=None, log=print):
+def refresh(snapshot, status, sources, today, now=None, only=None, log=print, candidates=None):
     """Update snapshot["orientations"] and status in place. Returns the list of source ids attempted."""
     now = now or datetime.now(timezone.utc)
     rows = snapshot.get("orientations")
@@ -242,7 +242,8 @@ def refresh(snapshot, status, sources, today, now=None, only=None, log=print):
             continue
         attempted.append(sid)
         state = states.setdefault(sid, {"consecutiveFailures": 0, "lastSuccessAt": None})
-        state.update(organizer=source["organizer"], adapter=source["adapter"], centerIds=source.get("centerIds", []),
+        state.update(organizer=source["organizer"], county=source.get("county", ""), adapter=source["adapter"],
+                     url=source.get("page") or source["url"], centerIds=source.get("centerIds", []),
                      lastAttemptAt=iso(now))
         if source["status"] == "paused":
             rows = [r for r in rows if r.get("sourceId") != sid]
@@ -305,12 +306,14 @@ def refresh(snapshot, status, sources, today, now=None, only=None, log=print):
         log(f"{sid}: {len(fresh)} upcoming sessions" + (f" ({len(warnings)} warnings)" if warnings else ""))
     rows = [r for r in rows if not (r.get("sourceId") and (r.get("date") or "9999") < today.isoformat())]
     snapshot["orientations"] = sorted(rows, key=lambda r: (r.get("date") or "9999", r["id"]))
-    summarize(status, sources, snapshot["orientations"], today, now)
+    summarize(status, sources, snapshot["orientations"], today, now, candidates)
     return attempted
 
 
-def summarize(status, sources, rows, today, now):
+def summarize(status, sources, rows, today, now, candidates=None):
     states = status.get("sources", {})
+    if candidates is not None:
+        status["candidates"] = candidates
     known = {s["id"] for s in sources}
     for sid in list(states):
         if sid not in known:
@@ -367,6 +370,10 @@ def markdown(status, sources, today, issues=None):
         upcoming_text = "—" if source["adapter"] == "watch" else str(state.get("upcoming", "—"))
         lines.append(f"| {source['id']} ({source['adapter']}) | {state.get('status', 'never run')} | {upcoming_text} | "
                      f"{(state.get('lastSuccessAt') or 'never')[:16]} | {state.get('consecutiveFailures', 0)} | {note} |")
+    if status.get("candidates"):
+        lines += ["", f"### Possible new sources ({len(status['candidates'])})", "",
+                  "Found by the weekly discovery run and not yet in sources/orientation-sources.json:", ""]
+        lines += [f"- {c.get('site')}: {c.get('title')} ({c.get('url')})" for c in status["candidates"][:20]]
     for source in sources:
         watch = states.get(source["id"], {}).get("watch", {})
         if states.get(source["id"], {}).get("status") == "needs-review":
