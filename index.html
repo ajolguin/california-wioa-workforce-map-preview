@@ -115,13 +115,26 @@
     .events-content{max-width:1080px;margin:auto;padding:32px 24px 48px}
     .events-content h2{font:400 clamp(1.9rem,4vw,2.6rem)/1.1 var(--heading-font);margin:0;color:var(--navy)}
     .events-content p{line-height:1.5}
-    .event-filter{max-width:320px;margin:24px 0 12px}
+    .event-filters{display:grid;grid-template-columns:minmax(240px,1.5fr) repeat(2,minmax(150px,1fr));gap:12px 16px;margin:20px 0 12px;align-items:end}
+    .event-filters label{margin:0}
+    .event-location{min-width:0}
+    .event-location input[type=search]{padding-inline:12px}
+    .event-location .search-row{margin-top:6px}
+    .event-location .reset{min-height:44px;padding-inline:12px}
+    .event-distance{display:flex;gap:8px;align-items:center;margin-top:10px}
+    .event-distance select{width:auto;margin:0}
+    @media(max-width:740px){
+      .event-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .event-location{grid-column:1/-1}
+    }
     .event-status{color:var(--muted)}
     .event-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr));gap:14px}
     .event-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
     .event-card h3{font:400 1.35rem/1.15 var(--heading-font);margin:8px 0;color:var(--navy)}
     .event-card p{margin:6px 0}
-    .event-card .event-meta{font-size:.9rem;color:var(--muted)}
+    .event-card .event-meta{font-size:.9rem;color:var(--muted);overflow-wrap:anywhere}
+    .event-card .event-center{font-weight:800;color:var(--navy)}
+    .event-card>a{display:inline-flex;align-items:center;min-height:44px}
     .event-card a,.event-help a{font-weight:700}
     .event-help{margin-top:24px;padding:18px;border:1px solid var(--line);border-radius:14px;background:white}
     .event-help h3{margin:0;font-size:1.1rem}
@@ -270,11 +283,27 @@
     <section class="events-view" id="orientations" aria-labelledby="events-heading" hidden>
       <div class="events-content">
         <h2 id="events-heading">Orientations &amp; Info Sessions</h2>
-        <p>Find center orientations, information sessions, and introductory meet &amp; greets. Check the organizer’s page for current dates and registration.</p>
-        <div class="event-filter">
-          <label for="event-county">Filter events by county</label>
-          <select id="event-county"><option value="">All 58 counties</option></select>
-        </div>
+        <form id="event-search" class="event-filters" aria-label="Filter orientations">
+          <div class="event-location">
+            <label for="event-place">California city or ZIP code</label>
+            <div class="search-row">
+              <input id="event-place" type="search" placeholder="e.g. Oakland or 94607" maxlength="100">
+              <button class="reset search-submit" type="submit">Find nearby</button>
+            </div>
+          </div>
+          <label for="event-county">County
+            <select id="event-county"><option value="">All counties</option></select>
+          </label>
+          <label for="event-format">Format
+            <select id="event-format"><option value="">All formats</option><option value="in-person">In person</option><option value="online">Online</option></select>
+          </label>
+          <label id="event-distance" class="event-distance" for="event-radius" hidden>Distance
+            <select id="event-radius">
+              <option value="10">10 miles</option><option value="25" selected>25 miles</option>
+              <option value="50">50 miles</option><option value="100">100 miles</option>
+            </select>
+          </label>
+        </form>
         <p id="event-status" class="event-status" role="status"></p>
         <div id="event-list" class="event-list"></div>
         <div class="event-help">
