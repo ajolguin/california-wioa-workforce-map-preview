@@ -135,6 +135,20 @@ def parse_ics(body):
         raise SourceFormatError("Calendar is not valid iCalendar data") from error
 
 
+LOCATION_TEXT = re.compile(
+    r"^(?:(?P<name>[^,\d][^,]*),\s*)?(?P<address>\d+[^,]*(?:,\s*(?:Suite|Ste\.?|Room|Rm\.?|Unit|Floor|#)[^,]*)?),"
+    r"\s*(?P<city>[A-Za-z .'-]+),\s*(?P<state>CA|California)\b,?\s*(?P<zip>9\d{4})(?:-\d{4})?(?:,\s*(?:US|USA|United States))?$",
+    re.I)
+
+
+def location_fields(text):
+    """Split 'Venue, 1 Main St., Suite 2, City, CA, 90001, United States' into address fields."""
+    match = LOCATION_TEXT.match(text.strip())
+    if not match:
+        return dict(text=text)
+    return dict(text=text, **{k: v.strip() for k, v in match.groupdict().items() if v})
+
+
 def ics_events(body, start_date, end_date):
     import recurring_ical_events
 
@@ -156,7 +170,7 @@ def ics_events(body, start_date, end_date):
             uid=f"{component.get('UID', '')}@{start_at.isoformat()}", title=plain(str(component.get("SUMMARY", ""))),
             url=str(component.get("URL", "")), start=start_at, end=end_at, allDay=all_day,
             description=plain(str(component.get("DESCRIPTION", ""))), status=status_of(component.get("STATUS")),
-            online=None, location=dict(text=location),
+            online=None, location=location_fields(location),
         )
 
 

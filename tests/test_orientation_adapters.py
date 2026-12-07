@@ -95,6 +95,14 @@ class IcsTests(unittest.TestCase):
         self.assertEqual(events[0]["start"].hour, 14)
         self.assertEqual(events[0]["end"].hour, 15)
 
+    def test_splits_location_text_into_address_fields(self):
+        fields = adapters.location_fields("Santa Ana WORK Center, 801 W. Civic Center Dr., Suite 200, Santa Ana, "
+                                          "California, 92701, United States")
+        self.assertEqual((fields["address"], fields["city"], fields["zip"]),
+                         ("801 W. Civic Center Dr., Suite 200", "Santa Ana", "92701"))
+        self.assertEqual(adapters.location_fields("Virtual/Remote Services Available"),
+                         {"text": "Virtual/Remote Services Available"})
+
     def test_rejects_non_calendar(self):
         with serve({"https://example.org/cal.ics": "<html>Not found</html>"}):
             with self.assertRaises(SourceFormatError):
