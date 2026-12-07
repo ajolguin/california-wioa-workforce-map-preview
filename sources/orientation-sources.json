@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 1,
+  "defaults": {
+    "horizonDays": 60,
+    "maxStaleDays": 3,
+    "minUpcoming": 1,
+    "status": "active"
+  },
+  "sources": [
+    {
+      "id": "antelope-valley",
+      "organizer": "Antelope Valley AJCC (America's Job Center of California)",
+      "venue": "Antelope Valley AJCC",
+      "county": "Los Angeles County",
+      "centerIds": ["51054"],
+      "adapter": "tribe",
+      "url": "https://avworklocal.com/wp-json/tribe/events/v1/events",
+      "page": "https://avworklocal.com/events/",
+      "include": "^WIOA Orientation$",
+      "delivery": "In person",
+      "when": "9 a.m. and 2 p.m. PT",
+      "descriptionMustMatch": "9:00\\s*a\\.m\\.\\s*&\\s*2:00\\s*p\\.m\\.",
+      "closures": ["2027-01-18", "2027-02-15"],
+      "horizonDays": 89,
+      "legacyIdPrefixes": ["antelope-"],
+      "verifiedOn": "2026-12-07",
+      "notes": "Each listing stands for two sessions (9 a.m. and 2 p.m.); the feed stores them as one 9 a.m.–2 p.m. event, so the description must still confirm both times. The repeating listing excludes holidays; the closures also appear on the county workforce calendar."
+    },
+    {
+      "id": "sonoma-job-link",
+      "organizer": "Sonoma County Job Link",
+      "venue": "Sonoma County Job Link",
+      "county": "Sonoma County",
+      "centerIds": ["46921", "32692233"],
+      "adapter": "jsonld",
+      "pages": ["https://joblink.sonomacounty.gov/events/month/{month:%Y-%m}/?shortcode=4aef12e3"],
+      "months": 3,
+      "page": "https://joblink.sonomacounty.gov/workshops/",
+      "include": "orientation|orientac",
+      "urlMustMatch": "^https://joblink\\.sonomacounty\\.gov/event/(job-link-orientation-3-2|orientacion-de-job-link-2-2)/\\d{4}-\\d{2}-\\d{2}/?$",
+      "delivery": "In person",
+      "horizonDays": 89,
+      "legacyIdPrefixes": ["job-link-orientation-3-2-", "orientacion-de-job-link-2-2-"],
+      "verifiedOn": "2026-12-07",
+      "notes": "English (1–2 p.m.) and Spanish (11 a.m.–12 p.m.) orientations. Monthly calendar pages include past dates, which the pipeline drops."
+    },
+    {
+      "id": "fwdb-pasadena",
+      "organizer": "Foothill Workforce Development Board",
+      "venue": "Foothill Employment and Training Connection",
+      "county": "Los Angeles County",
+      "centerIds": ["31907"],
+      "adapter": "tribe",
+      "url": "https://fwdbworks.org/wp/wp-json/tribe/events/v1/events",
+      "page": "https://fwdbworks.org/wp/events/",
+      "include": "^FWDB Orientation$",
+      "delivery": "In person",
+      "addressOverride": {"address": "1207 E. Green St.", "city": "Pasadena", "zip": "91106"},
+      "confirm": [
+        {"url": "https://fwdbworks.org/wp/", "mustMatch": "1207 E\\.? Green St(?:reet|\\.)?,?\\s+Pasadena,? CA 91106"}
+      ],
+      "verifiedOn": "2026-12-07",
+      "notes": "Mondays 10–11 a.m., plus some Thursdays in January 2027. The feed's venue (FETC, 1207 E. Green St., Pasadena) has no ZIP code. The ZIP comes from the board's own contact block, rechecked every run."
+    },
+    {
+      "id": "crcd-vernon-central",
+      "organizer": "Coalition for Responsible Community Development",
+      "venue": "Vernon-Central/LATTC WorkSource Center",
+      "county": "Los Angeles County",
+      "centerIds": ["32747789"],
+      "adapter": "tribe",
+      "url": "https://coalitionrcd.org/wp-json/tribe/events/v1/events",
+      "page": "https://coalitionrcd.org/programs/workforce-development-for-adults/",
+      "include": "^Orientations\\s+[–-]\\s+Vernon-Central",
+      "displayTitle": "WIOA Orientation",
+      "delivery": "In person",
+      "addressOverride": {"address": "400 W. Washington Blvd., Tom Bradley Center for Student Life", "city": "Los Angeles", "zip": "90015"},
+      "confirm": [
+        {"url": "https://coalitionrcd.org/programs/workforce-development-for-adults/", "mustMatch": "Every Tuesday at 10\\s*AM\\s+Every Thursday at 10\\s*AM"},
+        {"url": "https://coalitionrcd.org/programs/workforce-development-for-adults/", "mustMatch": "Tom Bradley Center for Student Life.{0,40}400 W\\. Washington Blvd\\.?,? Los Angeles,? CA 90015"}
+      ],
+      "expectedWeekdays": ["Tue", "Thu"],
+      "horizonDays": 28,
+      "maxPages": 30,
+      "replacesListings": ["vernon-central-info"],
+      "verifiedOn": "2026-12-07",
+      "notes": "The site's Events Calendar API repeats every occurrence about 82 times (thousands of rows per quarter), so the horizon is short and duplicates are removed by URL and time. The feed has no venue; the address comes from the program page, rechecked every run."
+    },
+    {
+      "id": "ebw-concord-wioa",
+      "organizer": "Contra Costa County Workforce Development Board (Rubicon Programs)",
+      "venue": "Concord AJCC – Rubicon",
+      "county": "Contra Costa County",
+      "centerIds": ["77005"],
+      "adapter": "mec",
+      "url": "https://www.eastbayworks.com/events/onsite-wioa-info-session-625-124-429-157/",
+      "eventId": 8457,
+      "calendarUrl": "https://www.eastbayworks.com/calendar/",
+      "displayTitle": "WIOA Information Session",
+      "delivery": "In person",
+      "addressOverride": {"address": "4071 Port Chicago Highway, Suite 25, Conference Room A", "city": "Concord", "zip": "94520"},
+      "confirm": [
+        {"url": "https://www.eastbayworks.com/events/onsite-wioa-info-session-625-124-429-157/", "mustMatch": "4071 Port Chicago Highway, Suite 25, Conference Room A, Concord ?, CA 94520"}
+      ],
+      "expectedWeekdays": ["Tue"],
+      "horizonDays": 62,
+      "replacesListings": ["concord-wioa-*"],
+      "verifiedOn": "2026-12-07",
+      "notes": "Second Tuesday of each month, 10–11 a.m. East Bay Works runs Modern Events Calendar; see the mec adapter for the time-shift checks."
+    },
+    {
+      "id": "ebw-oakland-virtual",
+      "organizer": "Oakland Private Industry Council",
+      "venue": "Oakland Career Center West & Downtown",
+      "county": "Alameda County",
+      "centerIds": ["32747961", "32765942"],
+      "adapter": "mec",
+      "url": "https://www.eastbayworks.com/events/opic-wioa-orientation-wednesday-at-2pm-via-zoom/",
+      "eventId": 8171,
+      "calendarUrl": "https://www.eastbayworks.com/calendar/",
+      "displayTitle": "Virtual WIOA Orientation",
+      "delivery": "Online",
+      "confirm": [
+        {"url": "https://www.eastbayworks.com/events/opic-wioa-orientation-wednesday-at-2pm-via-zoom/", "mustMatch": "Orientations every Wednesday at 2\\s*pm via Zoom"}
+      ],
+      "expectedWeekdays": ["Wed"],
+      "horizonDays": 62,
+      "replacesListings": ["oakland-online-*"],
+      "verifiedOn": "2026-12-07",
+      "notes": "Weekly on Wednesdays at 2 p.m. by Zoom. The organizer publishes a start time only."
+    },
+    {
+      "id": "ebw-martinez-wioa",
+      "organizer": "Rubicon Programs (Contra Costa AJCC)",
+      "venue": "Martinez Adult Education",
+      "county": "Contra Costa County",
+      "centerIds": [],
+      "adapter": "mec",
+      "url": "https://www.eastbayworks.com/events/wioa-information-sessions-event/",
+      "eventId": 11525,
+      "calendarUrl": "https://www.eastbayworks.com/calendar/",
+      "displayTitle": "WIOA Information Session",
+      "delivery": "In person",
+      "addressOverride": {"address": "600 F Street", "city": "Martinez", "zip": "94553"},
+      "confirm": [
+        {"url": "https://mae.martinezusd.net/", "mustMatch": "Martinez Adult Education Address: 600 F Street Martinez, CA 94553"}
+      ],
+      "minUpcoming": 0,
+      "horizonDays": 62,
+      "verifiedOn": "2026-12-07",
+      "notes": "One-off in-person session at Martinez Adult Education (not a separate center on the map). iCal and the event page say Dec 8–9 while the calendar shows one 1–2 p.m. session on Dec 8; only the calendar date is published. Pause this source once the event page is removed."
+    },
+    {
+      "id": "oc-workforce-solutions",
+      "organizer": "OC Workforce Solutions (Orange County Development Board)",
+      "venue": "OC Workforce Solutions",
+      "county": "Orange County",
+      "centerIds": ["31576154", "32728338", "32856135"],
+      "adapter": "sitemap",
+      "sitemapUrl": "https://www.ocworkforcesolutions.com/event-pages-sitemap.xml",
+      "urlPattern": "/event-details/career-services-information-session-(?P<date>\\d{4}-\\d{2}-\\d{2})-\\d{2}-\\d{2}$",
+      "page": "https://www.ocworkforcesolutions.com/events",
+      "include": "^Career Services Information Session$",
+      "delivery": "from-source",
+      "expectedWeekdays": ["Wed", "Sat"],
+      "horizonDays": 35,
+      "maxPages": 20,
+      "verifiedOn": "2026-12-07",
+      "notes": "Wix site: the events list is rendered by JavaScript, but each event has its own page with correct schema.org data (Microsoft Teams, 10–10:30 a.m.)."
+    },
+
+    {
+      "id": "watch-oakland-pic",
+      "organizer": "Oakland Private Industry Council",
+      "adapter": "watch",
+      "url": "https://oaklandpic.org/the-wioa-connection/",
+      "centerIds": ["32747961"],
+      "backsListings": ["oakland-in-person"],
+      "verifiedOn": "2026-12-07",
+      "notes": "In-person WIOA orientation and enrollment, third Tuesday at 1 p.m. (staff listing)."
+    },
+    {
+      "id": "watch-unity-council",
+      "organizer": "The Unity Council",
+      "adapter": "watch",
+      "url": "https://unitycouncil.org/program/career-center/",
+      "centerIds": ["31255880", "59590"],
+      "backsListings": [],
+      "verifiedOn": "2026-12-07",
+      "notes": "Conflict, not published: this page says Spanish on Mondays and English on Wednesdays at 2 p.m.; the East Bay Works calendar (events 7416/7417) shows Spanish on Mondays and Fridays. Staff must confirm with the Unity Council before listing."
+    },
+    {
+      "id": "watch-monterey",
+      "organizer": "Monterey County Works",
+      "adapter": "watch",
+      "url": "https://montereycountyworks.com/job-seekers/wioa-online-orientation/",
+      "centerIds": ["81985", "32802176", "32819958"],
+      "backsListings": ["monterey-wioa-online"],
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "id": "watch-santa-cruz",
+      "organizer": "Workforce Santa Cruz County",
+      "adapter": "watch",
+      "url": "https://workforcescc.com/job-seekers/",
+      "centerIds": ["98906", "67924", "32838399"],
+      "backsListings": ["santa-cruz-on-demand"],
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "id": "watch-san-pablo",
+      "organizer": "San Pablo Economic Development Corporation",
+      "adapter": "watch",
+      "url": "https://www.eastbayworks.com/locations/",
+      "pattern": "WIOA Orientation",
+      "centerIds": [],
+      "backsListings": ["san-pablo-online"],
+      "verifiedOn": "2026-12-07",
+      "notes": "East Bay Works locations page: 'WIOA Orientation: Tuesdays, 10:00 a.m. via Zoom'."
+    },
+    {
+      "id": "watch-compton-youthbuild",
+      "organizer": "Entre Nous Empower (Compton YouthBuild)",
+      "adapter": "watch",
+      "url": "https://www.entrenousempower.org/apply/",
+      "centerIds": [],
+      "backsListings": ["compton-info"],
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "id": "watch-solano-fairfield",
+      "organizer": "Workforce Development Board of Solano County",
+      "adapter": "watch",
+      "url": "https://solanoemployment.org/events-calendar/meet-greet-fairfield/",
+      "centerIds": ["75724"],
+      "backsListings": ["fairfield-meet-*"],
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "id": "watch-west-oakland",
+      "organizer": "West Oakland Job Resource Center",
+      "adapter": "watch",
+      "url": "https://www.wojrc.org/",
+      "centerIds": ["32765942"],
+      "backsListings": [],
+      "verifiedOn": "2026-12-07",
+      "notes": "Weekly orientations are suspended until January 13, 2027."
+    },
+    {
+      "id": "watch-eden-area",
+      "organizer": "Eden Area AJCC",
+      "adapter": "watch",
+      "url": "https://edenareaonestop.org/workshops/",
+      "centerIds": ["95249"],
+      "backsListings": [],
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "id": "watch-south-bay",
+      "organizer": "South Bay Workforce Investment Board",
+      "adapter": "watch",
+      "url": "https://www.sbwib.org/workshops",
+      "pattern": "WIOA Info Session",
+      "centerIds": [],
+      "backsListings": [],
+      "verifiedOn": "2026-12-07",
+      "notes": "'WIOA Info Session (must sign up)' at the Inglewood and Hawthorne One-Stops; the dates are in images."
+    },
+    {
+      "id": "watch-tri-valley",
+      "organizer": "Tri-Valley Career Center",
+      "adapter": "watch",
+      "url": "https://www.trivalleycareercenter.org/virtual-workshops/",
+      "centerIds": [],
+      "backsListings": [],
+      "verifiedOn": "2026-12-07",
+      "notes": "Monthly HTML table of virtual workshops including 'Orientation'. A change usually means a new month's dates to review."
+    },
+    {
+      "id": "watch-elk-grove",
+      "organizer": "Elk Grove Adult and Community Education Job Center",
+      "adapter": "watch",
+      "url": "https://egace.egusd.net/Job-Center/Job-Center/index.html",
+      "centerIds": [],
+      "backsListings": [],
+      "verifiedOn": "2026-12-07"
+    }
+  ],
+  "reviewedCandidates": [
+    {"site": "eastbayworks.com", "title": "Orientation (English)", "decision": "conflict", "notes": "Unity Council schedule disagrees with its own website; see watch-unity-council."},
+    {"site": "eastbayworks.com", "title": "Orientation (Spanish)", "decision": "conflict", "notes": "Unity Council schedule disagrees with its own website; see watch-unity-council."},
+    {"site": "eastbayworks.com", "title": "VIRTUAL “HERO GRANT” INFORMATION SESSION", "decision": "excluded", "notes": "Grant-specific program, not a WIOA enrollment orientation."},
+    {"site": "eastbayworks.com", "title": "NO COST PROGRAMS! OPPORTUNITY JUNCTION INFORMATION SESSION", "decision": "excluded", "notes": "Third-party training provider session."},
+    {"site": "eastbayworks.com", "title": "No Cost Job Training Programs and Career Services", "decision": "candidate", "notes": "Possibly an intake overview; confirm the organizer and audience before adding."},
+    {"site": "work2future.org", "title": "Layoff Assistance Information Session", "decision": "excluded", "notes": "Rapid response for laid-off workers, not general enrollment."},
+    {"site": "goldensierra.com", "title": "Dual Enrollment Info Session – Spanish", "decision": "excluded", "notes": "Dual enrollment (college), not WIOA."},
+    {"site": "goldensierra.com", "title": "Dual Enrollment Info Session - Spanish", "decision": "excluded", "notes": "Dual enrollment (college), not WIOA."},
+    {"site": "workforcealliancenorthbay.org", "title": "Job Corps Information Session", "decision": "candidate", "notes": "Job Corps recruitment session every Wednesday at 3 p.m.; a federal program, so it belongs with Job Corps listings only if Pathways wants them."}
+  ]
+}

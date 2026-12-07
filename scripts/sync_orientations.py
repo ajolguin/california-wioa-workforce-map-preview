@@ -1,153 +1,100 @@
-"""Refresh approved public orientation calendars in the directory snapshot."""
+"""Sync orientation and information-session schedules from organizer calendars.
+
+Sources are configured in sources/orientation-sources.json. Each run updates the
+orientation list in directory-data.json and writes orientation-sync-status.json.
+A source that fails keeps its last good listings for maxStaleDays; see DIRECTORY-DATA.md.
+
+  python3 scripts/sync_orientations.py                 # daily sync
+  python3 scripts/sync_orientations.py --only fwdb-pasadena --dry-run
+  python3 scripts/sync_orientations.py --check         # exit 1 when a person needs to act
+  python3 scripts/sync_orientations.py --accept watch-unity-council
+"""
 import argparse
 import json
-import re
-from datetime import date, datetime, timedelta
-from html import unescape
+import os
+import sys
+import tempfile
+from datetime import date, datetime, timezone
 from pathlib import Path
-from urllib.parse import urlencode, urlsplit
-from urllib.request import Request, urlopen
-from zoneinfo import ZoneInfo
 
-PACIFIC = ZoneInfo("America/Los_Angeles")
-AV_HOST = "avworklocal.com"
-SONOMA_HOST = "joblink.sonomacounty.gov"
-# The organizer's repeating AV listing explicitly excludes holidays. Dates
-# below also appear as closures on the county workforce calendar.
-AV_CLOSURES = {date(2027, 1, 18), date(2027, 2, 15)}
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from orientations import pipeline  # noqa: E402
+from orientations.adapters import PACIFIC  # noqa: E402
+from orientations.registry import REGISTRY, load_registry  # noqa: E402
 
 
-def fetch(url):
-    with urlopen(Request(url, headers={"User-Agent": "Pathways Workforce Directory calendar sync"}), timeout=25) as response:
-        if urlsplit(response.url).hostname != urlsplit(url).hostname:
-            raise ValueError("Calendar redirected to another host")
-        body = response.read(5_000_001)
-        if len(body) > 5_000_000:
-            raise ValueError("Calendar response exceeds size limit")
-        return body.decode("utf-8")
+def write_json(path, data):
+    """Replace the file only after the complete document is on disk."""
+    scratch = None
+    try:
+        with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False,
+                                         suffix=".tmp") as file:
+            scratch = Path(file.name)
+            json.dump(data, file, indent=2, ensure_ascii=False, allow_nan=False)
+            file.write("\n")
+        os.replace(scratch, path)
+    finally:
+        if scratch is not None:
+            scratch.unlink(missing_ok=True)
 
 
-def local_datetime(value):
-    parsed = datetime.fromisoformat(value)
-    return parsed.astimezone(PACIFIC) if parsed.tzinfo else parsed.replace(tzinfo=PACIFIC)
+def read_status(path):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
-def clock(value):
-    hour = value.hour % 12 or 12
-    minutes = f":{value.minute:02d}" if value.minute else ""
-    return f"{hour}{minutes} {'a.m.' if value.hour < 12 else 'p.m.'}"
-
-
-def event(event_id, title, center, county, url, start, end, address, city, zip_code, when=None):
-    if not all(isinstance(value, str) and value.strip() for value in (title, address, city, zip_code)):
-        raise ValueError("Missing event title or venue address")
-    if not re.fullmatch(r"9\d{4}", zip_code) or end < start or end.date() != start.date():
-        raise ValueError("Unexpected ZIP code or event times")
-    timing = clock(start) if start == end else f"{clock(start)}–{clock(end)}"
-    return dict(id=event_id, name=title, type="Orientation", venue=center, county=f"{county} County",
-                sourceUrl=url, when=when or f"{timing} PT", date=start.date().isoformat(),
-                endsAt=end.isoformat(), delivery="In person", address=address, city=city, zip=zip_code)
-
-
-def antelope(today):
-    params = urlencode(dict(start_date=today, end_date=today + timedelta(days=89), per_page=50))
-    payload = json.loads(fetch(f"https://{AV_HOST}/wp-json/tribe/events/v1/events?{params}"))
-    entries = payload["events"]
-    if not entries or len(entries) != payload["total"]:
-        raise ValueError("Empty or incomplete Antelope Valley calendar")
-    for item in entries:
-        title = unescape(item["title"])
-        if title.strip().casefold() != "wioa orientation":
-            continue
-        url = item["url"]
-        if urlsplit(url).scheme != "https" or urlsplit(url).hostname != AV_HOST:
-            raise ValueError("Unexpected Antelope Valley event URL")
-        start, end = map(local_datetime, (item["start_date"], item["end_date"]))
-        if start.date() in AV_CLOSURES:
-            continue
-        if item["timezone"] != "America/Los_Angeles" or item["all_day"]:
-            raise ValueError("Unexpected Antelope Valley time format")
-        venue = item["venue"]
-        # The feed stores the two separate times as a start and end.
-        # Require the organizer's visible schedule to confirm both.
-        description = unescape(re.sub("<[^>]+>", " ", item["description"]))
-        if not re.search(r"9:00\s*a\.m\.\s*&\s*2:00\s*p\.m\.", description, re.I):
-            raise ValueError("Antelope Valley session schedule needs review")
-        yield event(f"antelope-{start.date()}", title, "Antelope Valley AJCC", "Los Angeles",
-                    url, start, end, venue["address"], venue["city"], venue["zip"], "9 a.m. and 2 p.m. PT")
-
-
-def sonoma(today):
-    month = today.replace(day=1)
-    for _ in range(3):
-        url = f"https://{SONOMA_HOST}/events/month/{month:%Y-%m}/?shortcode=4aef12e3"
-        page = fetch(url)
-        blocks = re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', page, re.S)
-        if not blocks:
-            raise ValueError(f"No structured calendar found for {month:%B}")
-        for block in blocks:
-            payload = json.loads(block)
-            for item in payload if isinstance(payload, list) else [payload]:
-                if item.get("@type") != "Event":
-                    continue
-                url = item.get("url", "")
-                parsed_url = urlsplit(url)
-                match = re.fullmatch(r"/event/(job-link-orientation-3-2|orientacion-de-job-link-2-2)/(\d{4}-\d{2}-\d{2})/?", parsed_url.path)
-                if parsed_url.scheme != "https" or parsed_url.hostname != SONOMA_HOST or not match:
-                    continue
-                if not item["eventStatus"].endswith("/EventScheduled"):
-                    continue
-                start, end = map(local_datetime, (item["startDate"], item["endDate"]))
-                if start.date() < today or start.date().month != month.month:
-                    continue
-                address = item["location"]["address"]
-                if address["addressRegion"] != "CA":
-                    raise ValueError("Unexpected Sonoma venue state")
-                yield event(f"{match[1]}-{start.date()}", unescape(item["name"]), "Sonoma County Job Link",
-                            "Sonoma", url, start, end, address["streetAddress"], address["addressLocality"],
-                            address["postalCode"])
-        month = (month + timedelta(days=32)).replace(day=1)
-
-
-def refresh(snapshot, today):
-    rows = snapshot["orientations"]
-    failures = []
-    for name, provider, prefixes in (
-        ("Antelope Valley", antelope, ("antelope-",)),
-        ("Sonoma County", sonoma, ("job-link-orientation-3-2-", "orientacion-de-job-link-2-2-")),
-    ):
-        try:
-            updated = {row["id"]: row for row in provider(today)}
-            if not updated:
-                raise ValueError("No matching upcoming sessions; existing rows retained")
-        except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
-            failures.append(name)
-            print(f"::warning::{name} sync failed: {error}")
-            continue
-        previous = {row["id"]: row for row in rows}
-        for row in updated.values():
-            old = previous.get(row["id"], {})
-            if all(row[key] == old.get(key) for key in ("address", "city", "zip")):
-                row.update({key: old[key] for key in ("lat", "lng") if key in old})
-        rows = [row for row in rows if not row["id"].startswith(prefixes)] + list(updated.values())
-        print(f"{name}: {len(updated)} upcoming listings")
-    snapshot["orientations"] = sorted(rows, key=lambda row: (row.get("date") or "9999", row["id"]))
-    return failures
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--file", type=Path, default=Path("directory-data.json"))
+    parser.add_argument("--status", type=Path, help="defaults to orientation-sync-status.json next to --file")
+    parser.add_argument("--sources", type=Path, default=REGISTRY)
     parser.add_argument("--today", type=date.fromisoformat, default=datetime.now(PACIFIC).date())
-    args = parser.parse_args()
+    parser.add_argument("--only", action="append", metavar="SOURCE", help="sync only this source (repeatable)")
+    parser.add_argument("--dry-run", action="store_true", help="fetch and report without writing files")
+    parser.add_argument("--check", action="store_true",
+                        help="health check only: exit 1 when a source failed twice, went stale or a watched page changed")
+    parser.add_argument("--accept", action="append", metavar="SOURCE",
+                        help="accept the current text of a watched page after reviewing it")
+    parser.add_argument("--report", type=Path, help="also write the Markdown report to this file")
+    args = parser.parse_args(argv)
+    status_path = args.status or args.file.with_name("orientation-sync-status.json")
+    sources, _ = load_registry(args.sources)
+    status = read_status(status_path)
+    now = datetime.now(timezone.utc)
+
+    if args.accept:
+        for sid in args.accept:
+            pipeline.accept_watch(status, sid, now)
+            print(f"{sid}: accepted the current page text")
+        write_json(status_path, status)
+        return 0
+
+    if args.check:
+        issues = pipeline.problems(status, sources, args.today)
+        report = pipeline.markdown(status, sources, args.today, issues)
+        print(report)
+        if args.report:
+            args.report.write_text(report, encoding="utf-8")
+        return 1 if issues else 0
+
+    unknown = set(args.only or []) - {s["id"] for s in sources}
+    if unknown:
+        parser.error(f"unknown source: {', '.join(sorted(unknown))}")
     snapshot = json.loads(args.file.read_text(encoding="utf-8"))
-    failures = refresh(snapshot, args.today)
-    output = args.file.with_suffix(".tmp")
-    output.write_text(json.dumps(snapshot, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    output.replace(args.file)
-    if len(failures) == 2:
-        raise SystemExit("All orientation sources failed; the previous listings were retained")
+    pipeline.refresh(snapshot, status, sources, args.today, now=now, only=set(args.only or []) or None)
+    report = pipeline.markdown(status, sources, args.today, pipeline.problems(status, sources, args.today))
+    if args.report:
+        args.report.write_text(report, encoding="utf-8")
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+            summary.write(report)
+    if args.dry_run:
+        print(report)
+        return 0
+    write_json(args.file, snapshot)
+    write_json(status_path, status)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
