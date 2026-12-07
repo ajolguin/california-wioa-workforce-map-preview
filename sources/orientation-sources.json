@@ -179,6 +179,7 @@
       "url": "https://santa-ana.gov/events/categories/work-center/ical/",
       "page": "https://santa-ana.gov/events/?filter_categories%5B%5D=WORK+Center",
       "include": "^Orientation\\s+[–-]\\s+Santa Ana WORK Center$",
+      "displayTitle": "WORK Center Orientation",
       "delivery": "In person",
       "descriptionMustMatch": "every other Monday from 10:00 a\\.m\\. to 11:00 a\\.m\\.",
       "expectedWeekdays": ["Mon"],
