@@ -112,13 +112,13 @@ def probe_site(host, homepage, today):
         final_url, html = fetch(homepage, retries=1, allow_offsite_redirect=True)
     except FetchError as error:
         report["error"] = str(error)
-        report["blocked"] = "HTTP 403" in str(error)
+        report.update(blocked="HTTP 403" in str(error), tier="unreachable")
         return report
     if site(urlsplit(final_url).hostname) != host or urlsplit(final_url).path.rstrip("/") != urlsplit(
             homepage).path.rstrip("/"):
         report["redirectedTo"] = final_url
     if BOT_WALL.search(html[:20000]) and len(page_text(html)) < 600:
-        report.update(error=f"{homepage} returned a bot-protection challenge", blocked=True)
+        report.update(error=f"{homepage} returned a bot-protection challenge", blocked=True, tier="unreachable")
         return report
     final_host = site(urlsplit(final_url).hostname)
     report["probedSite"] = final_host
