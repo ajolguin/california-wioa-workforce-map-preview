@@ -184,6 +184,37 @@
       map.on('move zoom resize', schedule);
     }
 
+    function addMapStyles(){
+      // Simple uses the existing county geometry as its basemap, without a tile service.
+      const streets = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom:19,
+        attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+      });
+      const control = L.control({position:'bottomright'});
+      control.onAdd = () => {
+        const group = L.DomUtil.create('div', 'map-style-control');
+        group.setAttribute('role', 'group');
+        group.setAttribute('aria-label', 'Map style');
+        group.innerHTML = '<button type="button" aria-pressed="true">Simple</button><button type="button" aria-pressed="false">Street</button>';
+        const [simpleButton, streetButton] = group.querySelectorAll('button');
+        L.DomEvent.disableClickPropagation(group);
+        L.DomEvent.disableScrollPropagation(group);
+
+        simpleButton.addEventListener('click', () => {
+          streets.removeFrom(map);
+          simpleButton.setAttribute('aria-pressed', 'true');
+          streetButton.setAttribute('aria-pressed', 'false');
+        });
+        streetButton.addEventListener('click', () => {
+          streets.addTo(map);
+          streetButton.setAttribute('aria-pressed', 'true');
+          simpleButton.setAttribute('aria-pressed', 'false');
+        });
+        return group;
+      };
+      control.addTo(map);
+    }
+
     function initializeMap(){
       const mapAvailable = typeof L !== 'undefined' && typeof L.markerClusterGroup === 'function';
       map = mapAvailable ? L.map('map', {zoomControl:false, minZoom:5, maxZoom:17, preferCanvas:true}).setView([37.3,-119.7],6) : null;
@@ -191,7 +222,7 @@
         keepMarkerTooltipsInsideMap();
         map.attributionControl.setPrefix('<a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a>');
         L.control.zoom({position:'topright'}).addTo(map);
-        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(map);
+        addMapStyles();
         const californiaBounds = L.latLngBounds([32.2,-124.8],[42.2,-113.8]);
         map.setMaxBounds(californiaBounds.pad(.25));
       } else {
