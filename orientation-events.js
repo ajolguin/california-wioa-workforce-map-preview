@@ -1,4 +1,8 @@
 (async () => {
+  const syncStatusRequest = fetch('./orientation-sync-status.json', {signal: AbortSignal.timeout(5000)})
+    .then(response => response.ok ? response.json() : null)
+    .then(data => data?.schemaVersion === 1 ? data : null)
+    .catch(() => null);
   const dataset = await DIRECTORY_DATA;
   const locations = typeof SEARCH_LOCATIONS === 'undefined' ? {places:[], zipCodes:{}} : SEARCH_LOCATIONS;
   const listings = Array.isArray(dataset?.orientations) ? dataset.orientations : null;
@@ -14,6 +18,7 @@
   const eventView = document.querySelector('#orientations');
   const eventList = document.querySelector('#event-list');
   const eventStatus = document.querySelector('#event-status');
+  const eventSync = document.querySelector('#event-sync');
   const mapPanels = document.querySelectorAll('.sidebar, .map-wrap');
   const mapLink = document.querySelector('#event-map-link');
   const timeZone = 'America/Los_Angeles';
@@ -21,6 +26,8 @@
   const eventDate = new Intl.DateTimeFormat('en-US', {
     timeZone, weekday:'short', month:'short', day:'numeric', year:'numeric'
   });
+  const checkedDate = new Intl.DateTimeFormat('en-US', {timeZone, month:'short', day:'numeric', year:'numeric'});
+  let syncStatus = null;
   let useEventCountyOnMap = false;
   let origin = null;
   let placeError = '';
@@ -97,7 +104,29 @@
       link.rel = 'noopener';
       article.append(link);
     }
+    article.append(textElement('p', originText(item), 'event-origin'));
     return article;
+  }
+
+  function formatChecked(timestamp) {
+    const moment = new Date(timestamp || '');
+    return Number.isNaN(moment.getTime()) ? '' : checkedDate.format(moment);
+  }
+
+  function originText(item) {
+    if (!item.sourceId) return 'Listed by Pathways staff';
+    const source = syncStatus?.sources?.[item.sourceId];
+    const confirmed = source && source.status !== 'ok' ? formatChecked(source.lastSuccessAt) : '';
+    return 'From the organizer’s calendar' + (confirmed ? ` · last confirmed ${confirmed}` : '');
+  }
+
+  function showSyncStatus() {
+    const calendars = syncStatus?.summary?.organizerCalendars;
+    const checked = formatChecked(syncStatus?.lastRunAt);
+    eventSync.hidden = !(calendars && checked);
+    if (eventSync.hidden) return;
+    eventSync.textContent = `Schedules checked daily from ${calendars} organizer ${calendars === 1 ? 'calendar' : 'calendars'}` +
+      ` · last checked ${checked}`;
   }
 
   function renderEvents() {
@@ -186,4 +215,7 @@
   window.addEventListener('hashchange', showView);
   window.addEventListener('pageshow', showView);
   showView();
+  syncStatus = await syncStatusRequest;
+  showSyncStatus();
+  if (!eventView.hidden) renderEvents();
 })();
