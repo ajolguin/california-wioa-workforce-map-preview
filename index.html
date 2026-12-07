@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find California American Job Centers that connect students and job seekers to WIOA Title I workforce services.">
+  <title>California Workforce Connections | Pathways Academy Charter School</title>
+  <meta name="theme-color" content="#102749">
+  <link rel="icon" type="image/png" href="pathways-academy-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Lato:wght@400;700;900&display=swap">
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="preconnect" href="https://tile.openstreetmap.org">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="anonymous">
+  <style>
+    :root {
+      --ink:#102749; --muted:#455671; --paper:#f5f8fc; --white:#fff;
+      --navy:#102749; --red:#b21b2b; --blue-light:#ddebff; --red-light:#fbedef;
+      --gold:#d4af37; --line:#d8e1ed; --shadow:0 18px 50px rgb(16 39 73 / 14%);
+      --heading-font:"DM Serif Display",Georgia,serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{font-family:Lato,system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:16px}
+    button,input,select{font:inherit}
+    button,a{touch-action:manipulation}
+    a{color:var(--red)}
+    .app{height:100%;display:grid;grid-template-columns:clamp(350px,42vw,470px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+    header{grid-column:1/-1;background:var(--navy);color:#fff;padding:12px 24px;border-bottom:4px solid var(--red);display:flex;gap:24px;align-items:center;justify-content:space-between;position:relative;z-index:900;box-shadow:0 6px 24px rgb(16 39 73 / 20%)}
+    .brand{display:flex;gap:16px;align-items:center;min-width:0}
+    .brand > div{min-width:0;overflow-wrap:anywhere}
+    .brand-mark{display:block;flex:0 0 auto;border-radius:12px;background:var(--white);padding:4px}
+    .brand-mark img{display:block;width:64px;height:64px}
+    .school-name{display:block;margin-bottom:4px;color:var(--blue-light);font-size:.8rem;font-weight:900;letter-spacing:.04em}
+    h1{font:400 clamp(1.35rem,2.8vw,2rem)/1.12 var(--heading-font);margin:0}
+    .sidebar{background:var(--white);border-right:1px solid var(--line);overflow:auto;position:relative;z-index:500}
+    .intro{padding:24px 24px 16px;background:linear-gradient(145deg,#fff 15%,var(--blue-light))}
+    .eyebrow{margin:0 0 8px;font-size:.78rem;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--red)}
+    .intro h2{font:400 1.7rem/1.08 var(--heading-font);margin:0 0 10px;color:var(--navy)}
+    .intro p:not(.eyebrow){margin:0;color:var(--muted);line-height:1.55;font-size:.94rem}
+    .controls{padding:16px 24px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.97);backdrop-filter:blur(8px);z-index:2}
+    label{font-size:.8rem;font-weight:800;color:var(--navy);display:block;margin-bottom:7px}
+    #locationSearch{margin-bottom:16px}
+    label select{display:block;margin-top:6px;font-size:1rem}
+    .search-wrap{position:relative;min-width:0}
+    .search-wrap svg{position:absolute;left:13px;top:12px;width:19px;height:19px;color:var(--muted);pointer-events:none}
+    input[type=search],select{width:100%;height:44px;border:1px solid #95a4ba;border-radius:11px;background:#fff;color:var(--ink);outline:none}
+    input[type=search]{padding:0 40px}
+    input:focus,select:focus{outline:2px solid var(--navy);outline-offset:-2px}
+    button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+    .brand-mark:focus-visible{outline-color:var(--gold)}
+    .search-tools{display:flex;align-items:flex-start;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-top:8px}
+    .text-action{min-height:44px;padding:0;border:0;background:none;color:var(--navy);font-size:.85rem;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+    .text-action[aria-pressed="true"]{color:var(--red)}
+    .more-filters > label{max-width:300px}
+    .more-filters .text-action{display:block;text-align:left}
+    #unmappedPrograms{margin-top:20px}
+    #unmappedPrograms .center-list{margin-top:8px}
+    .pin.program,.legend-dot.program{background:#306945}
+    .search-help{margin:8px 0 0;color:var(--muted);font-size:.82rem;line-height:1.4}
+    .search-help:empty{display:none}
+    .suggestions{margin:6px 0 0;padding:0;list-style:none}
+    .suggestions button{display:block;width:100%;min-height:44px;padding:8px 12px;text-align:left;background:var(--paper);color:var(--navy);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+    .suggestions li+li{margin-top:4px}
+    select{padding:0 34px 0 12px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--navy) 50%),linear-gradient(135deg,var(--navy) 50%,transparent 50%);background-position:calc(100% - 17px) 18px,calc(100% - 12px) 18px;background-size:5px 5px;background-repeat:no-repeat}
+    .reset{border:1px solid #95a4ba;border-radius:11px;background:var(--paper);color:var(--navy);font-weight:900;cursor:pointer}
+    .results{padding:18px 24px 32px}
+    .results-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px}
+    .results-head h3{font:400 1.3rem var(--heading-font);margin:0;color:var(--navy)}
+    .count{font-size:.8rem;color:var(--muted);font-weight:700}
+    .empty{padding:20px;border:1px dashed #95a4ba;border-radius:14px;background:var(--paper);line-height:1.5;color:var(--muted)}
+    .empty h4{margin:16px 0 8px;color:var(--navy);font-size:1rem}
+    .empty p{margin:8px 0 0}
+    .empty ul{margin:0;padding-left:1.25em}
+    .empty li + li{margin-top:10px}
+    .center-list{display:grid;gap:11px}
+    .center-card{width:100%;text-align:left;border:1px solid var(--line);border-radius:14px;padding:15px;background:#fff;color:var(--ink);cursor:pointer;transition:.18s ease;box-shadow:0 2px 0 rgba(9,63,80,.02)}
+    .center-card:hover{transform:translateY(-2px);border-color:#95a4ba;box-shadow:0 8px 24px rgb(16 39 73 / 10%)}
+    .center-card strong{display:block;font-size:.97rem;line-height:1.25;color:var(--navy);margin:5px 0 7px}
+    .meta{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:.82rem;line-height:1.35}
+    .map-wrap{position:relative;min-width:0;container-type:inline-size}
+    #map{width:100%;height:100%;background:#e5edf8}
+    .map-legend{position:absolute;right:14px;bottom:25px;z-index:450;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:0 8px 24px rgba(9,63,80,.12);font-size:.78rem;color:var(--muted)}
+    .legend-row{display:flex;align-items:center;gap:8px;margin:5px 0}
+    .legend-dot{width:12px;height:12px;border-radius:50%;background:var(--navy);border:2px solid #fff;box-shadow:0 0 0 1px var(--navy)}
+    .legend-dot.aff{background:var(--red);box-shadow:0 0 0 1px var(--red)}
+    .pin{width:18px;height:18px;border:2px solid white;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--navy);box-shadow:0 3px 9px rgb(16 39 73 / 40%)}
+    .pin.affiliate{background:var(--red)}
+    .pin span{display:block;width:5px;height:5px;border-radius:50%;background:#fff;margin:4.5px;opacity:.95}
+    .cluster{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;border:4px solid rgba(255,255,255,.82);font-size:.78rem;font-weight:900;box-shadow:0 5px 14px rgba(9,63,80,.35)}
+    .leaflet-tooltip.county-tip{border:0;border-radius:10px;background:var(--navy);color:#fff;box-shadow:var(--shadow);padding:9px 11px;font-size:.82rem}
+    .leaflet-tooltip.county-tip:before{border-top-color:var(--navy)}
+    .leaflet-tooltip.center-tip{border:0;border-radius:10px;background:#fff;color:var(--ink);box-shadow:var(--shadow);padding:10px 12px;width:max-content;max-width:min(260px,calc(100cqw - 24px));white-space:normal;overflow-wrap:anywhere;font-size:.82rem;line-height:1.35}
+    .leaflet-tooltip.center-tip.edge-adjusted::before{display:none}
+    .leaflet-popup-content-wrapper{border-radius:16px;box-shadow:var(--shadow)}
+    .leaflet-popup-content{margin:14px 16px;max-width:calc(100vw - 96px);max-width:calc(100cqw - 96px);overflow-wrap:anywhere}
+    .popup{overflow-wrap:anywhere}
+    .popup h4{font:400 1.15rem/1.16 var(--heading-font);color:var(--navy);margin:0 10px 8px 0}
+    .leaflet-popup-content .popup p{font-size:.86rem;line-height:1.35;margin:5px 0;color:var(--muted)}
+    .popup-actions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+    .popup-actions a{display:inline-flex;align-items:center;min-height:34px;border-radius:9px;padding:0 8px;text-decoration:none;font-weight:900;font-size:.8rem;background:var(--red);color:#fff}
+    .popup-actions a.secondary{background:var(--blue-light);color:var(--navy)}
+    .about{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;line-height:1.55}
+    .about summary{cursor:pointer;font-weight:800;color:var(--navy);font-size:.86rem}
+    .about p{margin:10px 0 0}
+    .leaflet-control-attribution{font-size:10px}
+    [hidden]{display:none!important}
+    .site-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+    .site-nav a{display:flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;padding:8px 12px;border-radius:9px;font-size:.9rem;font-weight:700}
+    .site-nav a:hover,.site-nav a[aria-current="page"]{background:var(--blue-light);color:var(--navy)}
+    .site-nav a:focus-visible{outline-color:var(--gold)}
+    .events-view{grid-column:1/-1;overflow:auto;background:var(--paper)}
+    .events-content{max-width:1080px;margin:auto;padding:32px 24px 48px}
+    .events-content h2{font:400 clamp(1.9rem,4vw,2.6rem)/1.1 var(--heading-font);margin:0;color:var(--navy)}
+    .events-content p{line-height:1.5}
+    .event-filters{display:grid;grid-template-columns:minmax(240px,1.5fr) repeat(2,minmax(150px,1fr));gap:12px 16px;margin:20px 0 12px;align-items:end}
+    .event-filters label{margin:0}
+    .event-location{min-width:0}
+    .event-location input[type=search]{padding-inline:12px}
+    .event-location .search-row{margin-top:6px}
+    .event-location .reset{min-height:44px;padding-inline:12px}
+    .event-distance{display:flex;gap:8px;align-items:center;margin-top:10px}
+    .event-distance select{width:auto;margin:0}
+    @media(max-width:740px){
+      .event-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .event-location{grid-column:1/-1}
+    }
+    .event-status{color:var(--muted)}
+    .event-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr));gap:14px}
+    .event-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+    .event-card h3{font:400 1.35rem/1.15 var(--heading-font);margin:8px 0;color:var(--navy)}
+    .event-card p{margin:6px 0}
+    .event-card .event-meta{font-size:.9rem;color:var(--muted);overflow-wrap:anywhere}
+    .event-card .event-center{font-weight:800;color:var(--navy)}
+    .event-card>a{display:inline-flex;align-items:center;min-height:44px}
+    .event-card a,.event-help a{font-weight:700}
+    .event-help{margin-top:24px;padding:18px;border:1px solid var(--line);border-radius:14px;background:white}
+    .event-help h3{margin:0;font-size:1.1rem}
+    .more-filters summary{cursor:pointer;font-weight:800}
+    .more-filters{margin:0;color:var(--navy);font-size:.85rem}
+    .more-filters summary{min-height:44px;align-content:center}.more-filters[open] summary{margin-bottom:8px}
+    .search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px}
+    .search-submit{min-height:44px;padding:0 14px;color:#fff;background:var(--navy)}
+    .results-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+    .results-actions .reset{min-height:42px;padding:8px 12px}
+    .map-jump{display:none}
+    .center-card{cursor:default}
+    .center-card:hover{transform:none;box-shadow:none}
+    .center-card[data-map-id]{cursor:pointer}
+    .listing-map-name{border:0;background:none;padding:0;min-height:24px;text-align:left;color:inherit;font-weight:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+    .pin-selected .pin{background:var(--red);box-shadow:0 0 0 3px var(--navy)}
+    #map-panel:focus-visible{outline:2px solid var(--navy);outline-offset:-2px}
+    .center-card h4{margin:7px 0;color:var(--navy);line-height:1.25}
+    .center-card p{margin:5px 0;font-size:.86rem;line-height:1.45}
+    .card-actions{display:flex;flex-wrap:wrap;gap:6px 15px;align-items:center;margin-top:7px}
+    .card-actions a{min-height:34px;display:inline-flex;align-items:center;font-size:.82rem;font-weight:800}
+    @media(max-width:820px){
+      html,body{height:auto;min-height:100%}
+      .app{height:auto;min-height:100vh;display:flex;flex-direction:column}
+      header{padding:12px 16px;flex-wrap:wrap;gap:10px}
+      .brand{gap:12px}
+      .brand-mark img{width:48px;height:48px}
+      .school-name{font-size:.73rem}
+      .site-nav{width:100%;justify-content:flex-start}
+      .site-nav a{padding-inline:10px}
+      .events-view{order:1}
+      .events-content{padding:24px 18px 36px}
+      .sidebar{order:1;overflow:visible;border:0}
+      .intro{padding:20px 18px 16px}
+      .controls,.results{padding:18px}
+      .map-wrap{height:52vh;min-height:360px;order:2}
+      .map-legend{bottom:20px}
+      .map-jump{display:inline-flex;align-items:center;min-height:42px;font-size:.85rem;font-weight:800}
+    }
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="brand">
+        <a class="brand-mark" href="https://pathwayscharterschool.org/" aria-label="Pathways Academy Charter School website" target="_blank" rel="noopener"><img src="pathways-academy-logo.png" width="64" height="64" alt=""></a>
+        <div><span class="school-name">Pathways Academy Charter School</span><h1>California Workforce Connections</h1></div>
+      </div>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a id="show-map" href="#map-view" aria-current="page">Find a program</a>
+        <a id="show-events" href="#orientations">Orientations &amp; Info Sessions</a>
+      </nav>
+    </header>
+
+    <aside class="sidebar" aria-label="Workforce program finder">
+      <section class="intro">
+        <p class="eyebrow">Workforce Access Points</p>
+        <h2>Find support close to home.</h2>
+        <p>Choose a county, search your city, or select a map pin to find public workforce centers for career guidance, training referrals, job search support, and youth services.</p>
+      </section>
+      <section class="controls" aria-label="Find nearby programs">
+        <form id="locationSearch" role="search">
+          <label for="search">Enter your California city or ZIP code</label>
+          <div class="search-row">
+            <div class="search-wrap"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m16.2 16.2 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search" type="search" placeholder="e.g. Santa Maria or 93454" autocomplete="off" maxlength="120" aria-describedby="searchHelp"></div>
+            <button class="reset search-submit" type="submit">Search</button>
+          </div>
+          <div id="searchSuggestions" hidden>
+            <p id="suggestionHeading" class="search-help">Suggested locations</p>
+            <ul class="suggestions" aria-labelledby="suggestionHeading"></ul>
+          </div>
+          <p id="searchHelp" class="search-help">Distances are approximate. Use directions to check drive time.</p>
+        </form>
+        <label for="typeSelect">Program type
+          <select id="typeSelect">
+            <option value="">All programs and job centers</option>
+            <option value="local-wioa">Local WIOA</option>
+            <option value="california-conservation-corps">California Conservation Corps</option>
+            <option value="job-corps">Federal Job Corps</option>
+            <option value="local-conservation-corps">Local Conservation Corps</option>
+            <option value="youthbuild">YouthBuild</option>
+          </select>
+        </label>
+        <div class="search-tools">
+          <button class="text-action" id="useLocation" type="button">Use my location</button>
+          <button class="text-action" id="reset" type="button" hidden>Clear search</button>
+        </div>
+        <details class="more-filters">
+          <summary>More options</summary>
+          <label for="radiusSelect" hidden>Distance
+            <select id="radiusSelect" disabled>
+              <option value="5">5 miles</option><option value="10">10 miles</option>
+              <option value="25" selected>25 miles</option><option value="50">50 miles</option><option value="100">100 miles</option>
+            </select>
+          </label>
+          <label for="countySelect">County
+            <select id="countySelect"><option value="">All 58 counties</option></select>
+          </label>
+          <button class="text-action" id="browseCampuses" type="button" aria-pressed="false">Browse residential campuses</button>
+          <button class="text-action" id="browseAll" type="button">Browse all locations</button>
+        </details>
+        <p id="locationStatus" class="search-help" role="status"></p>
+      </section>
+      <section class="results" aria-labelledby="resultsTitle">
+        <div class="results-head"><h3 id="resultsTitle" tabindex="-1">Nearby programs</h3><span class="count" id="resultCount" role="status"></span></div>
+        <p id="startSearch" class="search-help">Enter a city or ZIP code to see nearby options.</p>
+        <div id="empty" class="empty" hidden>
+          <strong id="emptyMessage"></strong>
+          <p id="emptySuggestion"></p>
+        </div>
+        <div class="results-actions">
+          <a class="map-jump" href="#map-panel">View map</a>
+        </div>
+        <div id="centerList" class="center-list"></div>
+        <div class="results-actions"><button id="showAllResults" class="reset" type="button" hidden></button></div>
+        <details id="officialDirectories" class="about">
+          <summary>Official program directories</summary>
+          <ul>
+            <li><a href="https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx" target="_blank" rel="noopener">Local WIOA and job centers</a></li>
+            <li><a href="https://ccc.ca.gov/locations/" target="_blank" rel="noopener">California Conservation Corps</a></li>
+            <li><a href="https://www.jobcorps.gov/explore/center-locations" target="_blank" rel="noopener">Federal Job Corps</a></li>
+            <li><a href="https://ccc.ca.gov/collaborate/local-corps/" target="_blank" rel="noopener">Local Conservation Corps</a></li>
+            <li><a href="https://www.dol.gov/agencies/eta/youth/youthbuild" target="_blank" rel="noopener">Federally funded YouthBuild</a></li>
+          </ul>
+        </details>
+        <section id="unmappedPrograms" aria-labelledby="unmappedTitle" hidden>
+          <h4 id="unmappedTitle">Programs without a mapped location</h4>
+          <p class="search-help">Confirm the intake address with the provider. These listings have no map pin or drive-time estimate.</p>
+          <div id="unmappedList" class="center-list"></div>
+        </section>
+        <details class="about">
+          <summary>About this map and its data</summary>
+          <p>American Job Centers are public one-stop access points for workforce services, including WIOA Title I Adult, Dislocated Worker, and Youth programs. Available services vary by location; contact a center before visiting.</p>
+          <p><strong>Center data:</strong> American Job Center records are published from reviewed directory data. The CareerOneStop finder may show newer information. Additional program locations are checked against provider and agency sources. County boundaries are from the U.S. Census Bureau TIGERweb. Center-to-county assignments use each center’s published coordinates. City and ZIP searches use representative points from the <a href="https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html" target="_blank" rel="noopener">U.S. Census Bureau Gazetteer Files</a>. Some postal-only ZIP codes are unavailable.</p>
+          <p><a href="https://www.careeronestop.org/Developers/Data/comprehensive-and-affiliate-american-job-centers.aspx" target="_blank" rel="noopener">CareerOneStop data source</a> · <a href="https://edd.ca.gov/en/jobs_and_training/Local_Area_Listing" target="_blank" rel="noopener">California local workforce areas</a></p>
+        </details>
+      </section>
+    </aside>
+
+    <section id="map-panel" class="map-wrap" tabindex="-1" aria-label="Interactive map of California workforce programs">
+      <div id="map"></div>
+      <p id="mapUnavailable" hidden>The map is unavailable. You can still search the directory and open center details.</p>
+      <div class="map-legend" aria-hidden="true"><div class="legend-row"><span class="legend-dot"></span>American Job Center</div><div id="programLegend" class="legend-row" hidden><span class="legend-dot program"></span>Program location</div></div>
+    </section>
+    <section class="events-view" id="orientations" aria-labelledby="events-heading" hidden>
+      <div class="events-content">
+        <h2 id="events-heading">Orientations &amp; Info Sessions</h2>
+        <form id="event-search" class="event-filters" aria-label="Filter orientations">
+          <div class="event-location">
+            <label for="event-place">California city or ZIP code</label>
+            <div class="search-row">
+              <input id="event-place" type="search" placeholder="e.g. Oakland or 94607" maxlength="100">
+              <button class="reset search-submit" type="submit">Find nearby</button>
+            </div>
+          </div>
+          <label for="event-county">County
+            <select id="event-county"><option value="">All counties</option></select>
+          </label>
+          <label for="event-format">Format
+            <select id="event-format"><option value="">All formats</option><option value="in-person">In person</option><option value="online">Online</option></select>
+          </label>
+          <label id="event-distance" class="event-distance" for="event-radius" hidden>Distance
+            <select id="event-radius">
+              <option value="10">10 miles</option><option value="25" selected>25 miles</option>
+              <option value="50">50 miles</option><option value="100">100 miles</option>
+            </select>
+          </label>
+        </form>
+        <p id="event-status" class="event-status" role="status"></p>
+        <div id="event-list" class="event-list"></div>
+        <div class="event-help">
+          <h3>Check with your local center</h3>
+          <p id="event-help-text">On the center map, select a location to find its website and phone number. Ask about the next orientation or meet &amp; greet.</p>
+          <p><a id="event-map-link" href="#map-view">Find center contact information</a></p>
+          <p><a href="https://www.youtube.com/watch?v=f88RtGsc5fQ" target="_blank" rel="noopener">Watch California EDD’s statewide AJCC introduction</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="search-locations.js" defer></script>
+  <script src="workforce-directory.js" defer></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous" defer></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr" crossorigin="anonymous" defer></script>
+  <script src="orientation-events.js" defer></script>
+</body>
+</html>
