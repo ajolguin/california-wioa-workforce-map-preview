@@ -1,6 +1,6 @@
 # Directory publishing
 
-The working preview reads `directory-data.json`. A null section uses the existing center or orientation snapshot. The preview refreshes selected orientation calendars daily. Center listings use the reviewed snapshot. The private master workbook stays separate from the public repository.
+The working preview reads `directory-data.json`. A null section uses the existing center or orientation snapshot. The preview syncs orientation schedules from organizer calendars daily (see Orientation sync below). Center listings use the reviewed snapshot. The private master workbook stays separate from the public repository.
 
 ## Center dates and refresh
 
@@ -37,15 +37,69 @@ The 182 resource-center records remain searchable. Individual programs that have
 Before enabling an automated job, confirm source permissions, the Pathways-owned private service identity, publication ownership, review cadence, and the alert recipient. Fetch proposed source updates into the Import Queue. A separate approved-data export should publish the public snapshot and leave staff edits intact.
 
 
-## Orientation refresh on the preview
+## Orientation sync
 
-The scheduled Pages workflow checks the next three calendar months daily at 16:23 UTC. It commits successful orientation updates to the preview repository and deploys the resulting snapshot. A failed source retains its previous entries and reports a warning. Dated entries and time-limited manual listings expire in the browser. If both sources fail, the workflow fails and the deployed snapshot stays live.
+The scheduled Pages workflow runs `scripts/sync_orientations.py` every day at 16:23 UTC. It reads the organizer calendars listed in `sources/orientation-sources.json`, updates the orientation list in `directory-data.json`, writes `orientation-sync-status.json`, commits both and deploys the site. The coverage review, with a next action for every center website, is in [docs/orientation-discovery.md](docs/orientation-discovery.md).
 
-| Organizer | Official source | Coverage |
+### Rules every source follows
+
+- **Only the organizer's own calendar.** Each source is a public feed or page published by the organizer: The Events Calendar's REST API (`tribe`), iCal (`ics`), schema.org event data (`jsonld`), Modern Events Calendar (`mec`) or a sitemap of event pages (`sitemap`). Sites that block automated requests are not worked around.
+- **Fail closed.** A source fails when its feed can't be read completely, changes shape, disagrees with itself (for example, a time that differs between the iCal export and the event page), or when most of its matching events fail validation. A failed source publishes nothing new.
+- **Validation for every listing.** Each listing needs an orientation title, an upcoming scheduled date within the horizon, a start and end on the same day between 6 a.m. and 9 p.m. Pacific, and an https link on the organizer's site (otherwise the listing links to the source page). In-person listings need a street address, city and California ZIP. Online and in-person are taken from the source or the configuration, and a title that contradicts them is rejected. Holidays come from `closures` and from "closed" events in the same feed. Events that fail are skipped with a warning.
+- **Sanity checks against the last good run.** No sessions, when the last good run had some, is a failure. A drop of more than 60% from at least 5 sessions keeps the previous listings until a second daily run confirms it.
+- **Last good data, then removal.** A failed source keeps its listings. After `maxStaleDays` (3 by default) without a successful check, its listings are removed and the source is marked `stale`. An unverified schedule is worse than none.
+- **Rechecked overrides.** Where the registry supplies something the feed lacks (an address or a ZIP), a `confirm` rule requires the organizer's page to still say it on every run. An override that disagrees with a street number or city in the feed fails validation.
+
+### IDs and staff listings
+
+Synced listings carry `sourceId` and an ID of the form `{sourceId}-{YYYY-MM-DD}-{HHMM}`. Staff listings have no `sourceId`, and the sync never edits them. A source's `replacesListings` names the staff listings (IDs, or prefixes ending in `*`) that its calendar takes over after its first successful run. `legacyIdPrefixes` adopts rows written by the previous sync script. When importing reviewed workbook data, keep rows that have a `sourceId`, and don't reuse those ID prefixes for staff entries.
+
+Pages that only describe a schedule in text are configured as `watch` sources. The sync hashes the text around each orientation mention and marks the source `needs-review` when it changes. It never edits a listing from page text. After checking the page and updating the staff listing it backs (`backsListings`), accept the new text:
+
+```sh
+python3 scripts/sync_orientations.py --accept watch-unity-council
+```
+
+then commit `orientation-sync-status.json`.
+
+### Health and alerts
+
+`orientation-sync-status.json` is published with the site. It records the last run and, for each source, its status (`ok`, `failed`, `stale`, `needs-confirmation`, `needs-review`, `paused`), last success, consecutive failures, upcoming sessions, last error and warnings. The Events view shows how many organizer calendars are checked and when. A synced listing whose source is currently failing shows when it was last confirmed.
+
+After each scheduled run, the health job runs `sync_orientations.py --check`. It opens or updates one GitHub issue titled **Orientation sync needs attention** when any active source has failed two runs in a row, has gone stale, has an unconfirmed drop, or has a watched page that changed. The failed job also notifies the repository owner by email. The issue is closed automatically once everything is healthy. Each run also writes a summary table to the workflow run page.
+
+The daily commit changes at least `lastRunAt`. That keeps GitHub from disabling the scheduled workflows after 60 days without repository activity.
+
+### Current sources
+
+| Source | Organizer calendar | Notes |
 | --- | --- | --- |
-| Antelope Valley AJCC | [Public event API](https://avworklocal.com/wp-json/tribe/events/v1/events) | Dated WIOA orientations, excluding known holidays |
-| Sonoma County Job Link | [Workshops calendar](https://joblink.sonomacounty.gov/workshops/) | Dated English and Spanish orientations |
-| Monterey County Works | [Virtual WIOA orientation](https://montereycountyworks.com/job-seekers/wioa-online-orientation/) | Reviewed self-paced orientation |
-| Other currently listed organizers | Organizer links in the directory snapshot | Reviewed listings, separate from automated calendars |
+| `antelope-valley` | [Antelope Valley AJCC events API](https://avworklocal.com/wp-json/tribe/events/v1/events) | One listing per day for the 9 a.m. and 2 p.m. sessions; the description must confirm both times |
+| `sonoma-job-link` | [Sonoma County Job Link calendar](https://joblink.sonomacounty.gov/workshops/) | English and Spanish orientations from the monthly calendar pages |
+| `fwdb-pasadena` | [Foothill Workforce Development Board events API](https://fwdbworks.org/wp/events/) | Address and ZIP confirmed on the board's homepage |
+| `crcd-vernon-central` | [CRCD events API](https://coalitionrcd.org/programs/workforce-development-for-adults/) | Feed repeats occurrences; venue and Tuesday/Thursday schedule confirmed on the program page |
+| `ebw-concord-wioa`, `ebw-oakland-virtual`, `ebw-martinez-wioa` | [East Bay Works calendar](https://www.eastbayworks.com/calendar/) | Modern Events Calendar; time checked against iCal, event page and calendar |
+| `oc-workforce-solutions` | [OC Workforce Solutions event pages](https://www.ocworkforcesolutions.com/events) | Online career services information sessions |
+| `santa-ana-work-center` | [Santa Ana WORK Center iCal](https://santa-ana.gov/events/?filter_categories%5B%5D=WORK+Center) | Biweekly; the city posts one session at a time |
 
-The script owns the IDs beginning with `antelope-`, `job-link-orientation-3-2-`, or `orientacion-de-job-link-2-2-`. Preserve those rows when importing reviewed workbook data, and use distinct IDs for staff entries. Review organizer announcements before extending undated listings. A public calendar may list workshops and job fairs without any public enrollment orientations. Confirm the eligible program, venue, local time and organizer link before adding a new source.
+Staff listings (Monterey, Santa Cruz, Oakland in person, San Pablo, Compton YouthBuild, Solano) stay in the snapshot and are backed by watched pages. The recurring ones carry a `through` date.
+
+### Run it locally
+
+```sh
+python3 -m pip install -r requirements.txt
+python3 scripts/sync_orientations.py --dry-run                      # fetch and report, write nothing
+python3 scripts/sync_orientations.py --only fwdb-pasadena            # sync one source
+python3 scripts/sync_orientations.py --check                         # exit 1 when a person needs to act
+python3 scripts/discover_orientation_sources.py --output discovery   # probe every center website
+python3 -m unittest
+```
+
+`--today YYYY-MM-DD` runs the sync as of another Pacific date. `--file` and `--status` point it at other copies of the data.
+
+### Add a source
+
+1. Run discovery for the site (`--only example.org`) and read the organizer's calendar yourself. Confirm the session is an enrollment orientation or information session for WIOA or partner services, and check its venue, time and link.
+2. Add an entry to `sources/orientation-sources.json`. Fields shared by all calendar sources: `id`, `organizer`, `venue` (the name shown on the card), `county`, `centerIds`, `adapter`, `url`, `page`, `delivery` (`In person`, `Online` or `from-source`), `include`/`exclude` title patterns, and `verifiedOn`. Optional fields: `urlMustMatch`, `displayTitle`, `when`, `descriptionMustMatch`, `addressOverride` with `confirm`, `expectedWeekdays` (only when the organizer publishes the weekly schedule), `closures`, `horizonDays`, `maxPages`, `minUpcoming`, `maxStaleDays`, `replacesListings`, `legacyIdPrefixes` and `notes`. Each adapter also has its own fields: `pages` and `months` for `jsonld`, `eventId` and `calendarUrl` for `mec`, `sitemapUrl` and `urlPattern` with a `(?P<date>…)` group for `sitemap`.
+3. Run `python3 scripts/sync_orientations.py --only NEW-ID --dry-run`, compare every listing with the organizer's page, then run the tests and commit.
+4. To stop a source, set `"status": "paused"`. Its listings are removed on the next run.
