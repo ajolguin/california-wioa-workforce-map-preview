@@ -12,6 +12,7 @@
   const placeInput = document.querySelector('#event-place');
   const radius = document.querySelector('#event-radius');
   const distanceFilter = document.querySelector('#event-distance');
+  const resetFilters = document.querySelector('#event-reset');
   const mapFilter = document.querySelector('#countySelect');
   const mapNav = document.querySelector('#show-map');
   const eventsNav = document.querySelector('#show-events');
@@ -135,6 +136,7 @@
     const today = `${parts.year}-${parts.month}-${parts.day}`;
     const searchingNearby = origin && format.value !== 'online';
     distanceFilter.hidden = !searchingNearby;
+    resetFilters.hidden = !(placeInput.value.trim() || filter.value || format.value || radius.value !== '25');
     if (!listings || (placeError && format.value !== 'online')) {
       eventList.replaceChildren();
       eventStatus.textContent = placeError || 'The orientation listings are temporarily unavailable.';
@@ -196,7 +198,19 @@
       origin = null;
       placeError = '';
       renderEvents();
+    } else {
+      resetFilters.hidden = false;
     }
+  });
+  resetFilters.addEventListener('click', () => {
+    placeInput.value = '';
+    filter.value = '';
+    format.value = '';
+    radius.value = '25';
+    origin = null;
+    placeError = '';
+    renderEvents();
+    placeInput.focus();
   });
   filter.addEventListener('change', () => {
     placeInput.value = '';

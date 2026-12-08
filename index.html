@@ -123,6 +123,7 @@
     .event-location .reset{min-height:44px;padding-inline:12px}
     .event-distance{display:flex;gap:8px;align-items:center;margin-top:10px}
     .event-distance select{width:auto;margin:0}
+    .event-reset{grid-column:1/-1;justify-self:start}
     @media(max-width:740px){
       .event-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
       .event-location{grid-column:1/-1}
@@ -305,6 +306,7 @@
               <option value="50">50 miles</option><option value="100">100 miles</option>
             </select>
           </label>
+          <button class="text-action event-reset" id="event-reset" type="button" hidden>Clear filters</button>
         </form>
         <p id="event-status" class="event-status" role="status"></p>
         <p id="event-sync" class="event-sync" hidden></p>
