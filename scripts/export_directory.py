@@ -172,6 +172,24 @@ def read_csv(kind, path):
     return approved
 
 
+DATASET_IDS = {"centers": "careeronestop-centers", "programs": "workbook-programs",
+               "orientations": "workbook-orientations"}
+
+
+def record_publication(datasets_path, kinds):
+    """Stamp today's date on the published tabs so the sync status shows when manual data last changed."""
+    if not datasets_path.exists():
+        return
+    registry = json.loads(datasets_path.read_text(encoding="utf-8"))
+    published = {DATASET_IDS[kind] for kind in kinds}
+    for entry in registry.get("datasets", []):
+        if entry["id"] in published:
+            entry["lastUpdated"] = date.today().isoformat()
+            if entry["id"] == "careeronestop-centers":
+                entry["methodLabel"], entry["version"] = "Staff-approved workbook export", "Reviewed workbook rows"
+    datasets_path.write_text(json.dumps(registry, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def export(paths, output, *, allow_large_removals=False):
     snapshot = {"schemaVersion": 1, "centers": None, "programs": [], "orientations": None}
     if output.exists():
@@ -205,6 +223,7 @@ def export(paths, output, *, allow_large_removals=False):
     finally:
         if scratch is not None:
             scratch.unlink(missing_ok=True)
+    record_publication(output.parent / "sources" / "datasets.json", paths)
     return {kind: len(snapshot[kind]) if snapshot[kind] is not None else "existing site snapshot"
             for kind in KINDS}
 

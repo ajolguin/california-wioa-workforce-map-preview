@@ -92,5 +92,26 @@ class SyncCommandTests(unittest.TestCase):
             self.assertEqual(self.sync("--check"), 1)
 
 
+class DatasetStatusTests(unittest.TestCase):
+    def test_lists_manual_datasets_with_counts_and_fills_watch_counties(self):
+        with tempfile.TemporaryDirectory() as folder:
+            registry = Path(folder) / "datasets.json"
+            registry.write_text(json.dumps({"datasets": [
+                {"id": "careeronestop-centers", "name": "Centers", "method": "manual", "lastUpdated": "2026-12-05"},
+                {"id": "workbook-programs", "name": "Programs", "method": "manual", "lastUpdated": "2026-12-05"},
+                {"id": "workbook-orientations", "name": "Staff", "method": "manual", "lastUpdated": "2026-12-07"},
+            ]}), encoding="utf-8")
+            snapshot = {"centers": [{"id": "1", "county": "Alameda County", "website": "https://www.example.org/"}],
+                        "programs": [{"id": "p"}], "orientations": [
+                            {"id": "staff", "through": "2027-01-01"}, {"id": "old", "date": "2026-12-01"},
+                            {"id": "synced", "sourceId": "x", "date": "2026-12-09"}]}
+            status = {"sources": {"watch-a": {"adapter": "watch", "url": "https://example.org/orientation"}}}
+            sync_orientations.describe_datasets(status, snapshot, registry, Path(folder),
+                                                datetime(2026, 12, 7).date())
+        self.assertEqual([(d["id"], d["records"]) for d in status["datasets"]],
+                         [("careeronestop-centers", 1), ("workbook-programs", 1), ("workbook-orientations", 1)])
+        self.assertEqual(status["sources"]["watch-a"]["county"], "Alameda County")
+
+
 if __name__ == "__main__":
     unittest.main()

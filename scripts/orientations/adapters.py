@@ -30,6 +30,8 @@ NOT_AN_EVENT = re.compile(
 JSONLD = re.compile(r"<script[^>]*type\s*=\s*[\"']application/ld\+json[\"'][^>]*>(.*?)</script>", re.I | re.S)
 SCRIPTS = re.compile(r"<(script|style|noscript|template|svg)\b.*?</\1\s*>", re.I | re.S)
 CHROME = re.compile(r"<(nav|header|footer)\b.*?</\1\s*>", re.I | re.S)
+# Some site builders emit comment fragments that vary between requests.
+COMMENTS = re.compile(r"<!--.*?-->", re.S)
 
 
 class SourceFormatError(ValueError):
@@ -42,7 +44,8 @@ def plain(html):
 
 def page_text(html):
     """Visible text of an HTML page, without scripts, styles and markup."""
-    return plain(SCRIPTS.sub(" ", html or ""))
+    text = plain(SCRIPTS.sub(" ", COMMENTS.sub(" ", html or "")))
+    return re.sub(r"\s*(?:<!--|-->)\s*", " ", text).strip()
 
 
 def to_pacific(value):

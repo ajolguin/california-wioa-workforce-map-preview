@@ -5,7 +5,7 @@
 | Tab | Contents |
 | --- | --- |
 | Live Orientations | Every orientation currently on the map, with its origin (organizer calendar or staff listing). Rewritten on each run. |
-| Sync Status | Health of each automated organizer source: status, upcoming sessions, last success, problem. Rewritten on each run. |
+| Sync Status | Every data source behind the map: the daily sync itself, this workbook mirror, CareerOneStop centers, workbook program and staff listings, each organizer calendar and each watched page. Shows how it updates, whether it is working, when it last updated (Pacific time), record counts and any problem. Rewritten on each run. |
 | Import Queue | One new row per source problem or newly discovered orientation. Existing rows are never edited or duplicated. |
 
 It never edits staff tabs (Centers, Programs, Orientations, …). If the site can't be reached, the workbook is left unchanged.

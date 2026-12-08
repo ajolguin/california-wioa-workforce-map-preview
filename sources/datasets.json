@@ -1,0 +1,46 @@
+{
+  "about": "Data the map publishes that does not come from the daily calendar sync. Record counts are filled in by scripts/sync_orientations.py; scripts/export_directory.py updates lastUpdated when it publishes a workbook tab.",
+  "datasets": [
+    {
+      "id": "careeronestop-centers",
+      "name": "American Job Centers (CareerOneStop)",
+      "provides": "Job center locations, contacts and websites",
+      "method": "manual",
+      "methodLabel": "Manual snapshot",
+      "lastUpdated": "2026-12-05",
+      "version": "September 2026 release",
+      "url": "https://cloudfront.careeronestop.org/Developers/Data/data-downloads.aspx",
+      "note": "Not refreshed automatically. CareerOneStop's download blocks automated requests; a scheduled refresh needs authorized access such as a CareerOneStop web API key."
+    },
+    {
+      "id": "workbook-programs",
+      "name": "Program listings (master workbook)",
+      "provides": "Conservation Corps, Job Corps, Local Conservation Corps, YouthBuild and local WIOA programs",
+      "method": "manual",
+      "methodLabel": "Staff-approved workbook export",
+      "lastUpdated": "2026-12-05",
+      "url": "",
+      "note": "Rows marked Approved are published with scripts/export_directory.py."
+    },
+    {
+      "id": "workbook-orientations",
+      "name": "Staff orientation listings (master workbook)",
+      "provides": "Orientations entered by staff where no calendar can be synced",
+      "method": "manual",
+      "methodLabel": "Staff-approved workbook export",
+      "lastUpdated": "2026-12-07",
+      "url": "",
+      "note": "Each listing expires on its Listed through date; watched pages flag changes."
+    },
+    {
+      "id": "census-places",
+      "name": "City and ZIP code search (U.S. Census Gazetteer 2026)",
+      "provides": "Coordinates used for location and distance search",
+      "method": "static",
+      "methodLabel": "Reference file",
+      "lastUpdated": "2026-12-05",
+      "url": "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html",
+      "note": "Updated once a year when the Census Bureau releases new files."
+    }
+  ]
+}

@@ -16,11 +16,14 @@ import sys
 import tempfile
 from datetime import date, datetime, timezone
 from pathlib import Path
+from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from orientations import pipeline  # noqa: E402
 from orientations.adapters import PACIFIC  # noqa: E402
+from orientations.centers import load_centers  # noqa: E402
+from orientations.http import site  # noqa: E402
 from orientations.registry import REGISTRY, load_registry  # noqa: E402
 
 
@@ -41,6 +44,36 @@ def write_json(path, data):
 
 def read_status(path):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def describe_datasets(status, snapshot, datasets_path, root, today):
+    """Publish the non-calendar data sources next to the calendar sources, with record counts."""
+    try:
+        centers = snapshot["centers"] if isinstance(snapshot.get("centers"), list) else load_centers(root)
+    except (OSError, ValueError):
+        centers = []
+    by_id = {str(center["id"]): center for center in centers}
+    by_site = {}
+    for center in centers:
+        if center.get("website") and center.get("county"):
+            by_site.setdefault(site(urlsplit(center["website"]).hostname), center["county"])
+    day = today.isoformat()
+    staff = [r for r in snapshot.get("orientations", []) if not r.get("sourceId")
+             and (r.get("date") or r.get("through") or "9999") >= day and r.get("type") != "Organizer calendar"]
+    counts = {"careeronestop-centers": len(centers), "workbook-programs": len(snapshot.get("programs") or []),
+              "workbook-orientations": len(staff)}
+    if datasets_path.exists():
+        entries = json.loads(datasets_path.read_text(encoding="utf-8")).get("datasets", [])
+        status["datasets"] = [dict(entry, records=counts.get(entry["id"])) for entry in entries]
+    listings = {r["id"]: r for r in snapshot.get("orientations", [])}
+    for state in status.get("sources", {}).values():
+        if state.get("county"):
+            continue
+        counties = [by_id[c]["county"] for c in state.get("centerIds", []) if c in by_id and by_id[c].get("county")]
+        counties += [listings[i]["county"] for i in state.get("backsListings", []) if listings.get(i, {}).get("county")]
+        counties += [by_site[host] for host in [site(urlsplit(state.get("url") or "").hostname)] if host in by_site]
+        if counties:
+            state["county"] = counties[0]
 
 
 def main(argv=None):
@@ -86,6 +119,8 @@ def main(argv=None):
                   if candidates_path.exists() else None)
     pipeline.refresh(snapshot, status, sources, args.today, now=now, only=set(args.only or []) or None,
                      candidates=candidates)
+    describe_datasets(status, snapshot, args.sources.with_name("datasets.json"), args.file.resolve().parent,
+                      args.today)
     report = pipeline.markdown(status, sources, args.today, pipeline.problems(status, sources, args.today))
     if args.report:
         args.report.write_text(report, encoding="utf-8")
