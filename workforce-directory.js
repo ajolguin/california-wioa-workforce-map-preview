@@ -29,12 +29,24 @@
     const suggestionList = suggestions.querySelector('ul');
     const countySelect = document.querySelector('#countySelect');
     const radiusSelect = document.querySelector('#radiusSelect');
-    const typeSelect = document.querySelector('#typeSelect');
+    const pathwayChips = document.querySelector('#pathwayChips');
+    const pathwayInputs = () => [...pathwayChips.querySelectorAll('input[name="pathway"]')];
+    const typeSelect = {
+      get value(){ return pathwayInputs().find(input => input.checked)?.value || ''; },
+      set value(value){ (pathwayInputs().find(input => input.value === value) || pathwayInputs()[0]).checked = true; }
+    };
+    const residentialToggle = document.querySelector('#residentialOnly');
     const useLocation = document.querySelector('#useLocation');
     const unmappedSection = document.querySelector('#unmappedPrograms');
     const unmappedList = document.querySelector('#unmappedList');
+    for (const input of pathwayInputs()) {
+      if (input.value && !records.some(record => record.pathway === input.value)) input.closest('.chip').hidden = true;
+    }
     if (records.some(record => record.pathway === 'other-programs')) {
-      typeSelect.append(new Option('Other youth programs', 'other-programs'));
+      const chip = document.createElement('label');
+      chip.className = 'chip';
+      chip.innerHTML = '<input type="radio" name="pathway" value="other-programs"><span>Other youth programs</span>';
+      pathwayChips.append(chip);
     }
     const pathwayLabels = new Map([
       ['local-wioa', 'Local WIOA'],
@@ -53,7 +65,9 @@
     const startSearch = document.querySelector('#startSearch');
     const resetSearch = document.querySelector('#reset');
     const browseAll = document.querySelector('#browseAll');
-    const browseCampuses = document.querySelector('#browseCampuses');
+    const distanceNote = document.querySelector('#distanceNote');
+    const nearbyEvents = document.querySelector('#nearbyEvents');
+    let eventsTarget = null;
     const showAllResults = document.querySelector('#showAllResults');
     const officialDirectories = document.querySelector('#officialDirectories');
     const nearbyLimit = 5;
@@ -370,19 +384,22 @@
 
     function renderList(fit = false){
       const query = normalize(search.value);
-      const origin = residentialOnly ? null : searchOrigin(query);
+      const origin = searchOrigin(query);
       const radius = Number(radiusSelect.value);
       const browsing = Boolean(origin || query || selectedCounty || typeSelect.value || statewide || residentialOnly);
-      const list = visibleCenters(residentialOnly ? '' : query, origin, radius);
-      radiusSelect.disabled = !origin;
-      countySelect.disabled = Boolean(origin || residentialOnly);
+      // Live-in campuses are few and students travel to them, so they are sorted by distance statewide.
+      const list = visibleCenters(query, origin, residentialOnly ? Infinity : radius);
+      radiusSelect.disabled = !origin || residentialOnly;
+      countySelect.disabled = Boolean(origin);
       radiusSelect.closest('label').hidden = radiusSelect.disabled;
       countySelect.closest('label').hidden = countySelect.disabled;
       resetSearch.hidden = !browsing;
-      browseCampuses.setAttribute('aria-pressed', String(residentialOnly));
-      browseAll.hidden = Boolean(query || origin || selectedCounty || typeSelect.value || statewide || residentialOnly);
+      residentialToggle.checked = residentialOnly;
       startSearch.hidden = browsing;
-      resultsTitle.textContent = residentialOnly ? 'Residential campuses in California' :
+      distanceNote.hidden = !origin;
+      updateEventsLink(origin);
+      resultsTitle.textContent = residentialOnly ? (origin ? `Live-in programs nearest ${origin.label}` :
+        selectedCounty ? `Live-in programs in ${cleanCounty(selectedCounty)} County` : 'Live-in programs in California') :
         origin ? `Within ${radius} miles of ${origin.label}` :
         selectedCounty ? `${cleanCounty(selectedCounty)} County` :
         query ? 'Search results' : browsing ? 'California listings' : 'Nearby programs';
@@ -396,9 +413,12 @@
       showAllResults.textContent = `Show all ${mapped.length} nearby locations`;
       empty.hidden = !browsing || list.length > 0;
       if (!empty.hidden) {
-        document.querySelector('#emptyMessage').textContent = origin
-          ? `No matching listings within ${radius} miles of ${origin.label}.` : 'No listings match this search.';
-        document.querySelector('#emptySuggestion').textContent = origin
+        document.querySelector('#emptyMessage').textContent = residentialOnly
+          ? 'No live-in programs match these filters.'
+          : origin ? `No matching listings within ${radius} miles of ${origin.label}.` : 'No listings match this search.';
+        document.querySelector('#emptySuggestion').textContent = residentialOnly
+          ? 'Live-in programs are run by Job Corps and the California Conservation Corps. Try All program types.'
+          : origin
           ? 'Try a larger radius under More options or check the official directories below.'
           : 'Try a California city or ZIP code or check the official directories below.';
         officialDirectories.open = true;
@@ -454,7 +474,6 @@
     });
     search.addEventListener('input', () => {
       clearBrowserLocation();
-      residentialOnly = false;
       expandedResults = false;
       if (places.get(placeQuery(normalize(search.value)))?.length > 1) {
         locationStatus.textContent = 'More than one California place has that name. Enter a ZIP code for nearby results.';
@@ -463,9 +482,9 @@
       updateSuggestions();
       renderList(true);
     });
-    for (const filter of [radiusSelect, typeSelect]) {
+    for (const filter of [radiusSelect, pathwayChips]) {
       filter.addEventListener('change', () => {
-        if (filter === typeSelect && typeSelect.value && !campusPathways.has(typeSelect.value)) {
+        if (filter === pathwayChips && typeSelect.value && !campusPathways.has(typeSelect.value)) {
           residentialOnly = false;
         }
         expandedResults = false;
@@ -473,6 +492,13 @@
         renderList(true);
       });
     }
+    residentialToggle.addEventListener('change', () => {
+      residentialOnly = residentialToggle.checked;
+      if (residentialOnly && !campusPathways.has(typeSelect.value)) typeSelect.value = '';
+      expandedResults = false;
+      map?.closePopup();
+      renderList(true);
+    });
 
     useLocation.addEventListener('click', () => {
       if (useLocation.getAttribute('aria-disabled') === 'true') return;
@@ -491,7 +517,6 @@
           return;
         }
         browserLocation = {label:'your location', lat:coords.latitude, lng:coords.longitude};
-        residentialOnly = false;
         expandedResults = false;
         search.value = '';
         updateSuggestions();
@@ -523,16 +548,18 @@
       renderList(true);
       resultsTitle.focus();
     });
-    browseCampuses.addEventListener('click', () => {
-      residentialOnly = !residentialOnly;
-      if (residentialOnly && !campusPathways.has(typeSelect.value)) {
-        typeSelect.value = '';
+    function updateEventsLink(origin){
+      eventsTarget = origin ? {label:origin.label, lat:origin.lat, lng:origin.lng}
+        : selectedCounty ? {county:selectedCounty} : null;
+      nearbyEvents.hidden = !eventsTarget;
+      if (eventsTarget) {
+        nearbyEvents.textContent = origin
+          ? `See upcoming orientations near ${origin.label}`
+          : `See upcoming orientations in ${cleanCounty(selectedCounty)} County`;
       }
-      expandedResults = false;
-      map?.closePopup();
-      renderList(true);
-      if (residentialOnly) officialDirectories.open = true;
-      resultsTitle.focus();
+    }
+    nearbyEvents.addEventListener('click', () => {
+      if (eventsTarget) window.dispatchEvent(new CustomEvent('orientations:filter', {detail:eventsTarget}));
     });
     showAllResults.addEventListener('click', () => {
       expandedResults = true;

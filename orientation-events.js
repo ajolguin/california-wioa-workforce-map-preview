@@ -136,7 +136,7 @@
     const today = `${parts.year}-${parts.month}-${parts.day}`;
     const searchingNearby = origin && format.value !== 'online';
     distanceFilter.hidden = !searchingNearby;
-    resetFilters.hidden = !(placeInput.value.trim() || filter.value || format.value || radius.value !== '25');
+    resetFilters.hidden = !(origin || placeInput.value.trim() || filter.value || format.value || radius.value !== '25');
     if (!listings || (placeError && format.value !== 'online')) {
       eventList.replaceChildren();
       eventStatus.textContent = placeError || 'The orientation listings are temporarily unavailable.';
@@ -226,6 +226,21 @@
     }
   });
   mapLink.addEventListener('click', () => { useEventCountyOnMap = true; });
+  window.addEventListener('orientations:filter', ({detail}) => {
+    placeError = '';
+    if (detail?.county) {
+      placeInput.value = '';
+      origin = null;
+      filter.value = detail.county.replace(/ County$/, '');
+    } else if (Number.isFinite(detail?.lat) && Number.isFinite(detail?.lng)) {
+      // A browser location has no place name, so it fills the origin without echoing it into the search box.
+      placeInput.value = detail.label === 'your location' ? '' : detail.label;
+      origin = {label:detail.label, lat:detail.lat, lng:detail.lng};
+      filter.value = '';
+      if (format.value === 'online') format.value = '';
+    }
+    if (!eventView.hidden) renderEvents();
+  });
   window.addEventListener('hashchange', showView);
   window.addEventListener('pageshow', showView);
   showView();

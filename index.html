@@ -145,6 +145,20 @@
     .more-filters{margin:0;color:var(--navy);font-size:.85rem}
     .more-filters summary{min-height:44px;align-content:center}.more-filters[open] summary{margin-bottom:8px}
     .search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px}
+    .search-row.has-locate{grid-template-columns:minmax(0,1fr) auto auto}
+    .locate-button{display:grid;place-items:center;width:44px;height:44px;padding:0;background:#fff}
+    .locate-button svg{width:22px;height:22px}
+    .locate-button[aria-disabled="true"]{opacity:.6;cursor:progress}
+    .chip-group{border:0;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+    .chip-group legend{padding:0;margin-bottom:8px;font-size:.8rem;font-weight:800;color:var(--navy)}
+    .chip{position:relative;margin:0;font-size:.86rem;font-weight:700}
+    .chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+    .chip span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid #95a4ba;border-radius:999px;background:#fff;color:var(--navy)}
+    .chip input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+    .chip input:focus-visible+span{outline:2px solid var(--navy);outline-offset:2px}
+    .chip:hover span{border-color:var(--navy)}
+    .inline-action{min-height:0;font-size:inherit}
+    .nearby-events{display:inline-flex;align-items:center;min-height:42px;font-size:.88rem;font-weight:800}
     .search-submit{min-height:44px;padding:0 14px;color:#fff;background:var(--navy)}
     .results-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
     .results-actions .reset{min-height:42px;padding:8px 12px}
@@ -171,7 +185,9 @@
       .events-view{order:1}
       .events-content{padding:24px 18px 36px}
       .sidebar{order:1;overflow:visible;border:0}
-      .intro{padding:20px 18px 16px}
+      .intro{padding:16px 18px 4px;background:#fff}
+      .intro h2{font-size:1.45rem}
+      .intro p{display:none}
       .controls,.results{padding:18px}
       .map-wrap{height:52vh;min-height:360px;order:2}
       .map-legend{bottom:20px}
@@ -195,35 +211,37 @@
 
     <aside class="sidebar" aria-label="Workforce program finder">
       <section class="intro">
-        <p class="eyebrow">Workforce Access Points</p>
         <h2>Find support close to home.</h2>
-        <p>Choose a county, search your city, or select a map pin to find public workforce centers for career guidance, training referrals, job search support, and youth services.</p>
+        <p>Free job training, career help and youth programs near you. Search your city or ZIP code, or select a pin on the map.</p>
       </section>
       <section class="controls" aria-label="Find nearby programs">
         <form id="locationSearch" role="search">
-          <label for="search">Enter your California city or ZIP code</label>
-          <div class="search-row">
-            <div class="search-wrap"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m16.2 16.2 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search" type="search" placeholder="e.g. Santa Maria or 93454" autocomplete="off" maxlength="120" aria-describedby="searchHelp"></div>
+          <label for="search">Your California city or ZIP code</label>
+          <div class="search-row has-locate">
+            <div class="search-wrap"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m16.2 16.2 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search" type="search" placeholder="e.g. Fresno or 93454" autocomplete="off" maxlength="120"></div>
+            <button class="reset locate-button" id="useLocation" type="button" aria-label="Use my location" title="Use my location"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
             <button class="reset search-submit" type="submit">Search</button>
           </div>
           <div id="searchSuggestions" hidden>
             <p id="suggestionHeading" class="search-help">Suggested locations</p>
             <ul class="suggestions" aria-labelledby="suggestionHeading"></ul>
           </div>
-          <p id="searchHelp" class="search-help">Distances are approximate. Use directions to check drive time.</p>
         </form>
-        <label for="typeSelect">Program type
-          <select id="typeSelect">
-            <option value="">All programs and job centers</option>
-            <option value="local-wioa">Local WIOA</option>
-            <option value="california-conservation-corps">California Conservation Corps</option>
-            <option value="job-corps">Federal Job Corps</option>
-            <option value="local-conservation-corps">Local Conservation Corps</option>
-            <option value="youthbuild">YouthBuild</option>
-          </select>
-        </label>
+        <p id="locationStatus" class="search-help" role="status"></p>
+        <fieldset class="chip-group" id="pathwayChips">
+          <legend>Program type</legend>
+          <label class="chip"><input type="radio" name="pathway" value="" checked><span>All</span></label>
+          <label class="chip"><input type="radio" name="pathway" value="local-wioa"><span>Job centers</span></label>
+          <label class="chip"><input type="radio" name="pathway" value="california-conservation-corps"><span>Conservation Corps</span></label>
+          <label class="chip"><input type="radio" name="pathway" value="job-corps"><span>Job Corps</span></label>
+          <label class="chip"><input type="radio" name="pathway" value="local-conservation-corps"><span>Local Conservation Corps</span></label>
+          <label class="chip"><input type="radio" name="pathway" value="youthbuild"><span>YouthBuild</span></label>
+        </fieldset>
+        <fieldset class="chip-group">
+          <legend>Housing</legend>
+          <label class="chip"><input type="checkbox" id="residentialOnly"><span>Live-in programs</span></label>
+        </fieldset>
         <div class="search-tools">
-          <button class="text-action" id="useLocation" type="button">Use my location</button>
           <button class="text-action" id="reset" type="button" hidden>Clear search</button>
         </div>
         <details class="more-filters">
@@ -237,20 +255,19 @@
           <label for="countySelect">County
             <select id="countySelect"><option value="">All 58 counties</option></select>
           </label>
-          <button class="text-action" id="browseCampuses" type="button" aria-pressed="false">Browse residential campuses</button>
-          <button class="text-action" id="browseAll" type="button">Browse all locations</button>
         </details>
-        <p id="locationStatus" class="search-help" role="status"></p>
       </section>
       <section class="results" aria-labelledby="resultsTitle">
         <div class="results-head"><h3 id="resultsTitle" tabindex="-1">Nearby programs</h3><span class="count" id="resultCount" role="status"></span></div>
-        <p id="startSearch" class="search-help">Enter a city or ZIP code to see nearby options.</p>
+        <p id="startSearch" class="search-help">Enter a city or ZIP code to see nearby options, or <button class="text-action inline-action" id="browseAll" type="button">show all locations</button>.</p>
+        <p id="distanceNote" class="search-help" hidden>Distances are straight-line estimates. Use Directions to check drive time.</p>
         <div id="empty" class="empty" hidden>
           <strong id="emptyMessage"></strong>
           <p id="emptySuggestion"></p>
         </div>
         <div class="results-actions">
           <a class="map-jump" href="#map-panel">View map</a>
+          <a class="nearby-events" id="nearbyEvents" href="#orientations" hidden></a>
         </div>
         <div id="centerList" class="center-list"></div>
         <div class="results-actions"><button id="showAllResults" class="reset" type="button" hidden></button></div>
