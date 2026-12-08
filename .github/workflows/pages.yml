@@ -4,6 +4,8 @@ on:
   push:
   workflow_dispatch:
   schedule:
+    # GitHub can delay or drop a scheduled run; the second run covers a missed first one.
+    - cron: '23 13 * * *'
     - cron: '23 16 * * *'
 
 jobs:

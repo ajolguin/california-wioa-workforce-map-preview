@@ -49,7 +49,7 @@ function installDailyTrigger() {
   ScriptApp.getProjectTriggers()
     .filter(trigger => trigger.getHandlerFunction() === 'syncFromMap')
     .forEach(trigger => ScriptApp.deleteTrigger(trigger));
-  // The site refreshes around 8:30 a.m. Pacific; read it afterwards.
+  // The site refreshes by about 8:30 a.m. Pacific; read it afterwards.
   ScriptApp.newTrigger('syncFromMap').timeBased().everyDays(1).atHour(10).inTimezone('America/Los_Angeles').create();
   SpreadsheetApp.getActive().toast('The workbook will sync with the map every morning around 10 a.m. PT.');
 }
@@ -103,11 +103,13 @@ function pacific_(stamp, withTime) {
 }
 
 function statusRows(status, now) {
-  const runAge = status.lastRunAt ? (now - new Date(status.lastRunAt)) / 86400000 : Infinity;
+  const runHours = status.lastRunAt ? (now - new Date(status.lastRunAt)) / 3600000 : Infinity;
   const summary = status.summary || {};
   const rows = [
-    ['Daily map sync (GitHub)', 'Runs every source below and publishes the map', 'Every morning, about 8:23 a.m. PT',
-      'Statewide', runAge <= 2 ? 'Working' : 'Not working — no run in over 2 days',
+    ['Daily map sync (GitHub)', 'Runs every source below and publishes the map',
+      'Every morning, about 5:23 a.m. PT with a backup run at 8:23 a.m.',
+      'Statewide', runHours <= 30 ? 'Working' : runHours <= 54 ? 'Missed today’s run — check GitHub Actions'
+        : 'Not working — no run in over 2 days',
       pacific_(status.lastRunAt, true), pacific_(status.lastRunAt, true),
       (summary.upcomingSessions || 0) + ' synced sessions', '', MAP_SITE, 'daily-sync'],
     ['Master workbook mirror (this sheet)', 'Live Orientations and Sync Status tabs', 'Every morning, about 10 a.m. PT',

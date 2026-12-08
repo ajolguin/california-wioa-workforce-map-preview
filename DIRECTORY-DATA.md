@@ -39,7 +39,7 @@ Before enabling an automated job, confirm source permissions, the Pathways-owned
 
 ## Orientation sync
 
-The scheduled Pages workflow runs `scripts/sync_orientations.py` every day at 16:23 UTC. It reads the organizer calendars listed in `sources/orientation-sources.json`, updates the orientation list in `directory-data.json`, writes `orientation-sync-status.json`, commits both and deploys the site. The coverage review, with a next action for every center website, is in [docs/orientation-discovery.md](docs/orientation-discovery.md).
+The scheduled Pages workflow runs `scripts/sync_orientations.py` every day at 13:23 and 16:23 UTC (about 5:23 and 8:23 a.m. Pacific in winter). GitHub can delay or skip a scheduled run; the second run covers a missed first one, and running twice in a day is harmless. It reads the organizer calendars listed in `sources/orientation-sources.json`, updates the orientation list in `directory-data.json`, writes `orientation-sync-status.json`, commits both and deploys the site. The coverage review, with a next action for every center website, is in [docs/orientation-discovery.md](docs/orientation-discovery.md).
 
 ### Rules every source follows
 
