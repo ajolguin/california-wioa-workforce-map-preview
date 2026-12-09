@@ -1,4 +1,6 @@
 {
   "about": "Where the master workbook publishes its Map feed tab (File > Share > Publish to web > Map feed > CSV). scripts/publish_map.py reads it on every run and keeps the last good copy here.",
-  "feedUrl": "https://script.google.com/macros/s/AKfycbykhilsXHvs1DNwr7nHJLxl8sE4u0UCK90on9gksIHad-T7jBPe/exec"
+  "feedUrl": "https://script.google.com/macros/s/AKfycbz95iUVLWVz9AM6oG6WPPhg65l6aFLK1qig7KPXrTIWTJVM788kVhmZwcdoSWZG3V_n9Q/exec",
+  "lastGood": "change_id,action,kind,target_id,name,pathway,residential,address,address2,city,zip,county,lat,lng,phone,website,apply_url,date,start,end,delivery,venue,submitted\n",
+  "lastGoodAt": "2026-12-09T03:59:28+00:00"
 }
