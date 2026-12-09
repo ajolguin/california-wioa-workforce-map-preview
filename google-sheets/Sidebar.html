@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<style>
+  :root { --navy:#14294a; --red:#b21b2b; --line:#c9d2df; --muted:#5b6778; --ok:#1d6b39; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:14px; font:14px/1.45 Arial, sans-serif; color:#1b2330; }
+  h1 { font-size:17px; margin:0 0 4px; color:var(--navy); }
+  h2 { font-size:15px; margin:0 0 8px; color:var(--navy); }
+  p { margin:0 0 10px; }
+  .muted { color:var(--muted); font-size:12.5px; }
+  .choices { display:grid; gap:8px; margin:12px 0; }
+  .choice { display:block; width:100%; text-align:left; padding:11px 12px; border:1px solid var(--line); border-radius:8px;
+    background:#fff; cursor:pointer; font:inherit; }
+  .choice strong { display:block; color:var(--navy); }
+  .choice span { color:var(--muted); font-size:12.5px; }
+  .choice:hover, .choice:focus-visible { border-color:var(--navy); outline:none; box-shadow:0 0 0 2px #d6e0ef; }
+  label { display:block; margin:10px 0 0; font-weight:bold; font-size:12.5px; color:var(--navy); }
+  label small { font-weight:normal; color:var(--muted); }
+  input, select, textarea { width:100%; margin-top:4px; padding:8px; border:1px solid var(--line); border-radius:6px; font:inherit; }
+  input:focus, select:focus, textarea:focus { outline:2px solid #9db3d6; border-color:var(--navy); }
+  textarea { min-height:56px; resize:vertical; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .results { list-style:none; margin:8px 0 0; padding:0; max-height:300px; overflow:auto; border:1px solid var(--line); border-radius:6px; }
+  .results:empty { display:none; }
+  .results button { display:block; width:100%; text-align:left; border:0; border-bottom:1px solid #edf0f5; background:#fff;
+    padding:8px 10px; cursor:pointer; font:inherit; }
+  .results button:hover, .results button:focus-visible { background:#eef3fa; outline:none; }
+  .results small { display:block; color:var(--muted); }
+  .actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+  .primary, .secondary, .danger { padding:9px 14px; border-radius:6px; font:inherit; font-weight:bold; cursor:pointer; }
+  .primary { background:var(--navy); color:#fff; border:1px solid var(--navy); }
+  .secondary { background:#fff; color:var(--navy); border:1px solid var(--line); }
+  .danger { background:#fff; color:var(--red); border:1px solid #e3b5ba; }
+  button:disabled { opacity:.55; cursor:progress; }
+  .back { border:0; background:none; color:var(--navy); padding:0; margin-bottom:10px; cursor:pointer; font:inherit; text-decoration:underline; }
+  .message { margin-top:12px; padding:10px; border-radius:6px; display:none; }
+  .message.ok { display:block; background:#e3f4e8; color:var(--ok); }
+  .message.error { display:block; background:#fde7e9; color:var(--red); }
+  .selected { padding:10px; border-radius:6px; background:#f3f6fb; margin-top:10px; }
+  .selected strong { color:var(--navy); }
+  [hidden] { display:none !important; }
+  footer { margin-top:18px; padding-top:10px; border-top:1px solid #edf0f5; }
+</style>
+</head>
+<body>
+<main id="home">
+  <h1>Update the map</h1>
+  <p class="muted">The map updates itself from official sources. Use this only when something is wrong or missing.</p>
+  <div class="choices">
+    <button class="choice" data-go="fix"><strong>Fix or hide a listing</strong><span>Wrong address, phone, website, live-in status — or a place that closed</span></button>
+    <button class="choice" data-go="add"><strong>Add a new listing</strong><span>A center or program that is missing from the map</span></button>
+    <button class="choice" data-go="addSession"><strong>Add an orientation</strong><span>An info session or orientation students should see</span></button>
+    <button class="choice" data-go="hideSession"><strong>Hide an orientation</strong><span>A session that was cancelled or is wrong</span></button>
+  </div>
+</main>
+
+<section id="fix" hidden>
+  <button class="back" data-go="home">← Back</button>
+  <h2>Fix or hide a listing</h2>
+  <label for="fixSearch">Find the listing <small>(name, city or ZIP)</small></label>
+  <input id="fixSearch" autocomplete="off" placeholder="e.g. Fresno or Job Corps">
+  <ul class="results" id="fixResults"></ul>
+  <form id="fixForm" hidden>
+    <div class="selected" id="fixSelected"></div>
+    <p class="muted" style="margin-top:10px">Change only what is wrong. Everything you leave as it is stays the same.</p>
+    <div data-program>
+      <label for="f-pathway">Program type</label>
+      <select id="f-pathway" name="pathway"></select>
+      <label for="f-residential">Live-in</label>
+      <select id="f-residential" name="residential"></select>
+    </div>
+    <label for="f-name">Name</label><input id="f-name" name="name">
+    <label for="f-address">Street address</label><input id="f-address" name="address">
+    <label for="f-address2">Suite or building <small>(optional)</small></label><input id="f-address2" name="address2">
+    <div class="row">
+      <div><label for="f-city">City</label><input id="f-city" name="city"></div>
+      <div><label for="f-zip">ZIP</label><input id="f-zip" name="zip" inputmode="numeric" maxlength="5"></div>
+    </div>
+    <label for="f-phone">Phone</label><input id="f-phone" name="phone" inputmode="tel">
+    <label for="f-website">Website</label><input id="f-website" name="website" inputmode="url">
+    <label for="f-apply_url">How to apply link <small>(optional)</small></label><input id="f-apply_url" name="apply_url" inputmode="url">
+    <label for="fixNote">Why? <small>(optional note for other staff)</small></label>
+    <textarea id="fixNote" placeholder="e.g. Called the center on Dec 9 — they moved"></textarea>
+    <div class="actions">
+      <button class="primary" type="submit">Save fix</button>
+      <button class="danger" type="button" id="hideListing">Hide from the map</button>
+    </div>
+  </form>
+</section>
+
+<section id="add" hidden>
+  <button class="back" data-go="home">← Back</button>
+  <h2>Add a new listing</h2>
+  <form id="addForm">
+    <label for="a-name">Name</label><input id="a-name" name="name" required>
+    <label for="a-pathway">Program type</label><select id="a-pathway" name="pathway" required></select>
+    <label for="a-residential">Live-in <small>(only if the provider says so)</small></label><select id="a-residential" name="residential"></select>
+    <label for="a-address">Street address</label><input id="a-address" name="address" required>
+    <label for="a-address2">Suite or building <small>(optional)</small></label><input id="a-address2" name="address2">
+    <div class="row">
+      <div><label for="a-city">City</label><input id="a-city" name="city" required></div>
+      <div><label for="a-zip">ZIP</label><input id="a-zip" name="zip" inputmode="numeric" maxlength="5" required></div>
+    </div>
+    <label for="a-phone">Phone</label><input id="a-phone" name="phone" inputmode="tel">
+    <label for="a-website">Website</label><input id="a-website" name="website" inputmode="url">
+    <label for="a-apply_url">How to apply link <small>(optional)</small></label><input id="a-apply_url" name="apply_url" inputmode="url">
+    <label for="addNote">Where did you confirm this? <small>(optional)</small></label>
+    <textarea id="addNote" placeholder="e.g. Provider website, checked Dec 9"></textarea>
+    <div class="actions"><button class="primary" type="submit">Add to the map</button></div>
+  </form>
+</section>
+
+<section id="addSession" hidden>
+  <button class="back" data-go="home">← Back</button>
+  <h2>Add an orientation</h2>
+  <form id="sessionForm">
+    <label for="s-name">Title</label><input id="s-name" name="name" required placeholder="e.g. WIOA Youth Orientation">
+    <label for="s-date">Date</label><input id="s-date" name="date" type="date" required>
+    <div class="row">
+      <div><label for="s-start">Starts</label><input id="s-start" name="start" type="time" required></div>
+      <div><label for="s-end">Ends</label><input id="s-end" name="end" type="time"></div>
+    </div>
+    <label for="s-delivery">In person or online</label>
+    <select id="s-delivery" name="delivery" required><option value="In person">In person</option><option value="Online">Online</option></select>
+    <div id="sessionPlace">
+      <label for="s-venue">Where <small>(center or building name)</small></label><input id="s-venue" name="venue">
+      <label for="s-address">Street address</label><input id="s-address" name="address">
+      <div class="row">
+        <div><label for="s-city">City</label><input id="s-city" name="city"></div>
+        <div><label for="s-zip">ZIP</label><input id="s-zip" name="zip" inputmode="numeric" maxlength="5"></div>
+      </div>
+    </div>
+    <label for="s-website">Organizer’s page <small>(where students register or confirm)</small></label>
+    <input id="s-website" name="website" inputmode="url" required>
+    <label for="sessionNote">Note <small>(optional)</small></label><textarea id="sessionNote"></textarea>
+    <div class="actions"><button class="primary" type="submit">Add to the map</button></div>
+  </form>
+</section>
+
+<section id="hideSession" hidden>
+  <button class="back" data-go="home">← Back</button>
+  <h2>Hide an orientation</h2>
+  <label for="sessionSearch">Find the session <small>(title, place, county or date)</small></label>
+  <input id="sessionSearch" autocomplete="off" placeholder="e.g. Oakland or 2026-12-15">
+  <ul class="results" id="sessionResults"></ul>
+  <div id="sessionPicked" hidden>
+    <div class="selected" id="sessionSelected"></div>
+    <label for="hideNote">Why? <small>(optional)</small></label><textarea id="hideNote" placeholder="e.g. Cancelled — confirmed by phone"></textarea>
+    <div class="actions"><button class="danger" id="hideSessionButton">Hide this session</button></div>
+  </div>
+</section>
+
+<div class="message" id="message" role="status"></div>
+<footer class="muted" id="footer">Loading…</footer>
+
+<script>
+  const PATHWAYS = [['local-wioa', 'WIOA'], ['california-conservation-corps', 'California Conservation Corps'],
+    ['job-corps', 'Federal Job Corps'], ['local-conservation-corps', 'Local Conservation Corps'], ['youthbuild', 'YouthBuild']];
+  const LIVE_IN = [['Not confirmed', 'Not confirmed'], ['Residential', 'Live-in'], ['Non-residential', 'Commute (no housing)'],
+    ['Both', 'Live-in or commute']];
+  const $ = selector => document.querySelector(selector);
+  let listings = null, sessions = null, picked = null, pickedSession = null;
+
+  function fill(select, options, blank) {
+    select.innerHTML = (blank ? `<option value="">${blank}</option>` : '') +
+      options.map(([value, label]) => `<option value="${value}">${label}</option>`).join('');
+  }
+  fill($('#f-pathway'), PATHWAYS); fill($('#a-pathway'), PATHWAYS, 'Choose…');
+  fill($('#f-residential'), LIVE_IN); fill($('#a-residential'), LIVE_IN);
+
+  function show(id) {
+    document.querySelectorAll('main, section').forEach(el => { el.hidden = el.id !== id; });
+    say('');
+    if (id === 'fix') loadListings(() => $('#fixSearch').focus());
+    if (id === 'hideSession') loadSessions(() => $('#sessionSearch').focus());
+  }
+  document.querySelectorAll('[data-go]').forEach(button => button.addEventListener('click', () => show(button.dataset.go)));
+
+  function say(text, ok) {
+    const box = $('#message');
+    box.textContent = text;
+    box.className = 'message' + (text ? ok ? ' ok' : ' error' : '');
+  }
+  function busy(form, on) { form.querySelectorAll('button').forEach(b => { b.disabled = on; }); }
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const norm = value => String(value ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
+  function loadListings(done) {
+    if (listings) return done();
+    $('#fixResults').innerHTML = '<li class="muted" style="padding:8px">Loading listings…</li>';
+    google.script.run.withSuccessHandler(data => { listings = data; $('#fixResults').innerHTML = ''; done(); })
+      .withFailureHandler(error => say(error.message)).getListings();
+  }
+  function loadSessions(done) {
+    if (sessions) return done();
+    google.script.run.withSuccessHandler(data => { sessions = data; done(); })
+      .withFailureHandler(error => say(error.message)).getSessions();
+  }
+
+  function search(input, list, items, render, onPick) {
+    input.addEventListener('input', () => {
+      const words = norm(input.value).split(/\s+/).filter(Boolean);
+      if (!words.length) { list.innerHTML = ''; return; }
+      const matches = items().filter(item => words.every(w => norm(Object.values(item).join(' ')).includes(w))).slice(0, 40);
+      list.innerHTML = matches.length ? matches.map((item, i) => `<li><button type="button" data-i="${i}">${render(item)}</button></li>`).join('')
+        : '<li class="muted" style="padding:8px">No matches. Try a city or ZIP code.</li>';
+      list.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { list.innerHTML = ''; onPick(matches[b.dataset.i]); }));
+    });
+  }
+
+  search($('#fixSearch'), $('#fixResults'), () => listings || [],
+    l => `${esc(l.name)}<small>${esc(l.type)} · ${esc([l.address, l.city].filter(Boolean).join(', '))}</small>`,
+    listing => {
+      picked = listing;
+      $('#fixSelected').innerHTML = `<strong>${esc(listing.name)}</strong><br><span class="muted">${esc(listing.type)} · ${esc(listing.county)}</span>`;
+      const form = $('#fixForm');
+      form.hidden = false;
+      form.querySelector('[data-program]').hidden = listing.center;
+      ['name', 'address', 'address2', 'city', 'zip', 'phone', 'website'].forEach(k => { form.elements[k].value = listing[k] || ''; });
+      form.elements.apply_url.value = listing.apply || '';
+      form.elements.pathway.value = listing.pathway;
+      form.elements.residential.value = listing.residential || 'Not confirmed';
+      $('#fixNote').value = '';
+      $('#fixSearch').value = listing.name;
+    });
+
+  search($('#sessionSearch'), $('#sessionResults'), () => sessions || [],
+    s => `${esc(s.name)}<small>${esc(s.date || 'Ongoing')} ${esc(s.when)} · ${esc(s.where)}${s.synced ? ' · from the organizer’s calendar' : ''}</small>`,
+    session => {
+      pickedSession = session;
+      $('#sessionPicked').hidden = false;
+      $('#sessionSelected').innerHTML = `<strong>${esc(session.name)}</strong><br><span class="muted">${esc(session.date)} ${esc(session.when)} · ${esc(session.where)}</span>`;
+    });
+
+  function send(form, change, after) {
+    busy(form, true);
+    say('Saving…', true);
+    google.script.run
+      .withSuccessHandler(result => { busy(form, false); say(result.message, true); listings = null; sessions = null; after && after(); })
+      .withFailureHandler(error => { busy(form, false); say(error.message); })
+      .submitChange(change);
+  }
+
+  $('#fixForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const form = event.target, fields = {};
+    const original = Object.assign({}, picked, {apply_url: picked.apply, residential: picked.residential || 'Not confirmed'});
+    ['name', 'address', 'address2', 'city', 'zip', 'phone', 'website', 'apply_url']
+      .concat(picked.center ? [] : ['pathway', 'residential'])
+      .forEach(k => { const v = form.elements[k].value.trim(); if (v !== String(original[k] || '').trim()) fields[k] = v; });
+    const cleared = Object.keys(fields).filter(k => !fields[k]);
+    if (cleared.length) { say('To remove information, hide the listing or replace it with the correct value. Empty: ' + cleared.join(', ')); return; }
+    send(form, {action: 'fix', kind: 'listing', targetId: picked.id, targetName: picked.name, fields,
+      current: {address: picked.address, city: picked.city, zip: picked.zip}, note: $('#fixNote').value},
+      () => { form.hidden = true; $('#fixSearch').value = ''; });
+  });
+
+  $('#hideListing').addEventListener('click', () => {
+    if (!picked || !confirm(`Hide “${picked.name}” from the map?\n\nStudents will no longer see it. You can undo this from the Map Changes tab.`)) return;
+    send($('#fixForm'), {action: 'hide', kind: 'listing', targetId: picked.id, targetName: picked.name, note: $('#fixNote').value},
+      () => { $('#fixForm').hidden = true; $('#fixSearch').value = ''; });
+  });
+
+  $('#addForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const form = event.target, fields = {};
+    ['name', 'pathway', 'residential', 'address', 'address2', 'city', 'zip', 'phone', 'website', 'apply_url']
+      .forEach(k => { fields[k] = form.elements[k].value.trim(); });
+    if (fields.residential === 'Not confirmed') delete fields.residential;
+    send(form, {action: 'add', kind: 'listing', fields, note: $('#addNote').value}, () => form.reset());
+  });
+
+  $('#s-delivery').addEventListener('change', () => { $('#sessionPlace').hidden = $('#s-delivery').value === 'Online'; });
+  $('#s-date').min = new Date().toISOString().slice(0, 10);
+  $('#sessionForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const form = event.target, fields = {};
+    ['name', 'date', 'start', 'end', 'delivery', 'venue', 'address', 'city', 'zip', 'website']
+      .forEach(k => { fields[k] = form.elements[k].value.trim(); });
+    if (fields.delivery === 'Online') ['venue', 'address', 'city', 'zip'].forEach(k => delete fields[k]);
+    send(form, {action: 'add', kind: 'orientation', fields, note: $('#sessionNote').value}, () => form.reset());
+  });
+
+  $('#hideSessionButton').addEventListener('click', () => {
+    if (!pickedSession) return;
+    send($('#sessionPicked'), {action: 'hide', kind: 'orientation', targetId: pickedSession.id, targetName: pickedSession.name,
+      note: $('#hideNote').value}, () => { $('#sessionPicked').hidden = true; $('#sessionSearch').value = ''; });
+  });
+
+  google.script.run.withSuccessHandler(state => {
+    $('#footer').textContent = state.instant ? 'Changes reach the map in about 5 minutes.'
+      : 'Changes reach the map at the next update, within about 4 hours.';
+  }).getSetupState();
+</script>
+</body>
+</html>
