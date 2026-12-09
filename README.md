@@ -1,6 +1,6 @@
 # California Workforce Connections
 
-A static map of California's WIOA workforce system for Pathways Academy Charter School: 182 American Job Centers of California (AJCCs) and affiliates, California Conservation Corps, Job Corps, Local Conservation Corps and YouthBuild programs, and an **Orientations & Info Sessions** view. The map updates itself five times a day from organizer calendars, checks every listing's links and live-in status daily, and applies fixes that Pathways staff make from the master workbook.
+A static map of California's WIOA workforce system for Pathways Academy Charter School: 182 American Job Centers of California (AJCCs) and affiliates, California Conservation Corps, Job Corps, Local Conservation Corps and YouthBuild programs. The map updates itself five times a day, checks every listing's links and live-in status daily, and applies fixes that Pathways staff make from the master workbook.
 
 The site is plain HTML and JavaScript with no build step. GitHub Pages serves it from the `deploy` job in `.github/workflows/pages.yml`.
 
@@ -8,8 +8,7 @@ The site is plain HTML and JavaScript with no build step. GitHub Pages serves it
 | --- | --- |
 | `index.html` | Page layout and styles |
 | `workforce-directory.js` | Built-in center list, county shapes and the map |
-| `orientation-events.js` | The Orientations & Info Sessions view |
-| `map-data.json` | What the map shows: the reviewed data plus listing checks and staff changes (written by `scripts/publish_map.py`) |
+| `map-data.json` | What the map shows, plus the synced orientation sessions that the workbook's Live Orientations tab lists for staff (written by `scripts/publish_map.py`) |
 | `directory-data.json` | Reviewed base data: programs and orientation listings, kept current by the orientation sync |
 | `listing-health.json` | Daily link and live-in check results (written by `scripts/check_listings.py`) |
 | `orientation-sync-status.json` | Health of each orientation source, written by the daily sync |
@@ -27,9 +26,11 @@ The site is plain HTML and JavaScript with no build step. GitHub Pages serves it
 python3 -m http.server 8431
 ```
 
-Then open <http://localhost:8431/> (or <http://localhost:8431/#orientations> for the Events view). The page needs to be served over HTTP so it can load `directory-data.json`.
+Then open <http://localhost:8431/>. The page needs to be served over HTTP so it can load `directory-data.json`.
 
 ## Orientation sync
+
+Orientation and info sessions are a staff resource, not part of the public map: organizer calendars cover only some centers, so the sessions appear in the master workbook's **Live Orientations** tab instead.
 
 ```sh
 python3 -m pip install -r requirements.txt

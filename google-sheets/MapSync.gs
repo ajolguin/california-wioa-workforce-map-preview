@@ -8,7 +8,7 @@
  *
  * Every hour this script also copies what the map publishes into read-only tabs:
  *   - "On the Map": every listing students can find on the map.
- *   - "Live Orientations": every upcoming orientation on the map.
+ *   - "Live Orientations": upcoming orientations and info sessions for staff. The public map does not show them.
  *   - "Needs Attention": anything a person should look at (broken links, changes that need a fix).
  *   - "Sync Status": every data source behind the map and whether it is working.
  * If the map cannot be reached or returns unexpected data, nothing is overwritten.
@@ -63,7 +63,8 @@ const METHOD_LABELS = {
   mec: 'Calendar sync, 5 times a day', sitemap: 'Calendar sync, 5 times a day', watch: 'Page-change check, 5 times a day',
 };
 const CHANGE_STATES = {
-  live: '✓ On the map', done: '✓ Already off the map', ended: 'Ended — the date has passed',
+  live: '✓ On the map', done: '✓ Already off the map', sessionLive: '✓ In Live Orientations',
+  sessionDone: '✓ Already gone from Live Orientations', ended: 'Ended — the date has passed',
   rejected: '⚠ Needs a fix', waiting: '⏳ Waiting for the next map update',
 };
 
@@ -151,7 +152,8 @@ function writeGuide_(book) {
     ['The tabs'],
     ['Map Changes — every change staff have made. Use the menu to add to it.'],
     ['On the Map — every listing students can find right now. Read-only; refreshed every hour.'],
-    ['Live Orientations — every upcoming orientation on the map. Read-only.'],
+    ['Live Orientations — upcoming orientations and info sessions from organizer calendars, plus any staff added. ' +
+      'For staff only: students do not see these on the map, and only some centers publish a calendar. Read-only.'],
     ['Needs Attention — broken links, live-in corrections and anything else a person should check.'],
     ['Sync Status — every source the map reads, and whether it is working.'],
     [''],
@@ -216,8 +218,9 @@ function submitChange(change) {
     lock.releaseLock();
   }
   const sent = requestPublish_(true);
-  return {id: id, message: sent ? 'Saved. It will be on the map in about 5 minutes.'
-    : 'Saved. It goes on the map at the next update (within about 4 hours).'};
+  const where = clean.kind === 'orientation' ? 'in Live Orientations' : 'on the map';
+  return {id: id, message: sent ? 'Saved. It will be ' + where + ' in about 10 minutes.'
+    : 'Saved. It will be ' + where + ' after the next update (within about 4 hours).'};
 }
 
 /** Shared with the tests: checks a sidebar change and returns {action, kind, targetId, fields, needsPlace}. */
@@ -551,7 +554,7 @@ function attentionRows(status, changeNames) {
     .filter(source => source.status && HEALTHY.indexOf(source.status) === -1)
     .forEach(source => rows.push([
       'Orientation source: ' + (STATUS_LABELS[source.status] || source.status), source.organizer || source.id,
-      source.status === 'stale' ? 'Removed its sessions so students do not see old dates' : 'Kept its last good sessions',
+      source.status === 'stale' ? 'Removed its sessions so staff do not see old dates' : 'Kept its last good sessions',
       source.lastError || 'Adrian will check the source.',
     ]));
   return rows;
@@ -563,15 +566,17 @@ function updateChangeStatuses_(book, staffChanges) {
   const results = staffChanges.results || {};
   const range = sheet.getRange(2, 1, sheet.getLastRow() - 1, CHANGE_HEADERS.length);
   const values = range.getValues();
-  const statuses = values.map(row => [changeStatus(results[row[7]])]);
+  const statuses = values.map(row => [changeStatus(results[row[7]], /orientation/.test(row[1]))]);
   sheet.getRange(2, 1, statuses.length, 1).setValues(statuses);
   sheet.getRange(2, 1, statuses.length, 1).setBackgrounds(statuses.map(row => [
     row[0].indexOf('✓') === 0 ? '#e3f4e8' : row[0].indexOf('⚠') === 0 ? '#fde7e9' : '#fff7e0']));
 }
 
-function changeStatus(result) {
+function changeStatus(result, isSession) {
   if (!result) return CHANGE_STATES.waiting;
-  const label = CHANGE_STATES[result.state] || result.state;
+  const session = isSession && (result.state === 'live' || result.state === 'done');
+  const label = CHANGE_STATES[session ? 'session' + result.state[0].toUpperCase() + result.state.slice(1) : result.state] ||
+    result.state;
   return result.state === 'rejected' ? label + ': ' + result.message : label;
 }
 

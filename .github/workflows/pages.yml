@@ -94,7 +94,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Package the static site
         run: |
-          install -D -t _site index.html directory-data.json map-data.json search-locations.js workforce-directory.js orientation-events.js pathways-academy-logo.png
+          install -D -t _site index.html directory-data.json map-data.json search-locations.js workforce-directory.js pathways-academy-logo.png
           if [ -f orientation-sync-status.json ]; then
             install -D -t _site orientation-sync-status.json
           fi

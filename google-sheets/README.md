@@ -10,7 +10,7 @@ The Apps Script in this folder connects the master workbook to the public map in
 | How to Update the Map | Plain-language instructions for staff |
 | Map Changes | Every staff change, newest at the bottom, with its status: **✓ On the map**, **⏳ Waiting for the next map update**, or **⚠ Needs a fix** with the reason |
 | On the Map | Every listing students can find right now, with program type, live-in status, address, phone and links |
-| Live Orientations | Every upcoming orientation on the map, and whether it came from an organizer's calendar or from staff |
+| Live Orientations | Upcoming orientations and info sessions for staff (the public map does not show them), and whether each came from an organizer's calendar or from staff |
 | Needs Attention | Broken links, live-in corrections, changes that need a fix and failing sources, each with what the map already did and what to do |
 | Sync Status | Every source behind the map and whether it is working |
 

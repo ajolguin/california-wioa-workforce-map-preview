@@ -54,6 +54,8 @@ Before enabling an automated job, confirm source permissions, the Pathways-owned
 
 ## Orientation sync
 
+Orientation sessions are a staff resource. The public map does not show them, because organizer calendars cover only some centers; the sessions stay in `map-data.json` so the workbook's **Live Orientations** tab can list them for staff.
+
 The scheduled Pages workflow runs five times a day at 1:23, 5:23, 13:23, 17:23 and 21:23 UTC (about 5:23 and 9:23 a.m., 1:23, 5:23 and 9:23 p.m. Pacific in winter). Each run syncs the calendars, runs the daily listing check when it is due, publishes `map-data.json` and deploys. GitHub can delay or skip scheduled runs, so the workbook script also starts a run when the last one is more than 4½ hours old (between 6 a.m. and 9 p.m. Pacific), and starts a quick staff-only run (`staff_only: true`, which skips the calendars and checks) a few minutes after each staff change. It reads the organizer calendars listed in `sources/orientation-sources.json`, updates the orientation list in `directory-data.json`, writes `orientation-sync-status.json`, commits both and deploys the site. The coverage review, with a next action for every center website, is in [docs/orientation-discovery.md](docs/orientation-discovery.md).
 
 ### Rules every source follows

@@ -78,8 +78,6 @@
     const resetSearch = document.querySelector('#reset');
     const browseAll = document.querySelector('#browseAll');
     const distanceNote = document.querySelector('#distanceNote');
-    const nearbyEvents = document.querySelector('#nearbyEvents');
-    let eventsTarget = null;
     const showAllResults = document.querySelector('#showAllResults');
     const officialDirectories = document.querySelector('#officialDirectories');
     const nearbyLimit = 5;
@@ -419,7 +417,6 @@
       residentialToggle.checked = residentialOnly;
       startSearch.hidden = browsing;
       distanceNote.hidden = !origin;
-      updateEventsLink(origin);
       resultsTitle.textContent = residentialOnly ? (origin ? `Live-in programs nearest ${origin.label}` :
         selectedCounty ? `Live-in programs in ${cleanCounty(selectedCounty)} County` : 'Live-in programs in California') :
         origin ? `Within ${radius} miles of ${origin.label}` :
@@ -572,19 +569,6 @@
       statewide = true;
       renderList(true);
       resultsTitle.focus();
-    });
-    function updateEventsLink(origin){
-      eventsTarget = origin ? {label:origin.label, lat:origin.lat, lng:origin.lng}
-        : selectedCounty ? {county:selectedCounty} : null;
-      nearbyEvents.hidden = !eventsTarget;
-      if (eventsTarget) {
-        nearbyEvents.textContent = origin
-          ? `See upcoming orientations near ${origin.label}`
-          : `See upcoming orientations in ${cleanCounty(selectedCounty)} County`;
-      }
-    }
-    nearbyEvents.addEventListener('click', () => {
-      if (eventsTarget) window.dispatchEvent(new CustomEvent('orientations:filter', {detail:eventsTarget}));
     });
     showAllResults.addEventListener('click', () => {
       expandedResults = true;
