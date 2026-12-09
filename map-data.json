@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "publishedAt": "2026-12-09T05:39:23+00:00",
+  "publishedAt": "2026-12-09T14:59:12+00:00",
   "centers": [
     {
       "id": "27358",
@@ -4692,24 +4692,6 @@
   ],
   "orientations": [
     {
-      "id": "crcd-vernon-central-2026-12-08-1000",
-      "sourceId": "crcd-vernon-central",
-      "name": "WIOA Orientation",
-      "type": "Orientation",
-      "venue": "Vernon-Central/LATTC WorkSource Center",
-      "county": "Los Angeles County",
-      "sourceUrl": "https://coalitionrcd.org/event/workforce-development-for-adults-orientation/2026-12-08/",
-      "when": "10 a.m.–12 p.m. PT",
-      "date": "2026-12-08",
-      "endsAt": "2026-12-08T12:00:00-08:00",
-      "delivery": "In person",
-      "address": "400 W. Washington Blvd., Tom Bradley Center for Student Life",
-      "city": "Los Angeles",
-      "zip": "90015",
-      "lat": 34.033161,
-      "lng": -118.269646
-    },
-    {
       "id": "ebw-oakland-virtual-2026-12-09-1400",
       "sourceId": "ebw-oakland-virtual",
       "name": "Virtual WIOA Orientation",
@@ -5375,6 +5357,19 @@
       "delivery": "Online"
     },
     {
+      "id": "oc-workforce-solutions-2027-01-13-1000",
+      "sourceId": "oc-workforce-solutions",
+      "name": "Career Services Information Session",
+      "type": "Orientation",
+      "venue": "OC Workforce Solutions",
+      "county": "Orange County",
+      "sourceUrl": "https://www.ocworkforcesolutions.com/event-details/career-services-information-session-2027-01-13-10-00",
+      "when": "10–10:30 a.m. PT",
+      "date": "2027-01-13",
+      "endsAt": "2027-01-13T10:30:00-08:00",
+      "delivery": "Online"
+    },
+    {
       "id": "fwdb-pasadena-2027-01-14-1000",
       "sourceId": "fwdb-pasadena",
       "name": "FWDB Orientation",
@@ -5676,6 +5671,24 @@
       "lng": -118.15556
     },
     {
+      "id": "ebw-concord-wioa-2027-02-09-1000",
+      "sourceId": "ebw-concord-wioa",
+      "name": "WIOA Information Session",
+      "type": "Orientation",
+      "venue": "Concord AJCC – Rubicon",
+      "county": "Contra Costa County",
+      "sourceUrl": "https://www.eastbayworks.com/events/onsite-wioa-info-session-625-124-429-157/",
+      "when": "10–11 a.m. PT",
+      "date": "2027-02-09",
+      "endsAt": "2027-02-09T11:00:00-08:00",
+      "delivery": "In person",
+      "address": "4071 Port Chicago Highway, Suite 25, Conference Room A",
+      "city": "Concord",
+      "zip": "94520",
+      "lat": 38.013993,
+      "lng": -122.024594
+    },
+    {
       "id": "sonoma-job-link-2027-02-11-1100",
       "sourceId": "sonoma-job-link",
       "name": "Orientacíon De Job Link",
@@ -5854,6 +5867,24 @@
       "zip": "95407",
       "lat": 38.424496,
       "lng": -122.751082
+    },
+    {
+      "id": "antelope-valley-2027-03-08-0900",
+      "sourceId": "antelope-valley",
+      "name": "WIOA Orientation",
+      "type": "Orientation",
+      "venue": "Antelope Valley AJCC",
+      "county": "Los Angeles County",
+      "sourceUrl": "https://avworklocal.com/event/wioa-orientation-2027-03-08/",
+      "when": "9 a.m. and 2 p.m. PT",
+      "date": "2027-03-08",
+      "endsAt": "2027-03-08T14:00:00-08:00",
+      "delivery": "In person",
+      "address": "1420 W. Avenue I",
+      "city": "Lancaster",
+      "zip": "93534",
+      "lat": 34.703937,
+      "lng": -118.15556
     },
     {
       "id": "compton-info",
