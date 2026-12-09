@@ -510,5 +510,80 @@
       "note": "Updated once a year when the Census Bureau releases new files.",
       "records": null
     }
-  ]
+  ],
+  "staffChanges": {
+    "feedUrl": "",
+    "checkedAt": "2026-12-09T03:30:07+00:00",
+    "state": "not-configured",
+    "message": "The workbook's Map feed tab has not been published yet",
+    "lastGoodAt": null,
+    "changes": 0,
+    "live": 0,
+    "rejected": 0,
+    "ended": 0,
+    "results": {}
+  },
+  "listingChecks": {
+    "checkedAt": "2026-12-09T03:27:47+00:00",
+    "linksChecked": 181,
+    "liveInChecked": 32,
+    "flags": [
+      {
+        "id": "32728336",
+        "name": "America’s Job Center of California Mammoth Lakes",
+        "problem": "Website link is broken",
+        "action": "The link comes off the map if it is still broken at the next daily check",
+        "pending": true
+      },
+      {
+        "id": "32802093",
+        "name": "LBWIN Adult Career Services Center",
+        "problem": "Website link is broken",
+        "action": "The link comes off the map if it is still broken at the next daily check",
+        "pending": true
+      },
+      {
+        "id": "82668",
+        "name": "La Familia AJCC",
+        "problem": "Website link is broken",
+        "action": "The link comes off the map if it is still broken at the next daily check",
+        "pending": true
+      },
+      {
+        "id": "33873",
+        "name": "Lemon Hill AJCC",
+        "problem": "Website link is broken",
+        "action": "The link comes off the map if it is still broken at the next daily check",
+        "pending": true
+      },
+      {
+        "id": "32765905",
+        "name": "Tracy WorkNet Center",
+        "problem": "Website link is broken",
+        "action": "The link comes off the map if it is still broken at the next daily check",
+        "pending": true
+      },
+      {
+        "id": "31315425",
+        "name": "America’s Job Center of California-Bakersfield",
+        "problem": "Website link is broken",
+        "action": "The link comes off the map if it is still broken at the next daily check",
+        "pending": true
+      },
+      {
+        "id": "ccc-greenwood",
+        "name": "California Conservation Corps Greenwood Center",
+        "problem": "The official page says no Corpsmembers are assigned there yet (under construction)",
+        "action": "Hidden from the map until the official page shows it enrolling again",
+        "handled": true
+      }
+    ],
+    "unverified": []
+  },
+  "published": {
+    "at": "2026-12-09T03:30:07+00:00",
+    "centers": 182,
+    "programs": 63,
+    "orientations": 76
+  }
 }

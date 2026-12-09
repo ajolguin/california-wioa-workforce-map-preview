@@ -103,7 +103,8 @@ def main(argv=None):
         return 0
 
     if args.check:
-        issues = pipeline.problems(status, sources, args.today)
+        from publish_map import problems as publishing_problems
+        issues = pipeline.problems(status, sources, args.today) + publishing_problems(status, args.today)
         report = pipeline.markdown(status, sources, args.today, issues)
         print(report)
         if args.report:

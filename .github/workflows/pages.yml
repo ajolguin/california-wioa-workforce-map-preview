@@ -3,10 +3,15 @@ name: Deploy workforce map to GitHub Pages
 on:
   push:
   workflow_dispatch:
+    inputs:
+      staff_only:
+        description: Only publish workbook changes (skip the calendar sync and listing checks)
+        type: boolean
+        default: false
   schedule:
-    # GitHub can delay or drop a scheduled run; the second run covers a missed first one.
-    - cron: '23 13 * * *'
-    - cron: '23 16 * * *'
+    # About 5:23 and 9:23 a.m., 1:23, 5:23 and 9:23 p.m. Pacific (an hour later in summer).
+    # GitHub can delay or drop scheduled runs, so the workbook script also starts runs on its own timer.
+    - cron: '23 1,5,13,17,21 * * *'
 
 jobs:
   deploy:
@@ -27,29 +32,39 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     outputs:
-      synced: ${{ steps.sync.outcome == 'success' }}
+      synced: ${{ steps.publish.outcome == 'success' && github.event_name != 'push' }}
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
       - uses: actions/setup-python@v5
-        if: github.event_name != 'push'
         with:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: requirements.txt
       - name: Install sync dependencies
-        if: github.event_name != 'push'
         run: python3 -m pip install -r requirements.txt
       - name: Sync orientation calendars
         id: sync
         if: >-
           github.repository == 'ajolguin/california-wioa-workforce-map-preview' &&
-          github.event_name != 'push'
+          github.event_name != 'push' && inputs.staff_only != true
         # Each failing source keeps its last good listings; the health job alerts on problems.
         run: python3 scripts/sync_orientations.py
-      - name: Save the orientation listings and sync status
-        if: steps.sync.outcome == 'success'
+      - name: Check listing links and live-in status
+        if: >-
+          github.repository == 'ajolguin/california-wioa-workforce-map-preview' &&
+          github.event_name != 'push' && inputs.staff_only != true
+        # Runs at most once every 20 hours; a failure here never blocks publishing.
+        continue-on-error: true
+        run: python3 scripts/check_listings.py
+      - name: Publish listings with staff changes from the workbook
+        id: publish
+        # On failure the last committed map-data.json is published unchanged.
+        continue-on-error: true
+        run: python3 scripts/publish_map.py
+      - name: Save the published data and sync status
+        if: steps.publish.outcome == 'success' && github.event_name != 'push'
         env:
           GH_TOKEN: ${{ github.token }}
         # Commits every day because lastRunAt changes, which also keeps scheduled
@@ -57,11 +72,11 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add directory-data.json orientation-sync-status.json
+          git add directory-data.json orientation-sync-status.json map-data.json listing-health.json sources/staff-changes.json
           if git diff --cached --quiet; then
             exit 0
           fi
-          git commit -m 'Refresh orientation listings and sync status'
+          git commit -m 'Refresh listings, staff changes and sync status'
           gh auth setup-git
           for attempt in 1 2 3; do
             if git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then
@@ -73,7 +88,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Package the static site
         run: |
-          install -D -t _site index.html directory-data.json search-locations.js workforce-directory.js orientation-events.js pathways-academy-logo.png
+          install -D -t _site index.html directory-data.json map-data.json search-locations.js workforce-directory.js orientation-events.js pathways-academy-logo.png
           if [ -f orientation-sync-status.json ]; then
             install -D -t _site orientation-sync-status.json
           fi
@@ -83,7 +98,7 @@ jobs:
       - uses: actions/deploy-pages@v4
         id: deployment
       - name: Keep the sync status for the health check
-        if: steps.sync.outcome == 'success'
+        if: steps.publish.outcome == 'success' && github.event_name != 'push'
         uses: actions/upload-artifact@v4
         with:
           name: orientation-sync-status
