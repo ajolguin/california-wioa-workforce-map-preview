@@ -1,4 +1,4 @@
 {
   "about": "Where the master workbook publishes its Map feed tab (File > Share > Publish to web > Map feed > CSV). scripts/publish_map.py reads it on every run and keeps the last good copy here.",
-  "feedUrl": ""
+  "feedUrl": "https://script.google.com/macros/s/AKfycbykhilsXHvs1DNwr7nHJLxl8sE4u0UCK90on9gksIHad-T7jBPe/exec"
 }
