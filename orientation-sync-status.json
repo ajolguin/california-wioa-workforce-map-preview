@@ -513,7 +513,7 @@
   ],
   "staffChanges": {
     "feedUrl": "",
-    "checkedAt": "2026-12-09T03:30:07+00:00",
+    "checkedAt": "2026-12-09T03:37:41+00:00",
     "state": "not-configured",
     "message": "The workbook's Map feed tab has not been published yet",
     "lastGoodAt": null,
@@ -581,7 +581,7 @@
     "unverified": []
   },
   "published": {
-    "at": "2026-12-09T03:30:07+00:00",
+    "at": "2026-12-09T03:37:41+00:00",
     "centers": 182,
     "programs": 63,
     "orientations": 76
