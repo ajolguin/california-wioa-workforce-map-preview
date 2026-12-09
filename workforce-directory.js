@@ -61,10 +61,7 @@
       ['Residential', 'Live-in campus'], ['Non-residential', 'Commute (no housing)'], ['Both', 'Live-in or commute'], ['Not confirmed', '']
     ]);
     const housingLabel = record => housingLabels.get(record.residential) ?? record.residential ?? '';
-    function typeLabel(record){
-      if (record.pathway === 'local-wioa') return isProgram(record) ? 'WIOA program' : 'WIOA job center';
-      return pathwayLabels.get(record.pathway) || 'Youth program';
-    }
+    const typeLabel = record => pathwayLabels.get(record.pathway) || 'Youth program';
     function badgesHtml(record){
       const liveIn = record.residential === 'Residential' ? 'Live-in' : record.residential === 'Both' ? 'Live-in option' : '';
       return `<p class="badges"><span class="badge">${esc(typeLabel(record))}</span> ${liveIn ? `<span class="badge live-in">${liveIn}</span>` : ''}</p>`;

@@ -457,7 +457,7 @@ function isProgram_(record) {
 }
 
 function typeLabel_(record) {
-  return isProgram_(record) ? PATHWAY_LABELS[record.pathway] || 'Youth program' : 'WIOA job center';
+  return isProgram_(record) ? PATHWAY_LABELS[record.pathway] || 'Youth program' : PATHWAY_LABELS['local-wioa'];
 }
 
 function listingRecords(data) {
