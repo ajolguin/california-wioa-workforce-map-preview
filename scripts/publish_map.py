@@ -50,6 +50,8 @@ LISTING_FIELDS = {"name": "name", "address": "address", "address2": "address2", 
 # A feed that hides this share of the listings at once is far more likely a mistake than a real change.
 MAX_HIDDEN_SHARE = 0.1
 BROKEN_AFTER = 2
+FEED_URL = re.compile(r"https://script\.google\.com/macros/s/[A-Za-z0-9_-]+/exec|"
+                      r"https://docs\.google\.com/spreadsheets/d/e/[A-Za-z0-9_-]+/pub\?[A-Za-z0-9_=&-]*output=csv[A-Za-z0-9_=&-]*")
 LINK_FIELDS = ("website", "referral", "sourceUrl")
 
 
@@ -373,7 +375,15 @@ def main(argv=None):
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--feed", type=Path, help="read staff changes from this CSV instead of the feed URL")
     parser.add_argument("--no-fetch", action="store_true", help="use the last good copy of the staff feed")
+    parser.add_argument("--feed-url", help="save this as the workbook feed address (sent by the workbook when it connects)")
     args = parser.parse_args(argv)
+    if args.feed_url:
+        if not FEED_URL.fullmatch(args.feed_url):
+            parser.error("the feed address must be a Google Apps Script web app or a published Google Sheet")
+        config_path = args.root / "sources" / "staff-changes.json"
+        config = json.loads(config_path.read_text(encoding="utf-8")) if config_path.exists() else {}
+        config["feedUrl"] = args.feed_url
+        write_json(config_path, config)
     status = publish(args.root, feed=args.feed, fetch_feed=not args.no_fetch)
     changes, published = status["staffChanges"], status["published"]
     print(f"Published {published['centers']} centers, {published['programs']} programs and "

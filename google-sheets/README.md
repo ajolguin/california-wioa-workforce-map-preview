@@ -1,20 +1,43 @@
-# Master workbook sync
+# Master workbook: the Pathways Map menu
 
-`MapSync.gs` keeps the master directory workbook up to date with what the map publishes. It runs inside the workbook as a bound Apps Script, reads the public `directory-data.json` and `orientation-sync-status.json` from the deployed site, and writes:
+The Apps Script in this folder connects the master workbook to the public map in both directions.
 
-| Tab | Contents |
+- **Staff → map.** The **Pathways Map → Update the map…** sidebar lets staff fix, hide or add a listing, or add or hide an orientation, without touching raw data. Each change is checked as it is entered (Google locates the address and confirms it's in California, links must be full web addresses, ZIP codes must be Californian) and saved as one row in **Map Changes**. The map reads those rows on every update and reports back.
+- **Map → staff.** Every hour the script copies what the map publishes into read-only tabs.
+
+| Tab | What it is |
 | --- | --- |
-| Live Orientations | Every orientation currently on the map, with its origin (organizer calendar or staff listing). Rewritten on each run. |
-| Sync Status | Every data source behind the map: the daily sync itself, this workbook mirror, CareerOneStop centers, workbook program and staff listings, each organizer calendar and each watched page. Shows how it updates, whether it is working, when it last updated (Pacific time), record counts and any problem. Rewritten on each run. |
-| Import Queue | One new row per source problem or newly discovered orientation. Existing rows are never edited or duplicated. |
+| How to Update the Map | Plain-language instructions for staff |
+| Map Changes | Every staff change, newest at the bottom, with its status: **✓ On the map**, **⏳ Waiting for the next map update**, or **⚠ Needs a fix** with the reason |
+| On the Map | Every listing students can find right now, with program type, live-in status, address, phone and links |
+| Live Orientations | Every upcoming orientation on the map, and whether it came from an organizer's calendar or from staff |
+| Needs Attention | Broken links, live-in corrections, changes that need a fix and failing sources, each with what the map already did and what to do |
+| Sync Status | Every source behind the map and whether it is working |
 
-It never edits staff tabs (Centers, Programs, Orientations, …). If the site can't be reached, the workbook is left unchanged.
+Setup hides the older hand-maintained tabs (Centers, Programs, Orientations, the per-provider tabs, Import Queue and so on). Nothing is deleted; **View → Hidden sheets** shows them again.
 
-## Install (one time)
+## Install or update (one time, about 10 minutes)
 
 1. Open the workbook, then **Extensions → Apps Script**.
-2. Replace the contents of `Code.gs` with `MapSync.gs`. In **Project Settings**, tick *Show "appsscript.json" manifest file* and replace it with `appsscript.json` from this folder.
-3. Save, reload the workbook, and choose **Map sync → Turn on daily sync**. Approve the permissions prompt (this workbook only, plus reading the public site).
-4. Choose **Map sync → Sync now** to fill the tabs immediately.
+2. Replace the contents of `Code.gs` with `MapSync.gs`.
+3. Click **+ → HTML**, name the file `Sidebar` and paste `Sidebar.html` into it.
+4. In **Project Settings**, tick *Show "appsscript.json" manifest file*, then replace `appsscript.json` with the one in this folder. Save.
+5. **Deploy → New deployment →** gear icon **→ Web app**. Description: *Map feed*. Execute as: **Me**. Who has access: **Anyone**. Click **Deploy** and approve the permissions. This lets the map read the Map Changes tab. The address only returns the change rows, never the rest of the workbook.
+6. Reload the workbook. Choose **Pathways Map → Setup → 1. Set up the workbook** and approve the permissions prompt.
+7. Choose **Pathways Map → Setup → 2. Connect to GitHub for instant updates** and paste a GitHub token (see below). This sends the map the feed address and turns on instant updates.
 
-The daily run happens around 10 a.m. Pacific, after the site's morning refresh. Run history and errors are under **Executions** in the Apps Script editor.
+When you change `MapSync.gs` later, use **Deploy → Manage deployments → Edit → Version: New version** so the web app keeps the same address.
+
+### GitHub token
+
+On GitHub: **Settings → Developer settings → Fine-grained tokens → Generate new token**. Resource owner: the account that owns the map repository. Repository access: **Only select repositories** → the map repository. Permissions: **Actions: Read and write** (nothing else). Set an expiration a year out and add a calendar reminder to renew it.
+
+Without a token the workbook still works: staff changes reach the map at the next scheduled update (within about 4 hours), and you send the feed address from step 5 to the developer once so it can be added to `sources/staff-changes.json`.
+
+## How updates flow
+
+- The map updates five times a day (about 5 and 9 a.m., 1, 5 and 9 p.m. Pacific).
+- With a token, each staff change starts a quick update about a minute later, and the workbook refreshes its tabs about 6 minutes after that. The hourly refresh also starts a full map update if GitHub's schedule has fallen more than 4½ hours behind.
+- To undo a change, click its row in **Map Changes** and choose **Pathways Map → Undo the selected change**. The map returns to the original data at the next update.
+
+Run history and errors are under **Executions** in the Apps Script editor.

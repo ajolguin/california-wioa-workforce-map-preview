@@ -8,6 +8,10 @@ on:
         description: Only publish workbook changes (skip the calendar sync and listing checks)
         type: boolean
         default: false
+      feed_url:
+        description: Web app address of the workbook's Map Changes feed (sent by the workbook when it connects)
+        type: string
+        default: ''
   schedule:
     # About 5:23 and 9:23 a.m., 1:23, 5:23 and 9:23 p.m. Pacific (an hour later in summer).
     # GitHub can delay or drop scheduled runs, so the workbook script also starts runs on its own timer.
@@ -62,7 +66,9 @@ jobs:
         id: publish
         # On failure the last committed map-data.json is published unchanged.
         continue-on-error: true
-        run: python3 scripts/publish_map.py
+        env:
+          FEED_URL: ${{ inputs.feed_url }}
+        run: python3 scripts/publish_map.py ${FEED_URL:+--feed-url "$FEED_URL"}
       - name: Save the published data and sync status
         if: steps.publish.outcome == 'success' && github.event_name != 'push'
         env:

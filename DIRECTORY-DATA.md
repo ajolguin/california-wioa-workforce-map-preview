@@ -1,6 +1,21 @@
 # Directory publishing
 
-The working preview reads `directory-data.json`. A null section uses the existing center or orientation snapshot. The preview syncs orientation schedules from organizer calendars daily (see Orientation sync below). Center listings use the reviewed snapshot. The private master workbook stays separate from the public repository.
+## What the map publishes
+
+The map reads `map-data.json`, which `scripts/publish_map.py` builds on every run from three layers:
+
+1. **Reviewed base data.** `directory-data.json` (programs, and orientations kept current by the sync) and the built-in American Job Center list in `workforce-directory.js`.
+2. **Accuracy checks** from `listing-health.json`, written once a day by `scripts/check_listings.py`:
+   - Every website, application and source link is requested. A 404, 410, a domain that no longer exists, a malformed address or a redirect to an empty placeholder site counts as broken, once per day at most. After two daily failures the link is taken off the listing until someone fixes it. Sites that block automated requests or time out are "could not check", which never counts against a listing.
+   - Live-in status is compared with the official sources: the residential filter on the [CCC locations page](https://ccc.ca.gov/locations/) and each California Job Corps campus page's housing section. When an official source disagrees, the map uses the official value. A CCC center whose page says no Corpsmembers are assigned (for example Greenwood, under construction until 2027) is hidden until its page changes. A check that cannot reach an official page keeps the previous result.
+   - Programs with `"active": false` in `directory-data.json` are never published.
+3. **Staff changes** from the master workbook's Map Changes tab, read through the workbook script's web app feed (`sources/staff-changes.json` holds its address and the last good copy). Each row fixes, adds or hides a listing, or adds or hides an orientation. Rows are validated again here: full https links, a California ZIP, coordinates inside California, a future date for sessions. A row that fails is skipped and its reason is shown next to it in the workbook. Hiding more than 10% of the listings at once is held back as a likely mistake. If the feed can't be read, the last good copy is used.
+
+The results are written to `orientation-sync-status.json` (`staffChanges`, `listingChecks`, `published`), which the workbook shows in its Needs Attention and Sync Status tabs. The health job alerts on a failed feed, withdrawn links and contradicted live-in labels.
+
+## Reviewed base data
+
+The base data is `directory-data.json`. A null section uses the existing center or orientation snapshot. The preview syncs orientation schedules from organizer calendars daily (see Orientation sync below). Center listings use the reviewed snapshot. The private master workbook stays separate from the public repository.
 
 ## Center dates and refresh
 
@@ -39,7 +54,7 @@ Before enabling an automated job, confirm source permissions, the Pathways-owned
 
 ## Orientation sync
 
-The scheduled Pages workflow runs `scripts/sync_orientations.py` every day at 13:23 and 16:23 UTC (about 5:23 and 8:23 a.m. Pacific in winter). GitHub can delay or skip a scheduled run; the second run covers a missed first one, and running twice in a day is harmless. It reads the organizer calendars listed in `sources/orientation-sources.json`, updates the orientation list in `directory-data.json`, writes `orientation-sync-status.json`, commits both and deploys the site. The coverage review, with a next action for every center website, is in [docs/orientation-discovery.md](docs/orientation-discovery.md).
+The scheduled Pages workflow runs five times a day at 1:23, 5:23, 13:23, 17:23 and 21:23 UTC (about 5:23 and 9:23 a.m., 1:23, 5:23 and 9:23 p.m. Pacific in winter). Each run syncs the calendars, runs the daily listing check when it is due, publishes `map-data.json` and deploys. GitHub can delay or skip scheduled runs, so the workbook script also starts a run when the last one is more than 4½ hours old (between 6 a.m. and 9 p.m. Pacific), and starts a quick staff-only run (`staff_only: true`, which skips the calendars and checks) a few minutes after each staff change. It reads the organizer calendars listed in `sources/orientation-sources.json`, updates the orientation list in `directory-data.json`, writes `orientation-sync-status.json`, commits both and deploys the site. The coverage review, with a next action for every center website, is in [docs/orientation-discovery.md](docs/orientation-discovery.md).
 
 ### Rules every source follows
 

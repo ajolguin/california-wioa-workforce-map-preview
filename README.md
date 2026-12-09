@@ -1,6 +1,6 @@
 # California Workforce Connections
 
-A static map of California's WIOA workforce system for Pathways Academy Charter School: 182 American Job Centers of California (AJCCs) and affiliates, selected youth and training programs, and an **Orientations & Info Sessions** view. The view lists upcoming sessions synced daily from organizer calendars, alongside listings entered by Pathways staff.
+A static map of California's WIOA workforce system for Pathways Academy Charter School: 182 American Job Centers of California (AJCCs) and affiliates, California Conservation Corps, Job Corps, Local Conservation Corps and YouthBuild programs, and an **Orientations & Info Sessions** view. The map updates itself five times a day from organizer calendars, checks every listing's links and live-in status daily, and applies fixes that Pathways staff make from the master workbook.
 
 The site is plain HTML and JavaScript with no build step. GitHub Pages serves it from the `deploy` job in `.github/workflows/pages.yml`.
 
@@ -9,13 +9,17 @@ The site is plain HTML and JavaScript with no build step. GitHub Pages serves it
 | `index.html` | Page layout and styles |
 | `workforce-directory.js` | Built-in center list, county shapes and the map |
 | `orientation-events.js` | The Orientations & Info Sessions view |
-| `directory-data.json` | Published snapshot: programs and orientation listings (null sections fall back to the built-in data) |
+| `map-data.json` | What the map shows: the reviewed data plus listing checks and staff changes (written by `scripts/publish_map.py`) |
+| `directory-data.json` | Reviewed base data: programs and orientation listings, kept current by the orientation sync |
+| `listing-health.json` | Daily link and live-in check results (written by `scripts/check_listings.py`) |
 | `orientation-sync-status.json` | Health of each orientation source, written by the daily sync |
 | `sources/orientation-sources.json` | Registry of organizer calendars and watched pages |
 | `scripts/sync_orientations.py` | Daily orientation sync (`scripts/orientations/` holds the adapters and pipeline) |
 | `scripts/discover_orientation_sources.py` | Probes every center website for calendars and orientation mentions |
 | `scripts/export_directory.py` | Publishes approved rows from the master workbook's CSV exports |
-| `google-sheets/` | Apps Script that copies the published listings and sync health into the master workbook |
+| `scripts/check_listings.py` | Daily check of every listing link, and of live-in status against the official CCC and Job Corps pages |
+| `scripts/publish_map.py` | Builds `map-data.json` from the base data, the listing checks and the workbook's staff changes |
+| `google-sheets/` | Apps Script for the master workbook: the staff **Pathways Map** menu, and copies of the map and its health |
 
 ## Run it locally
 
@@ -45,6 +49,15 @@ python3 scripts/discover_orientation_sources.py --output discovery
 ```
 
 probes all center websites and writes `discovery/discovery.md`. Orientation-titled events in a structured feed that no source covers are saved to `sources/orientation-candidates.json`, and the daily status lists them. Current coverage, and what would raise it, is in [docs/orientation-discovery.md](docs/orientation-discovery.md).
+
+## Accuracy checks and staff changes
+
+```sh
+python3 scripts/check_listings.py --force   # links and live-in status (otherwise at most once every 20 hours)
+python3 scripts/publish_map.py              # merge everything into map-data.json
+```
+
+See [DIRECTORY-DATA.md](DIRECTORY-DATA.md#what-the-map-publishes) for the rules, and [google-sheets/README.md](google-sheets/README.md) for the staff workflow.
 
 ## Tests
 
