@@ -46,6 +46,8 @@ EXPORT_SUFFIXES = {".xlsx", ".xls", ".csv", ".htm", ".html"}
 FINDER_URL = ("https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx"
               "?location=California&radius=0&pagesize=500")
 GEOCODER = "https://geocoding.geo.census.gov/geocoder/geographies/onelineaddress"
+# Bump when the importer reads exports differently, so the current export is imported again.
+IMPORTER_VERSION = 2
 # An export with far fewer centers than the map is almost always a local search rather than the statewide list.
 MIN_SHARE = 0.75
 
@@ -61,12 +63,12 @@ COLUMNS = {
     "phone": ("phone", "phonenumber", "telephone", "mainphone"),
     "email": ("email", "emailaddress", "centeremail"),
     "website": ("website", "web", "websiteurl", "webaddress", "url", "webpage"),
-    "hours": ("hours", "hoursofoperation", "officehours"),
+    "hours": ("hours", "centerhours", "hoursofoperation", "officehours"),
     "lat": ("latitude", "lat"),
     "lng": ("longitude", "lng", "lon", "long"),
 }
 UPDATED_FIELDS = ("name", "type", "address", "address2", "city", "zip", "phone", "email", "website", "hours")
-FIELD_LABELS = {"address": "address", "address2": "address", "city": "address", "zip": "address",
+FIELD_LABELS = {"statusNote": "notice", "address": "address", "address2": "address", "city": "address", "zip": "address",
                 "type": "center type", "website": "website", "hours": "hours"}
 
 
@@ -198,8 +200,11 @@ def read_export(path):
             continue
         if "city" not in columns:
             cell.update({k: v for k, v in split_location(row[columns["address"]]).items() if v or k == "address2"})
-        # CareerOneStop writes apostrophes as backticks ("America`s Job Center").
-        name = cell["name"] = re.sub(r"[`']", "’", cell["name"])
+        # CareerOneStop writes apostrophes as backticks ("America`s Job Center"), and puts temporary
+        # notices such as closures on the lines after the name.
+        lines = [text(line) for line in re.sub(r"[`']", "’", cell["name"]).splitlines() if text(line)]
+        name = cell["name"] = lines[0]
+        note = " ".join(lines[1:])
         kind = re.search(r"\b(Comprehensive|Affiliate)\s*$", name)
         if kind and not cell.get("type"):
             cell["type"], cell["name"] = kind[1], name[:kind.start()].strip(" -")
@@ -213,7 +218,7 @@ def read_export(path):
         if cell.get("website") and not re.match(r"https?://", cell["website"], re.I):
             cell["website"] = "https://" + cell["website"].lstrip("/")
         cell.pop("state", None)
-        centers.append({k: v for k, v in cell.items() if v})
+        centers.append(dict({k: v for k, v in cell.items() if v}, statusNote=note))
     return centers
 
 
@@ -288,6 +293,8 @@ def apply_export(current, incoming, fetcher):
         record = dict(old)
         changed = sorted({field for field in UPDATED_FIELDS
                           if fresh.get(field) and differs(field, fresh[field], old.get(field))})
+        if "statusNote" in fresh and fresh["statusNote"] != (old.get("statusNote") or ""):
+            changed.append("statusNote")
         for field in changed:
             record[field] = fresh[field]
         if "address2" not in fresh and any(f in changed for f in ("address", "city", "zip")):
@@ -316,7 +323,7 @@ def apply_export(current, incoming, fetcher):
                                        "problem": "New CareerOneStop center the map could not place",
                                        "action": "Not added. Add it with Update the map, Add a listing"})
             continue
-        record = {k: v for k, v in fresh.items() if k in UPDATED_FIELDS}
+        record = {k: v for k, v in fresh.items() if k in UPDATED_FIELDS or k == "statusNote"}
         record.setdefault("type", "Affiliate")
         record.update(place, id=new_id(fresh, taken), importedNew=True)
         taken.add(record["id"])
@@ -348,9 +355,10 @@ def run(root, *, fetcher=fetch, now=None, dry_run=False):
     if not export:
         return None
     digest = hashlib.sha256(export.read_bytes()).hexdigest()
-    if previous.get("sha256") == digest and previous.get("state") == "imported":
+    if previous.get("sha256") == digest and previous.get("state") == "imported" \
+            and previous.get("importer") == IMPORTER_VERSION:
         return None
-    outcome = {"file": export.name, "sha256": digest, "checkedAt": now.isoformat(timespec="seconds")}
+    outcome = {"file": export.name, "sha256": digest, "importer": IMPORTER_VERSION, "checkedAt": now.isoformat(timespec="seconds")}
     current = [dict(c) for c in load_centers(root)]
     try:
         incoming = read_export(export)
@@ -364,6 +372,9 @@ def run(root, *, fetcher=fetch, now=None, dry_run=False):
         if not dry_run:
             write_json(result_path, dict(previous, lastAttempt=outcome))
         return outcome
+    if previous.get("sha256") == digest:
+        # Re-reading the same export: centers it added last time are already on the map but still need review.
+        changes["added"] = previous.get("added", []) + changes["added"]
     outcome.update(state="imported", importedAt=outcome["checkedAt"], centers=len(centers), **changes)
     if dry_run:
         return outcome

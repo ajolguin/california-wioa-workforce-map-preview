@@ -179,6 +179,25 @@ class ImportTests(unittest.TestCase):
         outcome = self.run_import()
         self.assertEqual((outcome["state"], outcome["updated"], outcome["added"]), ("imported", [], []))
 
+    def test_finder_excel_layout_with_notices_in_the_name(self):
+        header = ["Name", "Website", "Location", "Phone", "Center Hours", "Business Rep", "Veterans Rep",
+                  "Youth Services Contact", "Program Type", "Last Updated"]
+        rows = [[c["name"], c["website"], f"{c['address']}\nFresno, CA {c['zip']}", c["phone"], "", "Yes", "No",
+                 "No", "Affiliate", "10/22/2026"] for c in self.centers]
+        rows[0][0] = "Center 0\n\nThis location will be closed from December 8 through December 21, 2026."
+        rows[1][4] = "Monday - Friday 8:00am-5:00pm"
+        path = self.root / "sources" / "careeronestop" / "AmericanJobCenterFinderResults.xlsx"
+        path.write_bytes(xlsx([["", "CareerOneStop American Job Center Finder"],
+                               ["We found 20 American Job Centers in California."], header, *rows]))
+        outcome = self.run_import()
+        centers = self.published_centers()
+        self.assertEqual(centers["1000"]["name"], "Center 0")
+        self.assertEqual(centers["1000"]["statusNote"],
+                         "This location will be closed from December 8 through December 21, 2026.")
+        self.assertEqual(centers["1001"]["hours"], "Monday - Friday 8:00am-5:00pm")
+        self.assertEqual({u["name"]: u["fields"] for u in outcome["updated"]},
+                         {"Center 0": ["notice"], "Center 1": ["hours"]})
+
     def test_old_binary_xls_asks_for_xlsx(self):
         (self.root / "sources" / "careeronestop" / "AJC.xls").write_bytes(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1" + b"0" * 64)
         outcome = self.run_import()
