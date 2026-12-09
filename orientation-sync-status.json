@@ -513,13 +513,18 @@
   ],
   "staffChanges": {
     "feedUrl": "https://script.google.com/macros/s/AKfycbz95iUVLWVz9AM6oG6WPPhg65l6aFLK1qig7KPXrTIWTJVM788kVhmZwcdoSWZG3V_n9Q/exec",
-    "checkedAt": "2026-12-09T03:59:28+00:00",
+    "checkedAt": "2026-12-09T05:18:06+00:00",
     "state": "ok",
-    "changes": 0,
-    "live": 0,
+    "changes": 1,
+    "live": 1,
     "rejected": 0,
     "ended": 0,
-    "results": {}
+    "results": {
+      "chg-20261208-983310": {
+        "state": "live",
+        "message": "Updated: website"
+      }
+    }
   },
   "listingChecks": {
     "checkedAt": "2026-12-09T03:27:47+00:00",
@@ -579,7 +584,7 @@
     "unverified": []
   },
   "published": {
-    "at": "2026-12-09T03:59:28+00:00",
+    "at": "2026-12-09T05:18:06+00:00",
     "centers": 182,
     "programs": 63,
     "orientations": 76

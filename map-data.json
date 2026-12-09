@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "publishedAt": "2026-12-09T03:59:28+00:00",
+  "publishedAt": "2026-12-09T05:18:06+00:00",
   "centers": [
     {
       "id": "32710274",
@@ -183,14 +183,15 @@
       "zip": "93546",
       "phone": "760-924-1770",
       "email": "workforceservices@mono.ca.gov",
-      "website": "https://www.monocounty.ca.gov/workforce-services",
+      "website": "https://www.monocounty.ca.gov/1302/Workforce-Services",
       "lat": 37.645227,
       "lng": -118.962649,
       "county": "Mono County",
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "staffEdited": true
     },
     {
       "id": "32747896",
