@@ -24,7 +24,7 @@ Setup hides the older hand-maintained tabs (Centers, Programs, Orientations, the
 4. In **Project Settings**, tick *Show "appsscript.json" manifest file*, then replace `appsscript.json` with the one in this folder. Save.
 5. **Deploy → New deployment →** gear icon **→ Web app**. Description: *Map feed*. Execute as: **Me**. Who has access: **Anyone**. Click **Deploy** and approve the permissions. This lets the map read the Map Changes tab. The address only returns the change rows, never the rest of the workbook.
 6. Reload the workbook. Choose **Pathways Map → Setup → 1. Set up the workbook** and approve the permissions prompt.
-7. Choose **Pathways Map → Setup → 2. Connect to GitHub for instant updates** and paste a GitHub token (see below). This sends the map the feed address and turns on instant updates.
+7. Choose **Pathways Map → Setup → 2. Connect to GitHub for instant updates** Paste the **Web app URL** from **Deploy → Manage deployments** (it ends in `/exec`), then a GitHub token (see below). The script checks that the address returns the Map Changes feed before saving it, sends it to the map and turns on instant updates. Run this step again any time to change the address; leave the token blank to keep the one already saved.
 
 When you change `MapSync.gs` later, use **Deploy → Manage deployments → Edit → Version: New version** so the web app keeps the same address.
 

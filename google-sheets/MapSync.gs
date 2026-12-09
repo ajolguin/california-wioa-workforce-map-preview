@@ -347,23 +347,53 @@ function feedCsv(jsonCells) {
 
 /* ---------- Starting map updates on GitHub ---------- */
 
+/** Why a pasted web app URL can't be used as the map's feed, or '' when it can. */
+function feedUrlProblem(url, fetchFeed) {
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)) {
+    if (/\/a\/macros\//.test(url) || /\/dev$/.test(url)) {
+      return 'That address only works for signed-in editors. In Deploy → Manage deployments, set "Who has access" ' +
+        'to "Anyone", then copy the Web app URL shown there.';
+    }
+    return 'Copy the Web app URL from Deploy → Manage deployments. It starts with ' +
+      'https://script.google.com/macros/s/ and ends with /exec.';
+  }
+  const response = fetchFeed(url);
+  if (response.code === 200 && response.text.indexOf(FEED_COLUMNS[0] + ',') === 0) return '';
+  if (response.code === 404) {
+    return 'Google says that deployment does not exist. Copy the Web app URL again from Deploy → Manage deployments.';
+  }
+  return 'That web app did not return the Map Changes feed. In Deploy → Manage deployments, check "Execute as: Me" ' +
+    'and "Who has access: Anyone", and that the deployment uses the latest version of this script.';
+}
+
 function connectGitHub() {
   const ui = SpreadsheetApp.getUi();
-  const feedUrl = ScriptApp.getService().getUrl();
-  if (!feedUrl) {
-    ui.alert('First deploy this script as a web app:\n\nDeploy → New deployment → Select type: Web app → ' +
-      'Execute as: Me → Who has access: Anyone → Deploy.\n\nThen run this step again.');
+  const props = PropertiesService.getScriptProperties();
+  const url = ui.prompt('Web app URL', 'In the Apps Script editor open Deploy → Manage deployments and copy the ' +
+    'Web app URL (it ends in /exec). No deployment yet? Use Deploy → New deployment → Web app, with ' +
+    '"Execute as: Me" and "Who has access: Anyone".', ui.ButtonSet.OK_CANCEL);
+  if (url.getSelectedButton() !== ui.Button.OK) return;
+  const feedUrl = url.getResponseText().trim();
+  const problem = feedUrlProblem(feedUrl, address => {
+    const response = UrlFetchApp.fetch(address, {muteHttpExceptions: true, followRedirects: true});
+    return {code: response.getResponseCode(), text: response.getContentText()};
+  });
+  if (problem) {
+    ui.alert(problem + '\n\nThen run this step again.');
     return;
   }
-  const props = PropertiesService.getScriptProperties();
+  const savedToken = props.getProperty('GITHUB_TOKEN');
   const repo = ui.prompt('GitHub repository', 'Owner and name, for example ' + DEFAULT_REPO +
-    '. Leave blank to use that one.', ui.ButtonSet.OK_CANCEL);
+    '. Leave blank to use ' + (props.getProperty('GITHUB_REPO') || DEFAULT_REPO) + '.', ui.ButtonSet.OK_CANCEL);
   if (repo.getSelectedButton() !== ui.Button.OK) return;
   const token = ui.prompt('GitHub access token', 'Paste a fine-grained token limited to this one repository with ' +
-    '"Actions: Read and write" permission. It is stored in this script only.', ui.ButtonSet.OK_CANCEL);
-  if (token.getSelectedButton() !== ui.Button.OK || !token.getResponseText().trim()) return;
-  props.setProperties({GITHUB_REPO: repo.getResponseText().trim() || DEFAULT_REPO,
-    GITHUB_TOKEN: token.getResponseText().trim(), FEED_URL: feedUrl});
+    '"Actions: Read and write" permission. It is stored in this script only.' +
+    (savedToken ? '\n\nLeave blank to keep the token you connected before.' : ''), ui.ButtonSet.OK_CANCEL);
+  if (token.getSelectedButton() !== ui.Button.OK) return;
+  const newToken = token.getResponseText().trim() || savedToken;
+  if (!newToken) return;
+  props.setProperties({GITHUB_REPO: repo.getResponseText().trim() || props.getProperty('GITHUB_REPO') || DEFAULT_REPO,
+    GITHUB_TOKEN: newToken, FEED_URL: feedUrl});
   if (!dispatch_({staff_only: 'true', feed_url: feedUrl})) {
     props.deleteProperty('GITHUB_TOKEN');
     ui.alert('GitHub did not accept that token. Check that it has "Actions: Read and write" for the repository.');
@@ -639,5 +669,5 @@ function writeTable_(book, name, headers, rows) {
 
 if (typeof module !== 'undefined') {
   module.exports = {liveRows, statusRows, listingRows, attentionRows, changeStatus, changeSummary, changeLabel,
-    validateChange, feedCsv, FEED_COLUMNS};
+    validateChange, feedCsv, feedUrlProblem, FEED_COLUMNS};
 }
