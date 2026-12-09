@@ -21,7 +21,9 @@ The base data is `directory-data.json`. A null section uses the existing center 
 
 September 2026 is the release label on CareerOneStop’s American Job Centers bulk download used for the built-in center directory. The workbook preserves this in **Source snapshot**. A newer date on CareerOneStop’s live finder can coexist with that snapshot. **Last verified** is the date staff checked the individual row. The bulk release label stays in the workbook. The exporter does not set a verification date on its own.
 
-The Pages workflow packages the checked-in center snapshot. It does not contact CareerOneStop, and the CSV exporter only publishes approved workbook data. Live refresh requires a supported source with authorized access. Once that is available, compare on a schedule by stable center ID, retain the last good data on fetch or validation errors, and surface the last successful check. Keep upstream updates subject to review before publication when they conflict with staff edits.
+The Pages workflow never contacts CareerOneStop. CareerOneStop is not accepting new web API registrations, and its finder blocks automated requests, so the center list is refreshed from a monthly finder export instead. A person downloads the statewide California list from the finder in a browser and uploads it to `sources/careeronestop/`. The next map update runs `scripts/import_careeronestop.py` on it. The steps are in [sources/careeronestop/README.md](sources/careeronestop/README.md).
+
+The import matches centers by CareerOneStop ID, then name and ZIP, then street and ZIP. It applies changed details and places moved or new centers with the U.S. Census geocoder. A center missing from the export stays on the map and is listed in **Needs Attention** for a person to confirm. An export that cannot be read, or that looks like a local search rather than the statewide list, is not imported, and the last good list stays published. Staff fixes from the workbook still apply on top. When Pathways receives an API key, the same comparison can run on a schedule from the API.
 
 ## Publish an approved workbook export
 

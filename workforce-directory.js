@@ -158,7 +158,7 @@
         ? `<p><a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener">Listing source</a></p>`
         : '';
       const youth = c.youthContact ? `<p><strong>Youth contact:</strong> ${esc(c.youthContact)}${c.youthPhone?` · <a href="tel:${esc(c.youthPhone.replace(/[^+\d]/g,''))}">${esc(c.youthPhone)}</a>`:''}</p>` : '';
-      return `<div class="popup"><h4>${esc(c.name)}</h4>${badgesHtml(c)}<p>${addr}</p>${contact?`<p>${contact}</p>`:''}${youth}${listingSource}<div class="popup-actions"><a href="${directions(c)}" target="_blank" rel="noopener">Directions</a>${website?`<a class="secondary" href="${esc(website)}" target="_blank" rel="noopener">Visit website</a>`:''}</div></div>`;
+      return `<div class="popup"><h4>${esc(c.name)}</h4>${badgesHtml(c)}<p>${addr}</p>${contact?`<p>${contact}</p>`:''}${c.hours?`<p><strong>Hours:</strong> ${esc(c.hours)}</p>`:''}${youth}${listingSource}<div class="popup-actions"><a href="${directions(c)}" target="_blank" rel="noopener">Directions</a>${website?`<a class="secondary" href="${esc(website)}" target="_blank" rel="noopener">Visit website</a>`:''}</div></div>`;
     }
 
     function countyStyle(county){

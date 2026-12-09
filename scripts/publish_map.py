@@ -320,6 +320,31 @@ def apply_staff_changes(snapshot, rows, today):
     return results
 
 
+def careeronestop_flags(root, published_ids):
+    """Review items from the last CareerOneStop import, while they still apply to the published map."""
+    path = root / "sources" / "careeronestop" / "last-import.json"
+    result = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    flags = []
+    failed = result.get("lastAttempt") or {}
+    if failed.get("state") == "failed":
+        flags.append({"id": "careeronestop-import", "name": f"CareerOneStop export {failed.get('file', '')}".strip(),
+                      "problem": f"The job center export could not be imported: {failed.get('message')}",
+                      "action": "Kept the current job center list"})
+    for item in result.get("added") or []:
+        if item["id"] in published_ids:
+            flags.append({"id": item["id"], "name": item["name"], "review": True,
+                          "problem": "New American Job Center from CareerOneStop",
+                          "action": "Added to the map. Check the details are right"})
+    for item in result.get("missing") or []:
+        if item["id"] in published_ids:
+            flags.append({"id": item["id"], "name": item["name"], "review": True,
+                          "problem": "No longer listed by CareerOneStop (closed, merged or renamed)",
+                          "action": "Still on the map. If it closed, hide it with Update the map, Hide a listing"})
+    flags += [dict(item, review=True) for item in result.get("unplaced") or []
+              if not item["id"] or item["id"] in published_ids]
+    return flags
+
+
 def publish(root, *, feed=None, fetch_feed=True, today=None, now=None):
     now = now or datetime.now(timezone.utc)
     today = today or now.astimezone(PACIFIC).date()
@@ -336,6 +361,7 @@ def publish(root, *, feed=None, fetch_feed=True, today=None, now=None):
                 "programs": programs, "orientations": [dict(o) for o in base.get("orientations") or []]}
     rows, feed_status = load_feed(root / "sources" / "staff-changes.json", feed, fetch_feed, now)
     results = apply_staff_changes(snapshot, rows, today)
+    import_flags = careeronestop_flags(root, {r["id"] for r in snapshot["centers"]})
     write_json(root / "map-data.json", snapshot)
 
     status_path = root / "orientation-sync-status.json"
@@ -347,7 +373,7 @@ def publish(root, *, feed=None, fetch_feed=True, today=None, now=None):
         "liveInChecked": len(health.get("liveIn") or {}),
         "flags": center_flags + program_flags + [
             {"id": p["id"], "name": p["name"], "problem": p.get("inactiveReason", "Marked inactive"),
-             "action": "Hidden from the map", "handled": True} for p in inactive],
+             "action": "Hidden from the map", "handled": True} for p in inactive] + import_flags,
         "unverified": [{"id": k, "name": v.get("name", k), "note": v.get("note", "")}
                        for k, v in (health.get("liveIn") or {}).items() if v.get("state") == "unverified"],
     }
@@ -364,7 +390,7 @@ def problems(status, today):
     if feed.get("state") == "failed":
         found.append(("staff-changes", f"Could not read the workbook's Map feed: {feed.get('message')}"))
     for flag in (status.get("listingChecks") or {}).get("flags", []):
-        if flag.get("pending") or flag.get("handled"):
+        if flag.get("pending") or flag.get("handled") or flag.get("review"):
             continue
         found.append((flag["id"], f"{flag['name']}: {flag['problem']}. {flag['action']}."))
     return found

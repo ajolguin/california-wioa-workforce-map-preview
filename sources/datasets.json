@@ -6,11 +6,11 @@
       "name": "American Job Centers (CareerOneStop)",
       "provides": "Job center locations, contacts and websites",
       "method": "manual",
-      "methodLabel": "Manual snapshot",
+      "methodLabel": "Monthly CareerOneStop finder export",
       "lastUpdated": "2026-12-05",
       "version": "September 2026 release",
-      "url": "https://cloudfront.careeronestop.org/Developers/Data/data-downloads.aspx",
-      "note": "Not refreshed automatically. CareerOneStop's download blocks automated requests; a scheduled refresh needs authorized access such as a CareerOneStop web API key."
+      "url": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx?location=California&radius=0&pagesize=500",
+      "note": "CareerOneStop is not accepting new API registrations and its finder blocks automated requests, so the California list is downloaded from the finder each month and imported. No finder export has been imported yet."
     },
     {
       "id": "workbook-programs",

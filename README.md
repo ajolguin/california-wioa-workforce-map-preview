@@ -60,6 +60,14 @@ python3 scripts/publish_map.py              # merge everything into map-data.jso
 
 See [DIRECTORY-DATA.md](DIRECTORY-DATA.md#what-the-map-publishes) for the rules, and [google-sheets/README.md](google-sheets/README.md) for the staff workflow.
 
+## Job center refresh
+
+CareerOneStop is not accepting new API registrations, so the American Job Center list is refreshed monthly from an Excel export of its finder. Upload the export to `sources/careeronestop/` ([steps](sources/careeronestop/README.md)) and the next map update imports it. To preview an import locally:
+
+```sh
+python3 scripts/import_careeronestop.py --dry-run
+```
+
 ## Tests
 
 ```sh
