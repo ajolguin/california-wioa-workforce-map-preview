@@ -512,11 +512,9 @@
     }
   ],
   "staffChanges": {
-    "feedUrl": "https://script.google.com/macros/s/AKfycbykhilsXHvs1DNwr7nHJLxl8sE4u0UCK90on9gksIHad-T7jBPe/exec",
-    "checkedAt": "2026-12-09T03:46:47+00:00",
-    "state": "failed",
-    "message": "https://script.google.com/macros/s/AKfycbykhilsXHvs1DNwr7nHJLxl8sE4u0UCK90on9gksIHad-T7jBPe/exec returned HTTP 404. Using the copy from never.",
-    "lastGoodAt": null,
+    "feedUrl": "https://script.google.com/macros/s/AKfycbz95iUVLWVz9AM6oG6WPPhg65l6aFLK1qig7KPXrTIWTJVM788kVhmZwcdoSWZG3V_n9Q/exec",
+    "checkedAt": "2026-12-09T03:59:28+00:00",
+    "state": "ok",
     "changes": 0,
     "live": 0,
     "rejected": 0,
@@ -581,7 +579,7 @@
     "unverified": []
   },
   "published": {
-    "at": "2026-12-09T03:46:47+00:00",
+    "at": "2026-12-09T03:59:28+00:00",
     "centers": 182,
     "programs": 63,
     "orientations": 76
