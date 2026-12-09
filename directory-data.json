@@ -18,7 +18,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Mon/Tues/Thurs 9:30am-4:30pm Wed/Fri 9:30am-12:30pm"
     },
     {
       "id": "32588847",
@@ -37,7 +38,8 @@
       "youthContact": "Orlando Rodriguez",
       "youthEmail": "orodriguez@aye-la.org",
       "youthPhone": "323-832-1232",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday -Thursday 9:00am-5:00pm"
     },
     {
       "id": "32873992",
@@ -56,7 +58,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday, Wednesday and Friday 8:00am-4:30pm"
     },
     {
       "id": "32710137",
@@ -75,7 +78,8 @@
       "youthContact": "Griselda Lopez, Youth Program Manager",
       "youthEmail": "glopez@ncen.org",
       "youthPhone": "530-961-5125",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday-Thursday 9am-4pm Closed 12 noon - 1pm"
     },
     {
       "id": "19236",
@@ -94,7 +98,8 @@
       "youthContact": "Elyssa Otero",
       "youthEmail": "eotero@tsjhopebuilders.org",
       "youthPhone": "714-543-5105 ext.108",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Mon. thru Fri 8:00 - 5:00"
     },
     {
       "id": "32819732",
@@ -113,7 +118,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00am- 5:00pm"
     },
     {
       "id": "31315425",
@@ -132,7 +138,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8 am-5 pm,"
     },
     {
       "id": "32747930",
@@ -151,7 +158,8 @@
       "youthContact": "Sandra Gutierrez - Site Supervisor",
       "youthEmail": "gutierrezs@kerncounty.com",
       "youthPhone": "661-336-6463",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Mon-Fri 8am-5pm"
     },
     {
       "id": "32748185",
@@ -170,7 +178,8 @@
       "youthContact": "Paula Torres",
       "youthEmail": "Ptorres@hubcities.org",
       "youthPhone": "323-586-4736",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday, Wednesday, and Friday, 8 a.m. - 5 p.m., Tuesday and Thursday, 8 a.m. - 5 p.m"
     },
     {
       "id": "32532428",
@@ -189,7 +198,8 @@
       "youthContact": "Rosanna Becerra",
       "youthEmail": "rosanna.becerra@edd.ca.gov",
       "youthPhone": "760-640-3150",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday -Friday, 8:00 am -5:00 pm"
     },
     {
       "id": "32765695",
@@ -208,7 +218,8 @@
       "youthContact": "Yosei Valenzuela",
       "youthEmail": "yvalenzuela@ivrop.org",
       "youthPhone": "760-344-7701",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8 a.m.-5 p.m."
     },
     {
       "id": "31576154",
@@ -227,7 +238,8 @@
       "youthContact": "Maggie Lopez",
       "youthEmail": "maggie.lopez@occr.ocgov.com",
       "youthPhone": "714-480-6477",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday- Friday 9am-6pm Saturday 9am-1pm - EDD Hours-Monday -Friday 8am-5pm"
     },
     {
       "id": "31315790",
@@ -246,7 +258,8 @@
       "youthContact": "Brooke Oldaker-Palmer",
       "youthEmail": "burbankyouthemployment@burbankca.gov",
       "youthPhone": "818-238-5324",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday -Thursday 10a.m.-9:00p.m Friday-Saturday 10:00a.m.-6:00p.m."
     },
     {
       "id": "86611",
@@ -265,7 +278,8 @@
       "youthContact": "Kamila Solis",
       "youthEmail": "kamila.solis@edd.ca.gov",
       "youthPhone": "760-768-7101",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday -Friday 8:00am-5:00pm"
     },
     {
       "id": "98906",
@@ -284,7 +298,8 @@
       "youthContact": "Andrea Magdaleno-Ponce",
       "youthEmail": "andrea.magdaleno@edd.ca.gov",
       "youthPhone": "831-464-6281",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday, 8:00am - 5:00pm"
     },
     {
       "id": "32653531",
@@ -303,11 +318,12 @@
       "youthContact": "Gigi Guirao",
       "youthEmail": "gguirao@sbwib.org",
       "youthPhone": "310-680-3870",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Thursday 8:00am – 5:00pm; Every other Friday 8:00-3:30pm Closed every other Friday"
     },
     {
       "id": "50106",
-      "name": "SELACO Cerritos AJCC\n\nThis location will be closed from December 8 through December 21, 2026, due to a scheduled beautification project. However, all services will remain available virtually, and customers can continue to access support without interruption.",
+      "name": "SELACO Cerritos AJCC",
       "type": "Comprehensive",
       "address": "10900 E 183rd Street",
       "address2": "Cerritos Professional Center Suite 392",
@@ -322,11 +338,12 @@
       "youthContact": "David Cardenas (Youth Services Manager)",
       "youthEmail": "david.cardenas@selaco.com",
       "youthPhone": "562-484-5020",
-      "statusNote": ""
+      "statusNote": "This location will be closed from December 8 through December 21, 2026, due to a scheduled beautification project. However, all services will remain available virtually, and customers can continue to access support without interruption.",
+      "hours": "Monday to Friday 8:00-5:00 pm"
     },
     {
       "id": "81936",
-      "name": "Alliance for Workforce Development, Inc.\n\nYes (In person every other Monday’s, and by appointment on other days.)",
+      "name": "Alliance for Workforce Development, Inc.",
       "type": "Comprehensive",
       "address": "500 Cohasset Road, Suite # 30",
       "address2": "",
@@ -341,7 +358,8 @@
       "youthContact": "Griselda Lopez, Youth Program Manager",
       "youthEmail": "glopez@ncen.org",
       "youthPhone": "530-257-5017",
-      "statusNote": "Yes (In person every other Monday’s, and by appointment on other days.)"
+      "statusNote": "Yes (In person every other Monday’s, and by appointment on other days.)",
+      "hours": "Monday - -Friday 8:000am - 5:00pm"
     },
     {
       "id": "32802104",
@@ -360,7 +378,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday -Friday 8:00am-5:00pm"
     },
     {
       "id": "8507",
@@ -379,7 +398,8 @@
       "youthContact": "Emily Villagana",
       "youthEmail": "evillagana@access2jobs.org",
       "youthPhone": "858-560-0871 ext.124",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00 a.m. - 5 :00p.m."
     },
     {
       "id": "2670",
@@ -398,7 +418,8 @@
       "youthContact": "Georgia Bielz",
       "youthEmail": "george.bielz@prideindustries.com",
       "youthPhone": "916-268-3340",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Mon - Thur 9:00am - 4:30pm, Fri: by appointment only"
     },
     {
       "id": "404950",
@@ -417,7 +438,8 @@
       "youthContact": "Alyna Hernandez",
       "youthEmail": "ahernandez@ncen.org",
       "youthPhone": "530-458-0326 ext.103",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Mon-Thurs, 8:00am - 4:30pm; Friday: 7:30am - 4:00pm"
     },
     {
       "id": "32592439",
@@ -436,7 +458,8 @@
       "youthContact": "Brandy Pacheco",
       "youthEmail": "BPacheco@AYE-LA.org",
       "youthPhone": "213-571-6323",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8am-5pm"
     },
     {
       "id": "77005",
@@ -455,7 +478,8 @@
       "youthContact": "Maria Victoria San Juan",
       "youthEmail": "mariavictoria.sanjuan@edd.ca.gov",
       "youthPhone": "925-602-0134",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "M-F 8:30 am-5:00 pm"
     },
     {
       "id": "32873948",
@@ -474,7 +498,8 @@
       "youthContact": "Jsn Salinas",
       "youthEmail": "salinas@mcscareergroup.com",
       "youthPhone": "626-677-2603",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Thursday 8:00am - 4:30pm 0pm Friday 8:00am-4:30pm"
     },
     {
       "id": "15175",
@@ -493,7 +518,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday -Thursday 9:00am-4:00pm (Closed 12:00pm-1:00pm for lunch)"
     },
     {
       "id": "52759",
@@ -512,7 +538,8 @@
       "youthContact": "Saria Uribe (Providing Virtual Services)",
       "youthEmail": "saria.uribe@edd.ca.gov",
       "youthPhone": "661-635-2715",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday thru Friday; 8am - 5pm"
     },
     {
       "id": "32499755",
@@ -531,7 +558,8 @@
       "youthContact": "Silvia Gomez",
       "youthEmail": "sgomez@proteusinc.org",
       "youthPhone": "559-591-5701",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Mon - Fri 8am- 5pm"
     },
     {
       "id": "14171355",
@@ -550,7 +578,8 @@
       "youthContact": "Eliza Baltazar",
       "youthEmail": "ebaltazar@access2jobs.org",
       "youthPhone": "858-560-0871",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00am- 5:00pm"
     },
     {
       "id": "32890887",
@@ -569,7 +598,8 @@
       "youthContact": "Kamila Solis",
       "youthEmail": "kamila.solis@edd.ca.gov",
       "youthPhone": "760-339-2722",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00am - 5:00pm"
     },
     {
       "id": "32890916",
@@ -588,7 +618,8 @@
       "youthContact": "Ashley Niwman",
       "youthEmail": "ashley.nieman@edd.ca.gov",
       "youthPhone": "707-441-4588",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00am - 5:00pm"
     },
     {
       "id": "32873891",
@@ -607,7 +638,8 @@
       "youthContact": "Maria Mueller",
       "youthEmail": "mmueller3@co.humboldt.ca.us",
       "youthPhone": "707-572-8741",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Thursday 8 a.m. - 5:00p.m. Open during lunch hour"
     },
     {
       "id": "26159",
@@ -645,7 +677,8 @@
       "youthContact": "Lilliana Sapien",
       "youthEmail": "lililliana@cahumandevelopment.org",
       "youthPhone": "530-528-6573",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday, 8:00am to 5:00pm"
     },
     {
       "id": "32838399",
@@ -664,7 +697,8 @@
       "youthContact": "Beatriz Muñoz",
       "youthEmail": "bmunoz@santacruzcoe.org",
       "youthPhone": "831-466-5708",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday-Friday 9a.m.-5p.m."
     },
     {
       "id": "8566",
@@ -683,7 +717,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Mon - Fri 8 AM - 5 PM"
     },
     {
       "id": "32838271",
@@ -702,7 +737,8 @@
       "youthContact": "Tai Bloom",
       "youthEmail": "tbloom@workforce-connection.com",
       "youthPhone": "559-230-4440",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday -Friday 8:00am-5:00pm"
     },
     {
       "id": "31225677",
@@ -721,7 +757,8 @@
       "youthContact": "Joseph Oaxaca",
       "youthEmail": "wfcinterest@workforce-connection.com",
       "youthPhone": "559-230-3600",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday through Friday 8:00 am - 5:00 pm"
     },
     {
       "id": "32783496",
@@ -740,7 +777,8 @@
       "youthContact": "Caroline Taito",
       "youthEmail": "caroline.taito@fresnoeoc.org",
       "youthPhone": "555-264-1048",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday-Friday 8:30 am - 5:00pm."
     },
     {
       "id": "83661",
@@ -759,7 +797,8 @@
       "youthContact": "Diana Campoverde",
       "youthEmail": "Diana.Campoverde@cahumandevelopment.org",
       "youthPhone": "916-371-8220 ext.1043",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday, Thursday 8:30a.m.- 5 p.m., Friday 8:30 a.m.-1 p.m."
     },
     {
       "id": "14173315",
@@ -778,7 +817,8 @@
       "youthContact": "Luis Cruz",
       "youthEmail": "LCRUZ@SBWIB.ORG",
       "youthPhone": "310-538-7063",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Thursday, 8 am-5 pm, Friday 8 am-4:30 pm. Closed every other Friday"
     },
     {
       "id": "8607",
@@ -797,7 +837,8 @@
       "youthContact": "Anthoni Banda-Landavazo",
       "youthEmail": "anthoni.banda-landavazo@equusworks.com",
       "youthPhone": "408-713-0535",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00 a.m. - 5:00 p.m."
     },
     {
       "id": "14319",
@@ -816,7 +857,8 @@
       "youthContact": "Pyoonik Megerdohian",
       "youthEmail": "pyoonik.megerdohian@edd.ca.gov",
       "youthPhone": "818-409-0441",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday through Friday, 8:00 am - :5:00 pm"
     },
     {
       "id": "81668",
@@ -835,7 +877,8 @@
       "youthContact": "Griselda Lopez, Youth Program Manager",
       "youthEmail": "glopez@ncen.org",
       "youthPhone": "530-257-5017",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday – Friday, Resource Center Open: 8:30am-4:30pm"
     },
     {
       "id": "95249",
@@ -854,11 +897,12 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Mon/Tues/Thurs 8:30am-5pm -Wed 8:30am-7pm-Fri 8:30am-12:30pm"
     },
     {
       "id": "32747760",
-      "name": "Hemet Workforce Development Center AJCC\n\n10/21/26-The center has experienced a power outage with no estimated repair time. Virtual services will be available.",
+      "name": "Hemet Workforce Development Center AJCC",
       "type": "Comprehensive",
       "address": "749 North State Street",
       "address2": "",
@@ -873,7 +917,7 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "10/21/26-The center has experienced a power outage with no estimated repair time. Virtual services will be available."
     },
     {
       "id": "32532420",
@@ -892,7 +936,8 @@
       "youthContact": "All Staff",
       "youthEmail": "IHEARU@cflckids.org",
       "youthPhone": "951-765-0917",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00 a.m. - 5:00 p.m.,"
     },
     {
       "id": "426933",
@@ -911,7 +956,8 @@
       "youthContact": "Kaylee Ramirez",
       "youthEmail": "kaylee.ramirez@edd.ca.gov",
       "youthPhone": "831-638-3319",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday -Friday 8:00a.m.- 5:00p.m."
     },
     {
       "id": "15198",
@@ -930,7 +976,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00am - 5:00pm Closed Holidays"
     },
     {
       "id": "32532425",
@@ -949,7 +996,8 @@
       "youthContact": "All Staff",
       "youthEmail": "Indioyoc@goodwillsocal.org",
       "youthPhone": "760-902-6059",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday -Friday 8:00am - 5:00pm"
     },
     {
       "id": "32532212",
@@ -968,7 +1016,8 @@
       "youthContact": "Osiris Herrera",
       "youthEmail": "oherrera@sbwib.org",
       "youthPhone": "310-680-3700",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Thursday 8 a.m. - 5 p.m.; Open every other Friday 8 a.m. - 5 p.m."
     },
     {
       "id": "32747872",
@@ -987,7 +1036,8 @@
       "youthContact": "Breanna Marinez",
       "youthEmail": "bmarinez@mcscareergroup.com",
       "youthPhone": "626-934-5737",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8 a.m. - 5 p.m."
     },
     {
       "id": "32838488",
@@ -1006,7 +1056,8 @@
       "youthContact": "Zitlalic Domond",
       "youthEmail": "Zitlalic.Domond@occr.ocgov.com",
       "youthPhone": "714-480-6461",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday-Friday 9am-6pm, Saturday 9am-1pm"
     },
     {
       "id": "32532422",
@@ -1025,7 +1076,8 @@
       "youthContact": "All Staff",
       "youthEmail": "IHEARU@cflckids.org",
       "youthPhone": "951-471-8415",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8am - 5pm"
     },
     {
       "id": "32499723",
@@ -1044,7 +1096,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00 a.m. - 5:00 p.m.,"
     },
     {
       "id": "18320",
@@ -1063,7 +1116,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8 a.m.- 4p.m."
     },
     {
       "id": "51054",
@@ -1082,7 +1136,8 @@
       "youthContact": "Vanessa Lemus",
       "youthEmail": "vanessa.lemus@jvs-socal.org",
       "youthPhone": "818-964-3214",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday, 8:00am - 5:00pm"
     },
     {
       "id": "32873990",
@@ -1101,7 +1156,8 @@
       "youthContact": "Antonio DeL La Luz",
       "youthEmail": "adeluz@sjcworknet.org",
       "youthPhone": "209-644-8603",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00am - 5:00pm"
     },
     {
       "id": "32802093",
@@ -1120,7 +1176,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday -Friday 8:00am -5:00pm"
     },
     {
       "id": "11545",
@@ -1139,7 +1196,8 @@
       "youthContact": "Reza Perl",
       "youthEmail": "Reza.Perl@longbeach.gov",
       "youthPhone": "562-570-4577",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday-Thursday 11am-6pm and Fridays 11am-5pm"
     },
     {
       "id": "32728338",
@@ -1158,7 +1216,8 @@
       "youthContact": "Zitalic Domand",
       "youthEmail": "zitalic.domand@occr.ocgov.com",
       "youthPhone": "714-480-6461",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday, Wednesday, Friday 8:00am-5:00pm"
     },
     {
       "id": "32765825",
@@ -1177,7 +1236,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Hours: Monday - Friday 8 a.m.-5 p.m., Saturday by appointment"
     },
     {
       "id": "35286",
@@ -1196,7 +1256,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:30 a.m.-4:45 p.m. (Evenings by appointment only)"
     },
     {
       "id": "32387466",
@@ -1215,7 +1276,8 @@
       "youthContact": "Orlando Rodriguez",
       "youthEmail": "ORodriguez@aye-la.org",
       "youthPhone": "323-832-1232",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday, 8:00am - 5:00pm No appointment necessary"
     },
     {
       "id": "32819742",
@@ -1234,7 +1296,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00am - 5:00pm"
     },
     {
       "id": "45074",
@@ -1253,7 +1316,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday-Friday 8 am-5 pm"
     },
     {
       "id": "2331",
@@ -1272,7 +1336,8 @@
       "youthContact": "Rebecca Hernandez",
       "youthEmail": "rhernandez@ajcc.lacounty.gov",
       "youthPhone": "562-946-2237 ext.317",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00am -5:00pm"
     },
     {
       "id": "32873987",
@@ -1291,7 +1356,8 @@
       "youthContact": "Angelica Alvarado",
       "youthEmail": "aalvarado@letc.com",
       "youthPhone": "562-445-3673",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00am - 5:00pm"
     },
     {
       "id": "8383",
@@ -1310,7 +1376,8 @@
       "youthContact": "Adriana Camacho",
       "youthEmail": "acamacho@wlcac.org",
       "youthPhone": "323-563-5670",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8 a.m. - 5 p.m."
     },
     {
       "id": "32747789",
@@ -1329,7 +1396,8 @@
       "youthContact": "Krystal Rivera",
       "youthEmail": "krivera@coalitionrcd.org",
       "youthPhone": "323-207-8867",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Mon-Fri 8:30am - 5:00pm"
     },
     {
       "id": "32747792",
@@ -1348,7 +1416,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8am - 4:30pm"
     },
     {
       "id": "32390296",
@@ -1367,7 +1436,8 @@
       "youthContact": "Daisy Millan",
       "youthEmail": "daisy.millan@hacla.org",
       "youthPhone": "323-249-2910",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday, 8:00 a.m. - 4:30 p.m."
     },
     {
       "id": "32855954",
@@ -1386,7 +1456,8 @@
       "youthContact": "Jose Esqueda",
       "youthEmail": "jesqueda@aadapinc.org",
       "youthPhone": "323-293-6284",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "9:00am-6:00pm Monday-Friday"
     },
     {
       "id": "32765625",
@@ -1405,7 +1476,8 @@
       "youthContact": "Brandy Pacheco",
       "youthEmail": "BPacheco@aye-la.org",
       "youthPhone": "424-492-2618",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 10:00 a.m.-5:00 p.m."
     },
     {
       "id": "47604",
@@ -1424,7 +1496,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00am to 5:00pm"
     },
     {
       "id": "32710128",
@@ -1443,7 +1516,8 @@
       "youthContact": "Griselda Lopez, Youth Program Manager",
       "youthEmail": "glopez@ncen.org",
       "youthPhone": "530-961-5125",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Wednesday`s 9:00am-4:30pm Available Virtually M, Tu, Th, & F - 8:00am-4:30pm"
     },
     {
       "id": "11082",
@@ -1462,7 +1536,8 @@
       "youthContact": "Charlton Dove",
       "youthEmail": "cdove@maderaworkforce.org",
       "youthPhone": "559-662-4507",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8 am-5 pm, Computers Available Monday - Thursday 8 am-4:30 pm, Friday - varies"
     },
     {
       "id": "32728336",
@@ -1481,7 +1556,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8 a.m. - 5 p.m."
     },
     {
       "id": "32819958",
@@ -1500,7 +1576,8 @@
       "youthContact": "Melineh Kocharian",
       "youthEmail": "KocharianM@countyofmonterey.gov",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Wednesday, 8 a.m. - 5 p.m."
     },
     {
       "id": "31804",
@@ -1519,7 +1596,8 @@
       "youthContact": "Sarah Philips",
       "youthEmail": "sphilips@mljt.org",
       "youthPhone": "209-800-0640",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Thursday 8:00am – 4:30 pm, Friday-closed to the public"
     },
     {
       "name": "Martinez Adult Education",
@@ -1533,7 +1611,8 @@
       "lng": -122.131004,
       "county": "Contra Costa County",
       "id": "cos-martinez-adult-education-94533",
-      "importedNew": true
+      "importedNew": true,
+      "hours": "Monday - Thursday 8:30am-8:00pm Friday 8:30am-Noon"
     },
     {
       "id": "95815",
@@ -1552,7 +1631,8 @@
       "youthContact": "Yee Lee",
       "youthEmail": "yee.lee@yubacoe.k12.ca.us",
       "youthPhone": "530-749-4816",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday-Friday 8 a.m.-5 p.m. (Resource Room 8:30 a.m.-5 p.m.)"
     },
     {
       "id": "32783615",
@@ -1571,7 +1651,8 @@
       "youthContact": "Alejandra Gonzalez",
       "youthEmail": "agonzalez@americaworks.com",
       "youthPhone": "559-230-4567",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00AM- 5:00PM"
     },
     {
       "id": "32873986",
@@ -1590,7 +1671,8 @@
       "youthContact": "Alejandra Gonzalez",
       "youthEmail": "agonzalez@workforce-connection.com",
       "youthPhone": "559-230-4567",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:30am - 5:30pm"
     },
     {
       "id": "32499746",
@@ -1609,7 +1691,8 @@
       "youthContact": "Jasimine Reynoso-Jimenez",
       "youthEmail": "jasmine.reynosojimenez@edd.ca.gov",
       "youthPhone": "209-576-6011",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00 AM - 5:00 PM"
     },
     {
       "id": "32653530",
@@ -1628,7 +1711,8 @@
       "youthContact": "Jasmine Reynoso-Jimenez",
       "youthEmail": "jasmine.reynosojimenez@edd.ca.gov",
       "youthPhone": "209-576-6011",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Modesto AJCC - Monday - Friday 8am-5:00pm; Partner - StanWorkforce - Monday - Friday 8:30am-4:30pm"
     },
     {
       "id": "9037",
@@ -1647,7 +1731,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00a..m.-4:00 p.m."
     },
     {
       "id": "32499763",
@@ -1666,7 +1751,8 @@
       "youthContact": "Kaela Barnes",
       "youthEmail": "kbarnes@mcscareergroup.com",
       "youthPhone": "626-471-3035",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Mon - Wed 8:00 a.m. - 5:00 p.m. Tue -Thu - Fri 8:00 a.m. - 4:30 p.m."
     },
     {
       "id": "32691243",
@@ -1685,7 +1771,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday- Thursday 8:00am - 5:00pm Closed Fridays and Holidays"
     },
     {
       "id": "32691244",
@@ -1704,7 +1791,8 @@
       "youthContact": "All Staff",
       "youthEmail": "EquusNews@EquusWorks.com",
       "youthPhone": "951-653-1311",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8 a.m. - 5 p.m.( Closed 12:30pm-1:30pm) Third Saturday of the month 7am-3:30pm"
     },
     {
       "id": "32727900",
@@ -1723,7 +1811,8 @@
       "youthContact": "Rica Gallegos",
       "youthEmail": "ricagallegos@careerteam.com",
       "youthPhone": "707-998-8993",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:30am-4:30pm"
     },
     {
       "id": "32820284",
@@ -1742,7 +1831,8 @@
       "youthContact": "Chen Chen",
       "youthEmail": "cchen_174@ohlone.edu",
       "youthPhone": "510-742-2327",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Thursday 9:00 a.m. - 5:00 p.m. & Friday 9:00 a.m. - 12:00 p.m. (Closed Fridays during Summer)"
     },
     {
       "id": "32838395",
@@ -1761,7 +1851,8 @@
       "youthContact": "Claudia Aceves",
       "youthEmail": "claudiaaceves@careerteam.com",
       "youthPhone": "323-496-4292",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00 AM - 5:00 PM"
     },
     {
       "id": "59590",
@@ -1780,7 +1871,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00AM- 5:00PM"
     },
     {
       "id": "32747961",
@@ -1799,7 +1891,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday, 9 a.m.-5 p.m. Resource Room/Computer Access Closes at 4:30 p.m. Call ahead at 510-858-6742 to reserve a spot in the resource /Computer Access."
     },
     {
       "id": "31255900",
@@ -1818,7 +1911,8 @@
       "youthContact": "Su Dung at 2325 E.12th Street, Oakland CA 94601",
       "youthEmail": "sdung@lfcd.org",
       "youthPhone": "510-533-8850",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Thursday 8:30 a.m.-4 p.m., Friday 9 a.m.-4 p.m."
     },
     {
       "id": "32783575",
@@ -1837,7 +1931,8 @@
       "youthContact": "Su Dung",
       "youthEmail": "Sdung@lfcd.org",
       "youthPhone": "510-533-8850",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday, 8:30 am to 5 pm., Closed 12 noon to 12;30 for lunch"
     },
     {
       "id": "31255880",
@@ -1856,7 +1951,8 @@
       "youthContact": "Derrick D. Barbosa Jr.",
       "youthEmail": "dbarbosa@unitycouncil.org",
       "youthPhone": "510-394-4880",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 9:00am-5:00pm"
     },
     {
       "id": "32765942",
@@ -1875,7 +1971,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Mon - Fri: 9:00AM- 5:00PM Resource Room/Computer Access closes at 4:30pm"
     },
     {
       "id": "32820528",
@@ -1894,7 +1991,8 @@
       "youthContact": "Jenna Yan",
       "youthEmail": "jenna.yan@edd.ca.gov",
       "youthPhone": "760-666-6773",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00am - 5:00pm"
     },
     {
       "id": "65685",
@@ -1913,7 +2011,8 @@
       "youthContact": "Larice Reyna",
       "youthEmail": "lreyna@access2jobs.org",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8 a.m. - 5 p.m."
     },
     {
       "id": "32728409",
@@ -1932,7 +2031,8 @@
       "youthContact": "Please Call Our General/Public Phone",
       "youthEmail": "JobTraining@countyofglenn.net",
       "youthPhone": "530-865-6165",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00am - 4:00pm"
     },
     {
       "id": "91590",
@@ -1951,7 +2051,8 @@
       "youthContact": "Griselda Lopez, Youth Program Manager",
       "youthEmail": "glopez@ncen.org",
       "youthPhone": "530-257-5017",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00am - 5:00pm"
     },
     {
       "id": "32710269",
@@ -1970,7 +2071,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "8:00 a.m. to 5:00 p.m. Monday - Friday"
     },
     {
       "id": "32499764",
@@ -1989,7 +2091,8 @@
       "youthContact": "Karla DelaGomez",
       "youthEmail": "karladelagomez@jvs-socal.org",
       "youthPhone": "310-498-3079",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00am - 5:00pm"
     },
     {
       "id": "32820043",
@@ -2008,7 +2111,8 @@
       "youthContact": "Fernanda Mendoza",
       "youthEmail": "fmendoza@workforce-connection.com",
       "youthPhone": "559-230-4417",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00am - 5:00pm"
     },
     {
       "id": "31907",
@@ -2027,7 +2131,8 @@
       "youthContact": "Eric Petrossian",
       "youthEmail": "eric.petrossian@foothilletc.org",
       "youthPhone": "626-304-7922",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday, 7:30am - 5:00pm"
     },
     {
       "id": "32532426",
@@ -2046,7 +2151,8 @@
       "youthContact": "Manuela Arreola",
       "youthEmail": "marreola@equusworks.com",
       "youthPhone": "951-653-1311",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday, 8:00 a.m. - 5:00 p.m., Third Saturday of the month 7:00am-3:30pm"
     },
     {
       "id": "1954",
@@ -2065,7 +2171,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Walk-ins Welcome, Monday, Wednesday & Thursday: 9:00am - 5:30pm; Tuesdays: 10:30am - 5:30pm, Fridays: Closed"
     },
     {
       "id": "73262",
@@ -2084,7 +2191,8 @@
       "youthContact": "Ripsime Markaryan",
       "youthEmail": "rmarkaryan@mcscareergroup.com",
       "youthPhone": "909-242-7999",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8 am-5 pm"
     },
     {
       "id": "32499724",
@@ -2103,7 +2211,8 @@
       "youthContact": "Ramiro Emigdio",
       "youthEmail": "remigdio@proteusinc.org",
       "youthPhone": "559-788-1480",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday, 8:00am - 5:00pm"
     },
     {
       "id": "49632",
@@ -2122,7 +2231,8 @@
       "youthContact": "Griselda Lopez, Youth Program Manager",
       "youthEmail": "glopez@ncen.org",
       "youthPhone": "530-961-5125",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00am - 5:00pm"
     },
     {
       "id": "32710272",
@@ -2141,7 +2251,8 @@
       "youthContact": "Madeline Morrigan",
       "youthEmail": "MMorrigan@theFCCP.org",
       "youthPhone": "916-294-9107 ext.840507",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Thursday 9am-3pm, Fridays- virtual services available"
     },
     {
       "id": "63084",
@@ -2160,7 +2271,8 @@
       "youthContact": "Terri Baker",
       "youthEmail": "terri.baker@edd.ca.gov",
       "youthPhone": "909-568-4189",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Mon - Fri. 8:00a.m -5:00p.m"
     },
     {
       "id": "34888",
@@ -2179,7 +2291,8 @@
       "youthContact": "Connie Ocampo",
       "youthEmail": "cocampo@jobtrainingcenter.org",
       "youthPhone": "530-529-7000 ext.125",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "M-TH 9am - 4:30pm"
     },
     {
       "id": "32630997",
@@ -2198,7 +2311,8 @@
       "youthContact": "Emily Watson",
       "youthEmail": "emily.watson@edd.ca.gov",
       "youthPhone": "530-225-2167",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00am - 5:00pm"
     },
     {
       "id": "31571548",
@@ -2217,7 +2331,8 @@
       "youthContact": "Betsey Ray",
       "youthEmail": "rbetsey@thesmartcenter.biz",
       "youthPhone": "530-245-1557",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Mon/Tues/Thurs/Fri 8 am-5 pm, Wed 9 am-5 pm. Closed 12 noon-1 pm."
     },
     {
       "id": "83293",
@@ -2236,7 +2351,8 @@
       "youthContact": "YouthWORKS",
       "youthEmail": "YouthWORKS@richmond.org",
       "youthPhone": "510-412-2044",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday, 9:00 am to 4:30 pm."
     },
     {
       "id": "32747896",
@@ -2255,7 +2371,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday-Friday 8 am-5 pm"
     },
     {
       "id": "75808",
@@ -2274,7 +2391,8 @@
       "youthContact": "Bila Kintaudi",
       "youthEmail": "bila.kintaudi@edd.ca.gov",
       "youthPhone": "916-664-0372",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00am - 5:00pm Closed Holidays"
     },
     {
       "id": "32532427",
@@ -2293,7 +2411,8 @@
       "youthContact": "All Staff",
       "youthEmail": "IHEARU@cflckids.org",
       "youthPhone": "951-683-9622",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00am - 5:00pm"
     },
     {
       "id": "14199",
@@ -2312,7 +2431,8 @@
       "youthContact": "Darlene Galipo",
       "youthEmail": "info@goldensierra.com",
       "youthPhone": "916-746-7722",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday – Thursday, 8:00am - 4:30pm"
     },
     {
       "id": "32710274",
@@ -2331,7 +2451,8 @@
       "youthContact": "Richard Cruz",
       "youthEmail": "rcruz@egusd.net",
       "youthPhone": "916-686-7717 ext.52503",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday* 8:30 a.m. to 4:30 p.m.; Thursdays during the school year, we are open until 8:00pm *Sometimes closed for holidays and meetings."
     },
     {
       "id": "58175",
@@ -2350,7 +2471,8 @@
       "youthContact": "Zong Vu",
       "youthEmail": "zong@asianresources.org",
       "youthPhone": "916-324-6202",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday, 8:00am - 4:30pm"
     },
     {
       "id": "32838272",
@@ -2369,7 +2491,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday-Thursday 8:30am-4:30pm ,Friday- Virtual 8:30 am to 12:00 pm"
     },
     {
       "id": "32856105",
@@ -2388,7 +2511,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Tuesday -8:30 am -4:30 pm and Friday 8:30am-12:00pm"
     },
     {
       "id": "32499765",
@@ -2407,7 +2531,8 @@
       "youthContact": "Samuel Kinsey",
       "youthEmail": "skinsey@gsul.org",
       "youthPhone": "916-809-2145",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 9 a.m. - 4 p.m."
     },
     {
       "id": "24729",
@@ -2426,7 +2551,8 @@
       "youthContact": "Joe Erby",
       "youthEmail": "joseph.erby@edd.ca.gov",
       "youthPhone": "916-227-0314",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday – Thursday 8:30am-4:30pm Friday 8:30-12 Noon Virtual"
     },
     {
       "id": "82668",
@@ -2445,7 +2571,8 @@
       "youthContact": "Brenda Cioli",
       "youthEmail": "Brendam@lafcc.org",
       "youthPhone": "916-452-3601",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 9 a.m. - 5 p.m."
     },
     {
       "id": "33873",
@@ -2464,7 +2591,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Thursday, 8:30 a.m. to 3:30 p.m. Fridays: By appointment 8:30am - 12:00pm"
     },
     {
       "id": "13799",
@@ -2483,7 +2611,8 @@
       "youthContact": "thomas Biorn",
       "youthEmail": "thomas.biorn@edd.ca.gov",
       "youthPhone": "916-227-0301",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday to Friday, 8:00am-5:00pm"
     },
     {
       "id": "81985",
@@ -2502,7 +2631,8 @@
       "youthContact": "Lucy Iracheta",
       "youthEmail": "ireachetal@countyofmonterey.gov",
       "youthPhone": "831-796-3335",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Mon.-Thurs 8am-6pm Friday 8am-5pm"
     },
     {
       "id": "32819795",
@@ -2521,7 +2651,8 @@
       "youthContact": "Alma Diaz",
       "youthEmail": "alma.diaz@edd.ca.gov",
       "youthPhone": "831-464-6282",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00am - 5:00pm"
     },
     {
       "id": "43523",
@@ -2540,7 +2671,8 @@
       "youthContact": "Tami Sterrett",
       "youthEmail": "tsterrett@mljt.org",
       "youthPhone": "209-754-4242 ext.4703",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday-Friday 8 am-5:00pm"
     },
     {
       "id": "21392",
@@ -2559,7 +2691,8 @@
       "youthContact": "DaVena Green",
       "youthEmail": "davena.green@wdd.sbounty.gov",
       "youthPhone": "909-382-0464",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00a.m. - 5:00p.m."
     },
     {
       "id": "32692432",
@@ -2578,7 +2711,8 @@
       "youthContact": "Mark Rascon",
       "youthEmail": "mark.rascon@edd.ca.gov",
       "youthPhone": "619-704-2386",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8 a.m. - 5 p.m."
     },
     {
       "id": "32765907",
@@ -2597,7 +2731,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 9 a.m. - 5 p.m."
     },
     {
       "id": "44311",
@@ -2616,7 +2751,8 @@
       "youthContact": "Mario Rodriguez",
       "youthEmail": "mario.rodriguez@edd.ca.gov",
       "youthPhone": "415-749-7480",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday, 8:00 a.m. - 5:00 p.m."
     },
     {
       "id": "32611249",
@@ -2635,7 +2771,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 10:00am-4:00pm"
     },
     {
       "id": "32728501",
@@ -2654,7 +2791,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8 a.m. - 5 p.m."
     },
     {
       "id": "32611230",
@@ -2673,7 +2811,8 @@
       "youthContact": "Lizbeth Del Valle Rolland",
       "youthEmail": "Lizbeth.DelValleRolland@edd.ca.gov",
       "youthPhone": "408-216-6200",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday-Friday 8am-5pm"
     },
     {
       "id": "74247",
@@ -2692,7 +2831,8 @@
       "youthContact": "Guillermo Granados",
       "youthEmail": "guillermo.granados@equusworks.com",
       "youthPhone": "669-295-2274",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8a-5p"
     },
     {
       "id": "32783749",
@@ -2711,11 +2851,12 @@
       "youthContact": "Valerie Vega - Manager",
       "youthEmail": "vvega@eckerd.org",
       "youthPhone": "805-423-0684",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00am - 5:00pm"
     },
     {
       "id": "32856135",
-      "name": "Orange County Workforce Solutions Center- Mobile Unit -\n\nUse this link to find location-https://www.ocworkforce-solutions.com/mobile-unit",
+      "name": "Orange County Workforce Solutions Center- Mobile Unit -",
       "type": "Affiliate",
       "address": "1300 S. Grand Avenue",
       "address2": "Use this link to find location-https://www.ocworkforce-solutions.com/mobile-unit",
@@ -2730,7 +2871,8 @@
       "youthContact": "Zitalic Domand",
       "youthEmail": "zitalic.domand@occr.ocgov.com",
       "youthPhone": "714-480-6461",
-      "statusNote": "Use this link to find location-https://www.ocworkforce-solutions.com/mobile-unit"
+      "statusNote": "Use this link to find location-https://www.ocworkforce-solutions.com/mobile-unit",
+      "hours": "Varies- Check website to book"
     },
     {
       "id": "32499766",
@@ -2749,7 +2891,8 @@
       "youthContact": "Sandy Barba",
       "youthEmail": "sbarba@santa-ana.org",
       "youthPhone": "714-565-2611",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00 a.m. - 5:00 p.m."
     },
     {
       "id": "57505",
@@ -2768,7 +2911,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday through Friday, 8:00 am to 5:00 pm"
     },
     {
       "id": "32504528",
@@ -2806,7 +2950,8 @@
       "youthContact": "Crecenndo Raises",
       "youthEmail": "NFJP@sbcwdb.org",
       "youthPhone": "805-614-1557",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday through Friday, 8:00 AM to 5:00 PM"
     },
     {
       "id": "32692233",
@@ -2825,7 +2970,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8 a.m. - 5 p.m."
     },
     {
       "id": "46921",
@@ -2844,7 +2990,8 @@
       "youthContact": "Childers Okeke",
       "youthEmail": "cokeke@sonomacounty-hsd.gov",
       "youthPhone": "707-565-5815",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Friday 8am--4:45pm Computer Lab hours 8:30am -4:00pm"
     },
     {
       "id": "32802176",
@@ -2863,7 +3010,8 @@
       "youthContact": "Lourdes Luviano",
       "youthEmail": "LuvianoL@countyofmonterey.gov",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Thursday 10:00AM- 7:00PM and Fridays from 8:00am- 5:00pm."
     },
     {
       "id": "32499725",
@@ -2882,7 +3030,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday-Friday 7:30am-4:00pm"
     },
     {
       "id": "8506",
@@ -2901,7 +3050,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday through Friday, 8:00a.m. to 5:00p.m."
     },
     {
       "id": "494039",
@@ -2920,7 +3070,8 @@
       "youthContact": "Gemi Battle",
       "youthEmail": "gbattle@mijt.org",
       "youthPhone": "209-588-1150",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday-Friday 8 a.m.-4:30 p.m. Closed Holidays"
     },
     {
       "id": "32386586",
@@ -2939,7 +3090,8 @@
       "youthContact": "Javier Venancio",
       "youthEmail": "javier.venancio@edd.ca.gov",
       "youthPhone": "213-685-6398",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8am - 5pm"
     },
     {
       "id": "33191",
@@ -2958,7 +3110,8 @@
       "youthContact": "Milton Rubio",
       "youthEmail": "Milton.RubioJr@edd.ca.gov",
       "youthPhone": "916-270-2489",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8am-5pm"
     },
     {
       "id": "31243180",
@@ -2977,7 +3130,8 @@
       "youthContact": "Nicole Helms",
       "youthEmail": "nhelms@sjcworknet.org",
       "youthPhone": "209-954-5151 ext.6329",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday-Tuesday-Thursday-Friday 8am-4:30pm, Wed. closes at 2:30 pm"
     },
     {
       "id": "26014",
@@ -2996,7 +3150,8 @@
       "youthContact": "Haimanot Fekadu",
       "youthEmail": "hfekadu@wscalnetwork.org",
       "youthPhone": "818-771-0184",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8 a.m.-5 p.m., Evening, Saturday by appointment"
     },
     {
       "id": "32499759",
@@ -3015,7 +3170,8 @@
       "youthContact": "Daisy Gaeta",
       "youthEmail": "dgaeta@novaworks.org",
       "youthPhone": "408-730-7232",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Mon - Fri 8:00 am - 5:00 pm"
     },
     {
       "id": "500981",
@@ -3034,7 +3190,8 @@
       "youthContact": "Griselda Lopez, Youth Program Manager",
       "youthEmail": "glopez@ncen.org",
       "youthPhone": "530-561-5125",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00am - 5:00pm"
     },
     {
       "id": "80320",
@@ -3053,7 +3210,8 @@
       "youthContact": "Tami Sterrett",
       "youthEmail": "tsterrett@mljt.org",
       "youthPhone": "209-754-4242 ext.4711",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday, 8:00am to 4:30pm"
     },
     {
       "id": "569",
@@ -3072,7 +3230,8 @@
       "youthContact": "Shelah Potter",
       "youthEmail": "spotter@goodwillsocal.org",
       "youthPhone": "323-487-3844",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8 a.m.-5 p.m."
     },
     {
       "id": "56630",
@@ -3091,7 +3250,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday-Friday 7:30am-4:30pm"
     },
     {
       "id": "32612531",
@@ -3110,7 +3270,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday-Thursday 8am-5pm, Friday 8am-4:30pm"
     },
     {
       "id": "32765905",
@@ -3129,7 +3290,8 @@
       "youthContact": "Amanda Ayala",
       "youthEmail": "aayala@sjcworknet.org",
       "youthPhone": "209-831-5017",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday, Tuesday Thursday, Friday 8 a.m.- 4:30 p.m. (Wednesdays closed at 2:30pm)"
     },
     {
       "id": "32692235",
@@ -3148,7 +3310,8 @@
       "youthContact": "Martha Godin-Munoz",
       "youthEmail": "martha.godin-munoz@cset.org",
       "youthPhone": "559-684-1987",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00am - 5:00pm"
     },
     {
       "id": "61623",
@@ -3167,7 +3330,8 @@
       "youthContact": "Rico Gallegos",
       "youthEmail": "rgallegos@careerteam.com",
       "youthPhone": "707-463-4706",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8am - 5pm"
     },
     {
       "id": "509080",
@@ -3186,7 +3350,8 @@
       "youthContact": "Lillian Sapien",
       "youthEmail": "Lillian.sapien@cahumandevelopment.org",
       "youthPhone": "530-828-6573",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8am- 5:00 pm"
     },
     {
       "id": "51256",
@@ -3205,7 +3370,8 @@
       "youthContact": "Irene Martinez",
       "youthEmail": "ireneluciamartinez@wdd.sbcounty.gov",
       "youthPhone": "760-552-6512",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday, 8:00am to 5:00pm(Computer Lab 8:00am-4:30pm)"
     },
     {
       "id": "31240582",
@@ -3224,7 +3390,8 @@
       "youthContact": "Marianela Fraga",
       "youthEmail": "marianela.fraga@cset.org",
       "youthPhone": "559-713-5183",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00am-5:00pm (Closed on Holidays)"
     },
     {
       "id": "32819733",
@@ -3243,7 +3410,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00a.m- 5:00p.m"
     },
     {
       "id": "67924",
@@ -3262,7 +3430,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00am - 5:00pm Closed 12:00 noon - 1pm"
     },
     {
       "id": "31787540",
@@ -3281,7 +3450,8 @@
       "youthContact": "Melissa Phillips",
       "youthEmail": "pmelissa@thesmartcenter.biz",
       "youthPhone": "530-657-0136",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Mon, Tue, Wed, Thur 9am-12pm, 1pm-3pm. 3pm-5pm by appointment. Friday by appointment"
     },
     {
       "id": "42949",
@@ -3300,7 +3470,8 @@
       "youthContact": "Jo Wolz",
       "youthEmail": "jo.wolz@yolocounty.gov",
       "youthPhone": "530-341-4378",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Tuesdays and Thursdays 8:00am-4:00pm"
     },
     {
       "id": "32765751",
@@ -3319,7 +3490,8 @@
       "youthContact": "Linda Hunt",
       "youthEmail": "lhunt@ajcc.lacounty.gov",
       "youthPhone": "562-946-2237 ext.275",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8 a.m. - 5 p.m."
     },
     {
       "id": "32856119",
@@ -3338,7 +3510,8 @@
       "youthContact": "",
       "youthEmail": "",
       "youthPhone": "",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8:00am-5:00pm"
     },
     {
       "id": "32801254",
@@ -3357,7 +3530,8 @@
       "youthContact": "Angela Sandoval",
       "youthEmail": "asandoval@quechantribe.com",
       "youthPhone": "760-572-2314",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "8am-5pm Mon- Fri"
     },
     {
       "id": "31320564",
@@ -3376,7 +3550,8 @@
       "youthContact": "Adrian Gonzalez",
       "youthEmail": "agonzalez@ivrop.org",
       "youthPhone": "760-482-2640",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Wednesday 9 a.m. - 3:30 p.m."
     },
     {
       "id": "32499761",
@@ -3395,7 +3570,8 @@
       "youthContact": "Jo Wolz",
       "youthEmail": "jo.wolz@yolocounty.gov",
       "youthPhone": "530-341-4378",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday and Wednesday 8:00am-4:00pm"
     },
     {
       "id": "32855953",
@@ -3414,7 +3590,8 @@
       "youthContact": "Mervin Janoyan",
       "youthEmail": "mervin.janoyan@edd.ca.gov",
       "youthPhone": "818-657-1853",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "8:00am-5:00pm Monday - Friday"
     },
     {
       "id": "32856083",
@@ -3433,7 +3610,8 @@
       "youthContact": "Melissa Phillips",
       "youthEmail": "pmelissa@thesmartcenter.biz",
       "youthPhone": "537-657-0136",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday-Thursday 9am-3pm(Closed 12pm-1pm) 3pm -5pm by appointment,. Friday by appointment only."
     },
     {
       "id": "32783792",
@@ -3452,7 +3630,8 @@
       "youthContact": "Erika Alvarez",
       "youthEmail": "aerika@thesmartcenter.biz",
       "youthPhone": "530-657-0134",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Mon-Thur 9am - 12pm, 1pm-3pm. 3-5 by appointment. Friday by appointment."
     },
     {
       "id": "72003",
@@ -3471,7 +3650,8 @@
       "youthContact": "Marcela Chavez Rojas",
       "youthEmail": "marcela.chavezrojas@edd.ca.gov",
       "youthPhone": "530-599-3015",
-      "statusNote": ""
+      "statusNote": "",
+      "hours": "Monday - Friday 8a.m. - 5p.m."
     }
   ],
   "programs": [

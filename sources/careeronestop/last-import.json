@@ -1,203 +1,1282 @@
 {
   "file": "AmericanJobCenterFinderResults.xlsx",
   "sha256": "a31ea26cc316b37287f8ef56b773e1f09a0473ac5f477b0e73bc7fc809f7b514",
-  "checkedAt": "2026-12-09T05:37:39+00:00",
+  "importer": 2,
+  "checkedAt": "2026-12-09T05:39:23+00:00",
   "state": "imported",
-  "importedAt": "2026-12-09T05:37:39+00:00",
+  "importedAt": "2026-12-09T05:39:23+00:00",
   "centers": 183,
   "updated": [
+    {
+      "id": "27358",
+      "name": "Alameda One Stop Career Center",
+      "fields": [
+        "hours"
+      ]
+    },
     {
       "id": "32588847",
       "name": "Alhambra AJCC - Affiliate to East LA/West San Gabriel Valley Comprehensive AJCC",
       "fields": [
-        "phone"
+        "hours"
+      ]
+    },
+    {
+      "id": "32873992",
+      "name": "Altadena AJCC",
+      "fields": [
+        "hours"
       ]
     },
     {
       "id": "32710137",
       "name": "Alliance For Workforce Development, Inc. Modoc",
       "fields": [
-        "center type"
+        "hours"
+      ]
+    },
+    {
+      "id": "19236",
+      "name": "Anaheim Workforce Connection",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "31315425",
+      "name": "America’s Job Center of California-Bakersfield",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32819732",
+      "name": "American Job Center of California -Oildale",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32747930",
+      "name": "EPIC - Envision-Plan-Innovate-Connect",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32748185",
+      "name": "Slawson AJCC",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32532428",
+      "name": "Blythe Workforce Development Satellite Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32765695",
+      "name": "America’s Job Center of California-Brawley,CA",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "31576154",
+      "name": "Orange County Workforce Solutions Center - Brea",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "31315790",
+      "name": "Job Connect",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "86611",
+      "name": "Calexico One-Stop Career Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "98906",
+      "name": "Capitola Career Center - America’s Job Center of California (AJCC)",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32653531",
+      "name": "South Bay One-Stop Business & Career Center - Carson",
+      "fields": [
+        "hours"
       ]
     },
     {
       "id": "50106",
-      "name": "SELACO Cerritos AJCC\n\nThis location will be closed from December 8 through December 21, 2026, due to a scheduled beautification project. However, all services will remain available virtually, and customers can continue to access support without interruption.",
+      "name": "SELACO Cerritos AJCC",
       "fields": [
-        "name"
+        "hours",
+        "name",
+        "notice"
       ]
     },
     {
       "id": "81936",
-      "name": "Alliance for Workforce Development, Inc.\n\nYes (In person every other Monday’s, and by appointment on other days.)",
+      "name": "Alliance for Workforce Development, Inc.",
       "fields": [
+        "hours",
         "name"
+      ]
+    },
+    {
+      "id": "32802104",
+      "name": "Nations Finest Office",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "8507",
+      "name": "South Bay Career Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "2670",
+      "name": "Pride Industries AJCC",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "404950",
+      "name": "Colusa County One-Stop Partnership",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32592439",
+      "name": "Rancho Dominguez- AJCC of California",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "77005",
+      "name": "Concord America’s Job Center of California / East Bay Works",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32873948",
+      "name": "Covina AJCC",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "15175",
+      "name": "Smart Workforce Center",
+      "fields": [
+        "hours"
       ]
     },
     {
       "id": "52759",
       "name": "America’s Job Center of California-Delano",
       "fields": [
-        "address"
+        "hours"
+      ]
+    },
+    {
+      "id": "32499755",
+      "name": "Tulare County Employment Connection - Dinuba",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "14171355",
+      "name": "East County Career Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32890887",
+      "name": "American Job Center of California - El Centro West Employment Department",
+      "fields": [
+        "hours"
       ]
     },
     {
       "id": "32890916",
       "name": "EDD WSB Eureka Office",
       "fields": [
-        "phone",
-        "website"
+        "hours"
       ]
     },
     {
       "id": "32873891",
       "name": "Humboldt Workforce Coalition",
       "fields": [
-        "website"
+        "hours"
+      ]
+    },
+    {
+      "id": "75724",
+      "name": "America’s Job Center of California - Fairfield",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32838399",
+      "name": "SCCOE - Suenos Youth Program Services",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "8566",
+      "name": "America’s Job Center of California- Fremont",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32838271",
+      "name": "Fresno East -Workforce Connection",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32783496",
+      "name": "Reverend Swillis Neighborhood Youth Center (NYC)",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "31225677",
+      "name": "RS Fresno Comprehensive - Workforce Connection",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "83661",
+      "name": "Galt AJCC",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "14173315",
+      "name": "Gardena South Bay One Stop Business and Career Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "8607",
+      "name": "work2future Gilroy Job Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "14319",
+      "name": "Verdugo Jobs Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "81668",
+      "name": "Alliance for Workforce Development, Inc. (Business and Career Network)",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "95249",
+      "name": "Eden Area AJCC",
+      "fields": [
+        "hours"
       ]
     },
     {
       "id": "32747760",
-      "name": "Hemet Workforce Development Center AJCC\n\n10/21/26-The center has experienced a power outage with no estimated repair time. Virtual services will be available.",
+      "name": "Hemet Workforce Development Center AJCC",
       "fields": [
-        "name"
+        "name",
+        "notice"
+      ]
+    },
+    {
+      "id": "32532420",
+      "name": "Hemet Youth Opportunity Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "426933",
+      "name": "San Benito County AJCC",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "15198",
+      "name": "Indio Workforce Development Center AJCC",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32532425",
+      "name": "Indio Youth Opportunity Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32532212",
+      "name": "South Bay One Stop Business and Career Center - Inglewood",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32747872",
+      "name": "East San Gabriel Valley AJCC",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32838488",
+      "name": "Orange County Workforce Solutions Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32532422",
+      "name": "Lake Elsinore Youth Opportunity Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32499723",
+      "name": "America’s Job Center of California, Lake Isabella Affiliate",
+      "fields": [
+        "hours"
       ]
     },
     {
       "id": "18320",
       "name": "America’s Job Center of California - Lamont",
       "fields": [
-        "phone"
+        "hours"
+      ]
+    },
+    {
+      "id": "51054",
+      "name": "Antelope Valley AJCC",
+      "fields": [
+        "hours"
       ]
     },
     {
       "id": "32873990",
       "name": "Lodi WorkNet Center",
       "fields": [
-        "website"
+        "hours"
       ]
     },
     {
       "id": "32802093",
       "name": "LBWIN Adult Career Services Center",
       "fields": [
-        "website"
+        "hours"
+      ]
+    },
+    {
+      "id": "11545",
+      "name": "Long Beach Workforce Innovation Network Youth Career Services Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32728338",
+      "name": "Orange County Workforce Solutions Center Joint Forces Training Base Los Alamitos",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32765825",
+      "name": "Boyle Heights WorkSource Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "35286",
+      "name": "Downtown/Pico-Union WorkSource Center, Pacific Asian Consortium in Employment",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32387466",
+      "name": "East LA/West San Gabriel Valley AJCC",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32819742",
+      "name": "Hollywood WorkSource Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "45074",
+      "name": "Northeast Los Angeles WorkSource Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "2331",
+      "name": "Rio Hondo America’s Job Center of California",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32873987",
+      "name": "South Los Angeles - WorkSource Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "8383",
+      "name": "Southeast Los Angeles Worksource Center (managed by WLCAC)",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32747789",
+      "name": "Vernon-Central/LATTC WorkSource Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32747792",
+      "name": "Veterans AJCC",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32390296",
+      "name": "Watts/Los Angeles Worksource Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32855954",
+      "name": "West Adams WorkSource Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32765625",
+      "name": "Willowbrook AJCC - Affiliate to Rancho Dominguez Comprehensive AJCC",
+      "fields": [
+        "hours"
       ]
     },
     {
       "id": "47604",
       "name": "Prospero at Breaking Barriers",
       "fields": [
-        "center type",
-        "name",
-        "phone",
-        "website"
+        "hours"
+      ]
+    },
+    {
+      "id": "32710128",
+      "name": "Alliance for Workforce Development Inc. - Sierra County - Wellness Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "11082",
+      "name": "Madera Workforce Assistance Center",
+      "fields": [
+        "hours"
       ]
     },
     {
       "id": "32728336",
       "name": "America’s Job Center of California Mammoth Lakes",
       "fields": [
-        "website"
+        "hours"
+      ]
+    },
+    {
+      "id": "32819958",
+      "name": "Monterey County Satellite AJCC",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "31804",
+      "name": "Mother Lode Job Training - Mariposa",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "cos-martinez-adult-education-94533",
+      "name": "Martinez Adult Education",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "95815",
+      "name": "Yuba County Office of Education Business Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32873986",
+      "name": "Fresno Rural West - Workforce Connection",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32783615",
+      "name": "FRS Mendota-Workforce Connection",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32499746",
+      "name": "EDD Merced WSB / Merced County Worknet",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32653530",
+      "name": "Modesto American Job Center of California / EDD Workforce Services Branch (WSB) & Stanislaus County Workforce Development",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "9037",
+      "name": "American Job Center of California - Mojave",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32499763",
+      "name": "Monrovia Adult School Career Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32691243",
+      "name": "Moreno Valley Business and Employment Resource Center/AJCC",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32691244",
+      "name": "Moreno Valley Youth Opportunity Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32727900",
+      "name": "CareerPoint Napa",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32820284",
+      "name": "Ohlone Tri-Cities Career Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32838395",
+      "name": "CareerPoint Marin",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32747961",
+      "name": "America’s Job Center of California-Downtown Oakland Career Center",
+      "fields": [
+        "hours"
       ]
     },
     {
       "id": "59590",
       "name": "American Job Center of California-Oakland",
       "fields": [
-        "website"
+        "hours"
+      ]
+    },
+    {
+      "id": "31255900",
+      "name": "East Oakland Neighborhood Career Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32783575",
+      "name": "Lao Family and Community Development, Inc. (WIOA Youth Program)",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "31255880",
+      "name": "The Unity Council Career & Resource Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32765942",
+      "name": "West Oakland Neighborhood Career Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32820528",
+      "name": "America’s Job Center of California-North County Coastal Career Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "65685",
+      "name": "North County Coastal Career Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32728409",
+      "name": "Glenn County Community Action Department",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "91590",
+      "name": "Alliance for Workforce Development Inc.-Oroville",
+      "fields": [
+        "hours"
       ]
     },
     {
       "id": "32710269",
       "name": "America’s Job Center of California Oxnard",
       "fields": [
-        "address"
+        "hours"
+      ]
+    },
+    {
+      "id": "32499764",
+      "name": "Palmdale AJCC-Affiliate to Antelope Valley Comprehensive AJCC",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32820043",
+      "name": "Parlier-Workforce Connection",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "31907",
+      "name": "Foothill Employment and Training Connection",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32532426",
+      "name": "Perris Youth Opportunity Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "1954",
+      "name": "Tri-Valley Career Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "73262",
+      "name": "Pomona Valley Comprehensive AJCC",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32499724",
+      "name": "Tulare County Employment Connection - Porterville",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "49632",
+      "name": "Alliance for Workforce Development Inc.( Plumas County-Quincy)",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32710272",
+      "name": "Folsom Cordova Job Center",
+      "fields": [
+        "hours"
       ]
     },
     {
       "id": "63084",
       "name": "West Valley America’s Job Center of California",
       "fields": [
-        "center type"
+        "hours"
+      ]
+    },
+    {
+      "id": "34888",
+      "name": "Job Training Center of Tehama County",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32630997",
+      "name": "EDD State of California - Redding",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "31571548",
+      "name": "Smart Workforce Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "83293",
+      "name": "RichmondWORKS",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32747896",
+      "name": "America’s Job Center of California Ridgecrest",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "75808",
+      "name": "Riverside Workforce Development Center AJCC",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32532427",
+      "name": "Rubidoux Youth Opportunity Center",
+      "fields": [
+        "hours"
       ]
     },
     {
       "id": "14199",
       "name": "America’s Job Center of California Roseville",
       "fields": [
-        "website"
+        "hours"
+      ]
+    },
+    {
+      "id": "32710274",
+      "name": "AJCC Elk Grove",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "58175",
+      "name": "Asian Resources, Inc. (ARI) AJCC",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32838272",
+      "name": "Florin AJCC",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32856105",
+      "name": "Fruitridge Community Collaborative",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32499765",
+      "name": "Greater Sacramento Urban League",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "24729",
+      "name": "Hillsdale AJCC",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "82668",
+      "name": "La Familia AJCC",
+      "fields": [
+        "hours"
       ]
     },
     {
       "id": "33873",
       "name": "Lemon Hill AJCC",
       "fields": [
-        "website"
+        "hours"
+      ]
+    },
+    {
+      "id": "13799",
+      "name": "Mark Sanders AJCC",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "81985",
+      "name": "Salinas AJCC",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32819795",
+      "name": "Salinas EDD",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "43523",
+      "name": "Mother Lode Job Training - Calaveras",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "21392",
+      "name": "East Valley America’s Job Center of California-",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32692432",
+      "name": "Metro Career Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32765907",
+      "name": "Chinatown Centralized Job Center",
+      "fields": [
+        "hours"
       ]
     },
     {
       "id": "44311",
       "name": "EDD Workforce Service - San Francisco Civic Center",
       "fields": [
-        "address"
+        "hours"
+      ]
+    },
+    {
+      "id": "32611249",
+      "name": "Goodwill Centralized Job Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32728501",
+      "name": "Human Services Agency of San Francisco",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32611230",
+      "name": "North San Jose America’s Job Center of California",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "74247",
+      "name": "San Jose Job Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32783749",
+      "name": "SLO Cal Career-San Luis Obispo",
+      "fields": [
+        "hours"
       ]
     },
     {
       "id": "32856135",
-      "name": "Orange County Workforce Solutions Center- Mobile Unit -\n\nUse this link to find location-https://www.ocworkforce-solutions.com/mobile-unit",
+      "name": "Orange County Workforce Solutions Center- Mobile Unit -",
       "fields": [
+        "hours",
         "name"
+      ]
+    },
+    {
+      "id": "32499766",
+      "name": "Santa Ana WORK Center",
+      "fields": [
+        "hours"
       ]
     },
     {
       "id": "57505",
       "name": "American Job Center of California- Santa Barbara",
       "fields": [
-        "phone"
+        "hours"
+      ]
+    },
+    {
+      "id": "51419",
+      "name": "America’s Job Center of California Workforce Resource Center",
+      "fields": [
+        "hours"
       ]
     },
     {
       "id": "32692233",
       "name": "North Bay Workforce Services",
       "fields": [
-        "website"
+        "hours"
       ]
     },
     {
       "id": "46921",
       "name": "Sonoma County Job Link",
       "fields": [
-        "website"
+        "hours"
+      ]
+    },
+    {
+      "id": "32802176",
+      "name": "Monterey County Satellite AJCC",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32499725",
+      "name": "America’s Job Center of California-Shafter",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "8506",
+      "name": "America’s Job Center of California - Simi Valley",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "494039",
+      "name": "Mother Lode Job Training - Tuolumne County",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32386586",
+      "name": "Southeast Los Angeles Americas’ Job Center of California",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "33191",
+      "name": "San Joaquin County Worknet",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "31243180",
+      "name": "San Joaquin Delta College WorkNet Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "26014",
+      "name": "El Proyecto WorkSource-OneStop, Sun Valley",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32499759",
+      "name": "NOVAworks",
+      "fields": [
+        "hours"
       ]
     },
     {
       "id": "500981",
       "name": "Alliance for Workforce Development, Inc.",
       "fields": [
-        "address"
+        "hours"
+      ]
+    },
+    {
+      "id": "80320",
+      "name": "Mother Lode Job Training - Amador",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "569",
+      "name": "Northeast San Fernando Valley AJCC",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "56630",
+      "name": "America’s Job Center of California- Taft",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32612531",
+      "name": "South Bay One-Stop Business & Career Centers - Torrance",
+      "fields": [
+        "hours"
       ]
     },
     {
       "id": "32765905",
       "name": "Tracy WorkNet Center",
       "fields": [
-        "website"
+        "hours"
+      ]
+    },
+    {
+      "id": "32692235",
+      "name": "Tulare County Employment Connection - Tulare",
+      "fields": [
+        "hours"
       ]
     },
     {
       "id": "61623",
       "name": "CareerPoint Mendocino",
       "fields": [
-        "phone"
+        "hours"
+      ]
+    },
+    {
+      "id": "509080",
+      "name": "America’s Job Center of California - Vallejo",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "51256",
+      "name": "High Desert America’s Job Center of California",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "31240582",
+      "name": "Tulare County Employment Connection - Visalia",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32819733",
+      "name": "America’s Job Center of California- Walker",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "67924",
+      "name": "Santa Cruz County, Workforce, Watsonville Career Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "31787540",
+      "name": "Smart Workforce Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "42949",
+      "name": "YoloWorks! Career Center-West Sacramento",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32765751",
+      "name": "Whittier AJCC Affiliate to Rio Hondo AJCC",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32856119",
+      "name": "Harbor Gateway WorkSource Center & AJCC",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32801254",
+      "name": "Quechan Indian Tribe",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "31320564",
+      "name": "America’s Job Center of California Winterhaven (Satellite)",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32499761",
+      "name": "YoloWorks! Career Center- Woodland",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "32855953",
+      "name": "South Valley WorkSource Center",
+      "fields": [
+        "hours"
       ]
     },
     {
       "id": "32856083",
       "name": "Smart Workforce Center",
       "fields": [
-        "address",
-        "website"
+        "hours"
+      ]
+    },
+    {
+      "id": "32783792",
+      "name": "Smart Workforce Center",
+      "fields": [
+        "hours"
+      ]
+    },
+    {
+      "id": "72003",
+      "name": "Sutter County One Stop",
+      "fields": [
+        "hours"
       ]
     }
   ],
@@ -210,13 +1289,13 @@
   "unplaced": [],
   "missing": [
     {
-      "id": "32504528",
-      "name": "Santa Clarita AJCC"
-    },
-    {
       "id": "26159",
       "name": "The Job Market"
+    },
+    {
+      "id": "32504528",
+      "name": "Santa Clarita AJCC"
     }
   ],
-  "unchanged": 153
+  "unchanged": 0
 }

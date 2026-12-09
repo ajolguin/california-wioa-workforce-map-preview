@@ -513,7 +513,7 @@
   ],
   "staffChanges": {
     "feedUrl": "https://script.google.com/macros/s/AKfycbz95iUVLWVz9AM6oG6WPPhg65l6aFLK1qig7KPXrTIWTJVM788kVhmZwcdoSWZG3V_n9Q/exec",
-    "checkedAt": "2026-12-09T05:37:41+00:00",
+    "checkedAt": "2026-12-09T05:39:23+00:00",
     "state": "ok",
     "changes": 1,
     "live": 1,
@@ -560,15 +560,15 @@
         "action": "Added to the map. Check the details are right"
       },
       {
-        "id": "32504528",
-        "name": "Santa Clarita AJCC",
+        "id": "26159",
+        "name": "The Job Market",
         "review": true,
         "problem": "No longer listed by CareerOneStop (closed, merged or renamed)",
         "action": "Still on the map. If it closed, hide it with Update the map, Hide a listing"
       },
       {
-        "id": "26159",
-        "name": "The Job Market",
+        "id": "32504528",
+        "name": "Santa Clarita AJCC",
         "review": true,
         "problem": "No longer listed by CareerOneStop (closed, merged or renamed)",
         "action": "Still on the map. If it closed, hide it with Update the map, Hide a listing"
@@ -577,7 +577,7 @@
     "unverified": []
   },
   "published": {
-    "at": "2026-12-09T05:37:41+00:00",
+    "at": "2026-12-09T05:39:23+00:00",
     "centers": 183,
     "programs": 63,
     "orientations": 76
