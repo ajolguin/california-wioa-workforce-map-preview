@@ -1,0 +1,222 @@
+{
+  "file": "AmericanJobCenterFinderResults.xlsx",
+  "sha256": "a31ea26cc316b37287f8ef56b773e1f09a0473ac5f477b0e73bc7fc809f7b514",
+  "checkedAt": "2026-12-09T05:37:39+00:00",
+  "state": "imported",
+  "importedAt": "2026-12-09T05:37:39+00:00",
+  "centers": 183,
+  "updated": [
+    {
+      "id": "32588847",
+      "name": "Alhambra AJCC - Affiliate to East LA/West San Gabriel Valley Comprehensive AJCC",
+      "fields": [
+        "phone"
+      ]
+    },
+    {
+      "id": "32710137",
+      "name": "Alliance For Workforce Development, Inc. Modoc",
+      "fields": [
+        "center type"
+      ]
+    },
+    {
+      "id": "50106",
+      "name": "SELACO Cerritos AJCC\n\nThis location will be closed from December 8 through December 21, 2026, due to a scheduled beautification project. However, all services will remain available virtually, and customers can continue to access support without interruption.",
+      "fields": [
+        "name"
+      ]
+    },
+    {
+      "id": "81936",
+      "name": "Alliance for Workforce Development, Inc.\n\nYes (In person every other Monday’s, and by appointment on other days.)",
+      "fields": [
+        "name"
+      ]
+    },
+    {
+      "id": "52759",
+      "name": "America’s Job Center of California-Delano",
+      "fields": [
+        "address"
+      ]
+    },
+    {
+      "id": "32890916",
+      "name": "EDD WSB Eureka Office",
+      "fields": [
+        "phone",
+        "website"
+      ]
+    },
+    {
+      "id": "32873891",
+      "name": "Humboldt Workforce Coalition",
+      "fields": [
+        "website"
+      ]
+    },
+    {
+      "id": "32747760",
+      "name": "Hemet Workforce Development Center AJCC\n\n10/21/26-The center has experienced a power outage with no estimated repair time. Virtual services will be available.",
+      "fields": [
+        "name"
+      ]
+    },
+    {
+      "id": "18320",
+      "name": "America’s Job Center of California - Lamont",
+      "fields": [
+        "phone"
+      ]
+    },
+    {
+      "id": "32873990",
+      "name": "Lodi WorkNet Center",
+      "fields": [
+        "website"
+      ]
+    },
+    {
+      "id": "32802093",
+      "name": "LBWIN Adult Career Services Center",
+      "fields": [
+        "website"
+      ]
+    },
+    {
+      "id": "47604",
+      "name": "Prospero at Breaking Barriers",
+      "fields": [
+        "center type",
+        "name",
+        "phone",
+        "website"
+      ]
+    },
+    {
+      "id": "32728336",
+      "name": "America’s Job Center of California Mammoth Lakes",
+      "fields": [
+        "website"
+      ]
+    },
+    {
+      "id": "59590",
+      "name": "American Job Center of California-Oakland",
+      "fields": [
+        "website"
+      ]
+    },
+    {
+      "id": "32710269",
+      "name": "America’s Job Center of California Oxnard",
+      "fields": [
+        "address"
+      ]
+    },
+    {
+      "id": "63084",
+      "name": "West Valley America’s Job Center of California",
+      "fields": [
+        "center type"
+      ]
+    },
+    {
+      "id": "14199",
+      "name": "America’s Job Center of California Roseville",
+      "fields": [
+        "website"
+      ]
+    },
+    {
+      "id": "33873",
+      "name": "Lemon Hill AJCC",
+      "fields": [
+        "website"
+      ]
+    },
+    {
+      "id": "44311",
+      "name": "EDD Workforce Service - San Francisco Civic Center",
+      "fields": [
+        "address"
+      ]
+    },
+    {
+      "id": "32856135",
+      "name": "Orange County Workforce Solutions Center- Mobile Unit -\n\nUse this link to find location-https://www.ocworkforce-solutions.com/mobile-unit",
+      "fields": [
+        "name"
+      ]
+    },
+    {
+      "id": "57505",
+      "name": "American Job Center of California- Santa Barbara",
+      "fields": [
+        "phone"
+      ]
+    },
+    {
+      "id": "32692233",
+      "name": "North Bay Workforce Services",
+      "fields": [
+        "website"
+      ]
+    },
+    {
+      "id": "46921",
+      "name": "Sonoma County Job Link",
+      "fields": [
+        "website"
+      ]
+    },
+    {
+      "id": "500981",
+      "name": "Alliance for Workforce Development, Inc.",
+      "fields": [
+        "address"
+      ]
+    },
+    {
+      "id": "32765905",
+      "name": "Tracy WorkNet Center",
+      "fields": [
+        "website"
+      ]
+    },
+    {
+      "id": "61623",
+      "name": "CareerPoint Mendocino",
+      "fields": [
+        "phone"
+      ]
+    },
+    {
+      "id": "32856083",
+      "name": "Smart Workforce Center",
+      "fields": [
+        "address",
+        "website"
+      ]
+    }
+  ],
+  "added": [
+    {
+      "id": "cos-martinez-adult-education-94533",
+      "name": "Martinez Adult Education"
+    }
+  ],
+  "unplaced": [],
+  "missing": [
+    {
+      "id": "32504528",
+      "name": "Santa Clarita AJCC"
+    },
+    {
+      "id": "26159",
+      "name": "The Job Market"
+    }
+  ],
+  "unchanged": 153
+}
