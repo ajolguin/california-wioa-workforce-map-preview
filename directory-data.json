@@ -4707,19 +4707,6 @@
   ],
   "orientations": [
     {
-      "id": "oc-workforce-solutions-2026-12-09-1000",
-      "sourceId": "oc-workforce-solutions",
-      "name": "Career Services Information Session",
-      "type": "Orientation",
-      "venue": "OC Workforce Solutions",
-      "county": "Orange County",
-      "sourceUrl": "https://www.ocworkforcesolutions.com/event-details/career-services-information-session-2026-12-09-10-00",
-      "when": "10–10:30 a.m. PT",
-      "date": "2026-12-09",
-      "endsAt": "2026-12-09T10:30:00-08:00",
-      "delivery": "Online"
-    },
-    {
       "id": "crcd-vernon-central-2026-12-10-1000",
       "sourceId": "crcd-vernon-central",
       "name": "WIOA Orientation",
@@ -5245,6 +5232,24 @@
       "delivery": "Online"
     },
     {
+      "id": "crcd-vernon-central-2027-01-07-1000",
+      "sourceId": "crcd-vernon-central",
+      "name": "WIOA Orientation",
+      "type": "Orientation",
+      "venue": "Vernon-Central/LATTC WorkSource Center",
+      "county": "Los Angeles County",
+      "sourceUrl": "https://coalitionrcd.org/event/workforce-development-for-adults-orientation/2027-01-07/",
+      "when": "10 a.m.–12 p.m. PT",
+      "date": "2027-01-07",
+      "endsAt": "2027-01-07T12:00:00-08:00",
+      "delivery": "In person",
+      "address": "400 W. Washington Blvd., Tom Bradley Center for Student Life",
+      "city": "Los Angeles",
+      "zip": "90015",
+      "lat": 34.033161,
+      "lng": -118.269646
+    },
+    {
       "id": "sonoma-job-link-2027-01-07-1100",
       "sourceId": "sonoma-job-link",
       "name": "Orientacíon De Job Link",
@@ -5689,6 +5694,19 @@
       "zip": "94520",
       "lat": 38.013993,
       "lng": -122.024594
+    },
+    {
+      "id": "ebw-oakland-virtual-2027-02-10-1400",
+      "sourceId": "ebw-oakland-virtual",
+      "name": "Virtual WIOA Orientation",
+      "type": "Orientation",
+      "venue": "Oakland Career Center West & Downtown",
+      "county": "Alameda County",
+      "sourceUrl": "https://www.eastbayworks.com/events/opic-wioa-orientation-wednesday-at-2pm-via-zoom/",
+      "when": "2 p.m. PT",
+      "date": "2027-02-10",
+      "endsAt": "2027-02-10T14:00:00-08:00",
+      "delivery": "Online"
     },
     {
       "id": "sonoma-job-link-2027-02-11-1100",
