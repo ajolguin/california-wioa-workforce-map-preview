@@ -1,1520 +1,1520 @@
 {
-  "checkedAt": "2026-12-09T23:59:17+00:00",
+  "checkedAt": "2026-12-10T20:00:14+00:00",
   "links": {
     "http://edd.ca.gov": {
       "state": "unverified",
       "code": 403,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0
     },
     "https://edd.ca.gov/": {
       "state": "unverified",
       "code": 403,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
       "lastOkAt": "2026-12-09T03:27:47+00:00"
     },
     "https://edd.ca.gov/en/jobs_and_training/TCLobby/": {
       "state": "unverified",
       "code": 403,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
       "lastOkAt": "2026-12-09T03:27:47+00:00"
     },
     "https://edd.ca.gov/office_locator/": {
       "state": "unverified",
       "code": 403,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
       "lastOkAt": "2026-12-09T03:27:47+00:00"
     },
     "http://humboldtgov.org/EcDev": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "http://prosperoworkforce.com": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "http://www.colusa1stop.org/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "http://www.sjcworknet.org": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://sjcworknet.org/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.sjcworknet.org/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "http://www.thesmartcenter.biz": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.thesmartcenter.biz/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://211sj.org/v2-detail/?idServiceAtLocation=70921374": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://afwd.org": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://afwd.org/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://alameda.edu/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://asianresources.org/job-center-services/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://burbanklibrary.org/jobconnect": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://ccc.ca.gov/join-the-ccc/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://ccc.ca.gov/locations/Camarillo/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://ccc.ca.gov/locations/chico/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://ccc.ca.gov/locations/delta/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://ccc.ca.gov/locations/fortuna/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://ccc.ca.gov/locations/fresno/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://ccc.ca.gov/locations/greenwood/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://ccc.ca.gov/locations/inland-empire/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://ccc.ca.gov/locations/los-angeles/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://ccc.ca.gov/locations/los-padres/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://ccc.ca.gov/locations/los-pinos/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://ccc.ca.gov/locations/magalia/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://ccc.ca.gov/locations/mendocino/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://ccc.ca.gov/locations/monterey-bay/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://ccc.ca.gov/locations/norwalk/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://ccc.ca.gov/locations/placer/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://ccc.ca.gov/locations/pomona/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://ccc.ca.gov/locations/redding/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://ccc.ca.gov/locations/sacramento/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://ccc.ca.gov/locations/salinas/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://ccc.ca.gov/locations/san-diego/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://ccc.ca.gov/locations/santa-maria/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://ccc.ca.gov/locations/siskiyou/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://ccc.ca.gov/locations/solano/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://ccc.ca.gov/locations/tahoe/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://ccc.ca.gov/locations/vista/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://coalitionrcd.org/get-involved/work-at-crcd/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://corpsnet.cclb-corps.org/portal/CCLBYouthBuildApplication.aspx": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://cvcorps.org/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://edenareaonestop.org/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://egace.egusd.net/Job-Center/Job-Center/index.html": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://enroll.jobcorps.gov/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://ewdd.lacity.gov/": {
       "state": "ok",
       "code": 200,
       "movedTo": "https://cid.lacity.gov/",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://farmworkersinstitute.org/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://fresnoeoc.org/lcc-application/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://fresnoeoc.org/lcc/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://fwdbworks.org/wp/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://goldensierra.com/help-for-job-seekers/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://gwvsb.org/youth-services/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://hubcities.org/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://inlandempire.jobcorps.gov": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://joblink.sonomacounty.gov/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://johnmuircs.com/school-site/rancho-cielo-youthbuild/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://jvs-socal.org/veteran-services/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://lfcd.org/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://longbeach.gov/edo/talent-workforce/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://longbeach.gov/edo/talent-workforce/youth-services/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://longbeach.gov/edo/talent-workforce/youth-services/wioa-youth/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://longbeach.jobcorps.gov/campus-life": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://longbeach.jobcorps.gov/connect-with-job-corps": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://losangeles.jobcorps.gov": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://mae.martinezusd.net/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://monroviaadultschool.com/programs/job-development": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://montereycountyworks.com/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://montereycountyworks.com/our-locations/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://mountainsfoundation.org/programs/urban-conservation-corps/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://nationsfinest.org/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://novaworks.org/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://occorps.org/who-we-are/mission-vision/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://onestop.yubacoe.org/": {
       "state": "unverified",
       "code": 403,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0
     },
     "https://pacela.org/our-work/employment/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://rivcoworkforce.org/": {
       "state": "unverified",
       "code": 403,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0
     },
     "https://sacramento.jobcorps.gov/campus-life": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://sacramento.jobcorps.gov/connect-with-job-corps": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://sacramentoworks.org/job-centers/?view=list": {
       "state": "broken",
       "code": "redirects to an empty placeholder site",
       "movedTo": "https://www.seta.net/wp-signup.php?new=sacramentoworks.org",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
-      "failures": 2,
-      "countedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
+      "failures": 3,
+      "countedAt": "2026-12-10T20:00:14+00:00",
       "since": "2026-12-09T03:27:09+00:00"
     },
     "https://sacworks.seta.net/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://sacworks.seta.net/job-seekers/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://sandiego.jobcorps.gov": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://sanjose.jobcorps.gov": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://sbcjobs.org/programs-services/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://sfgoodwill.org/careers/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://slocalcareers.org": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://solanoemployment.org": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://treasureisland.jobcorps.gov": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://unitycouncil.org/program/career-center/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://urbancorpssd.org/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://verdugoworks.com/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://wlcac.org/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://workforce.ocgov.com": {
       "state": "ok",
       "code": 200,
       "movedTo": "https://workforce.oc.gov/",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://workforce.org/career-centers/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://workforce.org/jobseekers": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://workforce.org/training-wioa/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.workforce.org/career-centers/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://workforce.sbcounty.gov/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://workforce.venturacounty.gov/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://workforcescc.com/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://workforceventuracounty.org": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://worknetmerced.com/": {
       "state": "ok",
       "code": 200,
       "movedTo": "https://www.prosperoworkforce.com/",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.ace4change.org/youthbuild": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.ajcc.lacounty.gov": {
       "state": "unverified",
       "code": 403,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0
     },
     "https://www.ajcc.lacounty.gov/": {
       "state": "unverified",
       "code": 403,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0
     },
     "https://www.americasjobcenterofkern.com": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.americasjobcenterofkern.com/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.americasjobcenterofkern.com/ and www.employerstrainingresource.com/": {
       "state": "broken",
       "code": "not a valid web address",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
-      "failures": 2,
-      "countedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
+      "failures": 3,
+      "countedAt": "2026-12-10T20:00:14+00:00",
       "since": "2026-12-09T03:27:09+00:00"
     },
     "https://www.americasjobcenterofkern.com/contact-locations.asp": {
       "state": "unverified",
       "code": 403,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0
     },
     "https://www.americasjobcenterofkern.com/jobseeker/": {
       "state": "unverified",
       "code": 403,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0
     },
     "https://www.anaheim.net/6117/Anaheim-Workforce-Connection": {
       "state": "unverified",
       "code": 403,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0
     },
     "https://www.ayela.org/": {
       "state": "unverified",
       "code": 403,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0
     },
     "https://www.cclb-corps.org/contact-locations": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.cclb-corps.org/programs": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.ccnorthbay.org/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.cflckids.org/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.chybacharter.com/Enrollment/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.ci.richmond.ca.us/661/RichmondWORKS": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.ci.richmond.ca.us/ArchiveCenter/ViewFile/Item/17249": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.countyofglenn.net/government/departments/health-human-services/community-action": {
       "state": "unverified",
       "code": 403,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0
     },
     "https://www.countyofsb.org/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.countyofsb.org/1908/Americas-Job-Centers-of-California-AJCC": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.cset.org/sequoia-community-corps": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.dol.gov/sites/dolgov/files/ETA/youth/pdfs/2023YB.pdf#page=16": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.dol.gov/sites/dolgov/files/ETA/youth/pdfs/2024YB.pdf#page=11": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.dol.gov/sites/dolgov/files/ETA/youth/pdfs/2024YB.pdf#page=13": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.eastbayworks.com/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.eastbayworks.com/job-seekers/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.eastbayworks.com/locations/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.elproyecto.us/worksource-center-sun-valley-2/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.employerstrainingresource.com": {
       "state": "unverified",
       "code": 403,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0
     },
     "https://www.employmentconnect.org/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.entrenousempower.org/apply/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.facebook.com/JobTrainingCenterTehama": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.gohumco.com/359/The-Job-Market": {
       "state": "ok",
       "code": 200,
       "movedTo": "https://humboldtgov.org/359/EmployeeVolunteer-Safety-and-Workers-Com",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.greatervalleycc.org/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.gsul.org/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.inspire2together.com/youthbuild": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.ivworkforce.com/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.lacorps.org/contact": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.lacorps.org/funding-disclosures": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.lacorps.org/get-involved": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.maderaworkforce.org/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.mcscalifornia.com/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.mcscalifornia.com/americas-job-center-of-california/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.mljt.org/job-seeker-services": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.morenovalleybusiness.com/workforce/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.ocworkforcesolutions.com": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.ocworkforcesolutions.com/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.ocworkforcesolutions.com/mobile-unit": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.ohlone.edu/careercenter": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.ranchocieloyc.org/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.saccorps.org/contact-3": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.santa-ana.org/departments/santa-ana-work-center/": {
       "state": "ok",
       "code": 200,
       "movedTo": "https://santa-ana.gov/departments/santa-ana-work-center/",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.sbwib.org/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.selacowdb.com/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.selfhelpelderly.org/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.seta.net/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.sf.gov/departments--office-economic-and-workforce-development--workforce-development-division": {
       "state": "ok",
       "code": 202,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.sfhsa.org/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.sgvcorps.org/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.sjcccs.org/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.sjcoe.org/schools/bfa-youthbuild": {
       "state": "unverified",
       "code": 403,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0
     },
     "https://www.southbay1stop.org/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.southbay1stop.org/torrance-1-stop-1": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.stanworkforce.com/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.sutteronestop.com/": {
-      "state": "unverified",
-      "code": "timed out",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "state": "ok",
+      "code": 200,
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T03:27:47+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.thefccp.org/employment/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.trivalleycareercenter.org/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.wojrc.org/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.work2future.org/coaching/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.workforce-connection.com/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.workforcealliancenorthbay.org/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.yep.org/contact/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.yep.org/how-you-join/young-adult-application/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.yoloworks.org/vosnet/Default.aspx": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.youthbuildcharter.org/apps/pages/canogaparksite": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.youthbuildcharter.org/apps/pages/comptonsite": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.youthbuildcharter.org/apps/pages/morenovalleysite": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://www.youthbuildcharter.org/apps/pages/southlasite": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     },
     "https://youthbuild.org/our-programs/featured-programs/": {
       "state": "ok",
       "code": 200,
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "failures": 0,
-      "lastOkAt": "2026-12-09T23:59:17+00:00"
+      "lastOkAt": "2026-12-10T20:00:14+00:00"
     }
   },
   "liveIn": {
     "ccc-camarillo": {
       "name": "California Conservation Corps Camarillo Center",
       "source": "https://ccc.ca.gov/locations/",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "official": "Residential",
       "state": "confirmed"
     },
     "ccc-los-padres": {
       "name": "California Conservation Corps Los Padres Center",
       "source": "https://ccc.ca.gov/locations/",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "official": "Residential",
       "state": "confirmed"
     },
     "ccc-chico": {
       "name": "California Conservation Corps Chico Center",
       "source": "https://ccc.ca.gov/locations/",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "official": "Non-residential",
       "state": "confirmed"
     },
     "ccc-delta": {
       "name": "California Conservation Corps Delta Center",
       "source": "https://ccc.ca.gov/locations/",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "official": "Residential",
       "state": "confirmed"
     },
     "ccc-fortuna": {
       "name": "California Conservation Corps Fortuna Center",
       "source": "https://ccc.ca.gov/locations/",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "official": "Residential",
       "state": "confirmed"
     },
     "ccc-fresno": {
       "name": "California Conservation Corps Fresno Center",
       "source": "https://ccc.ca.gov/locations/",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "official": "Non-residential",
       "state": "confirmed"
     },
     "ccc-greenwood": {
       "name": "California Conservation Corps Greenwood Center",
       "source": "https://ccc.ca.gov/locations/greenwood/",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "state": "closed",
       "note": "The official page says no Corpsmembers are assigned there yet (under construction)"
     },
     "ccc-inland-empire": {
       "name": "California Conservation Corps Inland Empire Center",
       "source": "https://ccc.ca.gov/locations/",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "official": "Non-residential",
       "state": "confirmed"
     },
     "ccc-los-angeles": {
       "name": "California Conservation Corps Los Angeles Center",
       "source": "https://ccc.ca.gov/locations/",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "official": "Non-residential",
       "state": "confirmed"
     },
     "ccc-los-pinos": {
       "name": "California Conservation Corps Los Piños Center",
       "source": "https://ccc.ca.gov/locations/",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "official": "Residential",
       "state": "confirmed"
     },
     "ccc-magalia": {
       "name": "California Conservation Corps Magalia Center",
       "source": "https://ccc.ca.gov/locations/",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "official": "Residential",
       "state": "confirmed"
     },
     "ccc-mendocino": {
       "name": "California Conservation Corps Mendocino Center",
       "source": "https://ccc.ca.gov/locations/",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "official": "Residential",
       "state": "confirmed"
     },
     "ccc-monterey-bay": {
       "name": "California Conservation Corps Monterey Bay Center",
       "source": "https://ccc.ca.gov/locations/",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "official": "Non-residential",
       "state": "confirmed"
     },
     "ccc-norwalk": {
       "name": "California Conservation Corps Norwalk Center",
       "source": "https://ccc.ca.gov/locations/",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "official": "Non-residential",
       "state": "confirmed"
     },
     "ccc-placer": {
       "name": "California Conservation Corps Placer Center",
       "source": "https://ccc.ca.gov/locations/",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "official": "Residential",
       "state": "confirmed"
     },
     "ccc-pomona": {
       "name": "California Conservation Corps Pomona Center",
       "source": "https://ccc.ca.gov/locations/",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "official": "Non-residential",
       "state": "confirmed"
     },
     "ccc-redding": {
       "name": "California Conservation Corps Redding Center",
       "source": "https://ccc.ca.gov/locations/",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "official": "Non-residential",
       "state": "confirmed"
     },
     "ccc-sacramento": {
       "name": "California Conservation Corps Sacramento Center",
       "source": "https://ccc.ca.gov/locations/",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "official": "Non-residential",
       "state": "confirmed"
     },
     "ccc-salinas": {
       "name": "California Conservation Corps Salinas Center",
       "source": "https://ccc.ca.gov/locations/",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "official": "Non-residential",
       "state": "confirmed"
     },
     "ccc-san-diego": {
       "name": "California Conservation Corps San Diego Center",
       "source": "https://ccc.ca.gov/locations/",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "official": "Non-residential",
       "state": "confirmed"
     },
     "ccc-santa-maria": {
       "name": "California Conservation Corps Santa Maria Center",
       "source": "https://ccc.ca.gov/locations/",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "official": "Non-residential",
       "state": "confirmed"
     },
     "ccc-siskiyou": {
       "name": "California Conservation Corps Siskiyou Center",
       "source": "https://ccc.ca.gov/locations/",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "official": "Non-residential",
       "state": "confirmed"
     },
     "ccc-solano": {
       "name": "California Conservation Corps Solano Center",
       "source": "https://ccc.ca.gov/locations/",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "official": "Non-residential",
       "state": "confirmed"
     },
     "ccc-tahoe": {
       "name": "California Conservation Corps Tahoe Center",
       "source": "https://ccc.ca.gov/locations/",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "official": "Residential",
       "state": "confirmed"
     },
     "ccc-vista": {
       "name": "California Conservation Corps Vista Center",
       "source": "https://ccc.ca.gov/locations/",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "official": "Non-residential",
       "state": "confirmed"
     },
     "job-corps-long-beach": {
       "name": "Long Beach Job Corps Center",
       "source": "https://longbeach.jobcorps.gov/campus-life",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "official": "Residential",
       "state": "confirmed"
     },
     "job-corps-sacramento": {
       "name": "Sacramento Job Corps Center",
       "source": "https://sacramento.jobcorps.gov/campus-life",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "official": "Residential",
       "state": "confirmed"
     },
     "job-corps-inlandempire": {
       "name": "Inland Empire Job Corps Center",
       "source": "https://inlandempire.jobcorps.gov/campus-life",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "official": "Residential",
       "state": "confirmed"
     },
     "job-corps-losangeles": {
       "name": "Los Angeles Job Corps Center",
       "source": "https://losangeles.jobcorps.gov/campus-life",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "official": "Residential",
       "state": "confirmed"
     },
     "job-corps-sandiego": {
       "name": "San Diego Job Corps Center",
       "source": "https://sandiego.jobcorps.gov/campus-life",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "official": "Residential",
       "state": "confirmed"
     },
     "job-corps-sanjose": {
       "name": "San Jose Job Corps Center",
       "source": "https://sanjose.jobcorps.gov/campus-life",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "official": "Residential",
       "state": "confirmed"
     },
     "job-corps-treasureisland": {
       "name": "Treasure Island Job Corps Center",
       "source": "https://treasureisland.jobcorps.gov/campus-life",
-      "checkedAt": "2026-12-09T23:59:17+00:00",
+      "checkedAt": "2026-12-10T20:00:14+00:00",
       "official": "Residential",
       "state": "confirmed"
     }
