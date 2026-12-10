@@ -4707,19 +4707,6 @@
   ],
   "orientations": [
     {
-      "id": "ebw-oakland-virtual-2026-12-09-1400",
-      "sourceId": "ebw-oakland-virtual",
-      "name": "Virtual WIOA Orientation",
-      "type": "Orientation",
-      "venue": "Oakland Career Center West & Downtown",
-      "county": "Alameda County",
-      "sourceUrl": "https://www.eastbayworks.com/events/opic-wioa-orientation-wednesday-at-2pm-via-zoom/",
-      "when": "2 p.m. PT",
-      "date": "2026-12-09",
-      "endsAt": "2026-12-09T14:00:00-08:00",
-      "delivery": "Online"
-    },
-    {
       "id": "oc-workforce-solutions-2026-12-09-1000",
       "sourceId": "oc-workforce-solutions",
       "name": "Career Services Information Session",

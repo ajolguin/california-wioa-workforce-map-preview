@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "publishedAt": "2026-12-09T19:13:42+00:00",
+  "publishedAt": "2026-12-10T00:00:10+00:00",
   "centers": [
     {
       "id": "27358",
@@ -132,7 +132,6 @@
       "zip": "93307",
       "phone": "661-325-4473(HIRE) or 661-336-6912",
       "email": "etrweb@kerncounty.com",
-      "website": "https://www.americasjobcenterofkern.com/ and www.employerstrainingresource.com/",
       "lat": 35.346757,
       "lng": -118.985217,
       "county": "Kern County",
@@ -2566,7 +2565,6 @@
       "zip": "95820",
       "phone": "916-452-3601",
       "email": "info@lafcc.org",
-      "website": "https://sacramentoworks.org/job-centers/?view=list",
       "lat": 38.526679,
       "lng": -121.469859,
       "county": "Sacramento County",
@@ -4691,19 +4689,6 @@
     }
   ],
   "orientations": [
-    {
-      "id": "ebw-oakland-virtual-2026-12-09-1400",
-      "sourceId": "ebw-oakland-virtual",
-      "name": "Virtual WIOA Orientation",
-      "type": "Orientation",
-      "venue": "Oakland Career Center West & Downtown",
-      "county": "Alameda County",
-      "sourceUrl": "https://www.eastbayworks.com/events/opic-wioa-orientation-wednesday-at-2pm-via-zoom/",
-      "when": "2 p.m. PT",
-      "date": "2026-12-09",
-      "endsAt": "2026-12-09T14:00:00-08:00",
-      "delivery": "Online"
-    },
     {
       "id": "oc-workforce-solutions-2026-12-09-1000",
       "sourceId": "oc-workforce-solutions",
