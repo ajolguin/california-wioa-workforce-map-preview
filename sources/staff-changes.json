@@ -2,5 +2,5 @@
   "about": "Where the master workbook publishes its Map feed tab (File > Share > Publish to web > Map feed > CSV). scripts/publish_map.py reads it on every run and keeps the last good copy here.",
   "feedUrl": "https://script.google.com/macros/s/AKfycbz95iUVLWVz9AM6oG6WPPhg65l6aFLK1qig7KPXrTIWTJVM788kVhmZwcdoSWZG3V_n9Q/exec",
   "lastGood": "change_id,action,kind,target_id,name,pathway,residential,address,address2,city,zip,county,lat,lng,phone,website,apply_url,date,start,end,delivery,venue,submitted\nchg-20261208-983310,fix,listing,32728336,,,,,,,,,,,,https://www.monocounty.ca.gov/1302/Workforce-Services,,,,,,,2026-12-09T05:17:51.278Z\n",
-  "lastGoodAt": "2026-12-11T06:43:42+00:00"
+  "lastGoodAt": "2026-12-11T14:59:14+00:00"
 }
