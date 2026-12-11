@@ -2,7 +2,7 @@
   "sources": {
     "antelope-valley": {
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-11T00:58:15Z",
+      "lastSuccessAt": "2026-12-11T05:58:12Z",
       "organizer": "Antelope Valley AJCC (America's Job Center of California)",
       "county": "Los Angeles County",
       "adapter": "tribe",
@@ -10,7 +10,7 @@
       "centerIds": [
         "51054"
       ],
-      "lastAttemptAt": "2026-12-11T00:58:15Z",
+      "lastAttemptAt": "2026-12-11T05:58:12Z",
       "status": "ok",
       "upcoming": 11,
       "lastError": null,
@@ -21,7 +21,7 @@
     },
     "sonoma-job-link": {
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-11T00:58:15Z",
+      "lastSuccessAt": "2026-12-11T05:58:12Z",
       "organizer": "Sonoma County Job Link",
       "county": "Sonoma County",
       "adapter": "jsonld",
@@ -30,7 +30,7 @@
         "46921",
         "32692233"
       ],
-      "lastAttemptAt": "2026-12-11T00:58:15Z",
+      "lastAttemptAt": "2026-12-11T05:58:12Z",
       "status": "ok",
       "upcoming": 22,
       "lastError": null,
@@ -38,7 +38,7 @@
     },
     "fwdb-pasadena": {
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-11T00:58:15Z",
+      "lastSuccessAt": "2026-12-11T05:58:12Z",
       "organizer": "Foothill Workforce Development Board",
       "county": "Los Angeles County",
       "adapter": "tribe",
@@ -46,7 +46,7 @@
       "centerIds": [
         "31907"
       ],
-      "lastAttemptAt": "2026-12-11T00:58:15Z",
+      "lastAttemptAt": "2026-12-11T05:58:12Z",
       "status": "ok",
       "upcoming": 9,
       "lastError": null,
@@ -54,7 +54,7 @@
     },
     "crcd-vernon-central": {
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-11T00:58:15Z",
+      "lastSuccessAt": "2026-12-11T05:58:12Z",
       "organizer": "Coalition for Responsible Community Development",
       "county": "Los Angeles County",
       "adapter": "tribe",
@@ -62,7 +62,7 @@
       "centerIds": [
         "32747789"
       ],
-      "lastAttemptAt": "2026-12-11T00:58:15Z",
+      "lastAttemptAt": "2026-12-11T05:58:12Z",
       "status": "ok",
       "upcoming": 9,
       "lastError": null,
@@ -72,7 +72,7 @@
     },
     "ebw-concord-wioa": {
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-11T00:58:15Z",
+      "lastSuccessAt": "2026-12-11T05:58:12Z",
       "organizer": "Contra Costa County Workforce Development Board (Rubicon Programs)",
       "county": "Contra Costa County",
       "adapter": "mec",
@@ -80,7 +80,7 @@
       "centerIds": [
         "77005"
       ],
-      "lastAttemptAt": "2026-12-11T00:58:15Z",
+      "lastAttemptAt": "2026-12-11T05:58:12Z",
       "status": "ok",
       "upcoming": 2,
       "lastError": null,
@@ -88,7 +88,7 @@
     },
     "ebw-oakland-virtual": {
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-11T00:58:15Z",
+      "lastSuccessAt": "2026-12-11T05:58:12Z",
       "organizer": "Oakland Private Industry Council",
       "county": "Alameda County",
       "adapter": "mec",
@@ -97,7 +97,7 @@
         "32747961",
         "32765942"
       ],
-      "lastAttemptAt": "2026-12-11T00:58:15Z",
+      "lastAttemptAt": "2026-12-11T05:58:12Z",
       "status": "ok",
       "upcoming": 9,
       "lastError": null,
@@ -106,13 +106,13 @@
     },
     "ebw-martinez-wioa": {
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-11T00:58:15Z",
+      "lastSuccessAt": "2026-12-11T05:58:12Z",
       "organizer": "Rubicon Programs (Contra Costa AJCC)",
       "county": "Contra Costa County",
       "adapter": "mec",
       "url": "https://www.eastbayworks.com/events/wioa-information-sessions-event/",
       "centerIds": [],
-      "lastAttemptAt": "2026-12-11T00:58:15Z",
+      "lastAttemptAt": "2026-12-11T05:58:12Z",
       "status": "ok",
       "upcoming": 0,
       "lastError": null,
@@ -123,7 +123,7 @@
     },
     "oc-workforce-solutions": {
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-11T00:58:15Z",
+      "lastSuccessAt": "2026-12-11T05:58:12Z",
       "organizer": "OC Workforce Solutions (Orange County Development Board)",
       "county": "Orange County",
       "adapter": "sitemap",
@@ -133,7 +133,7 @@
         "32728338",
         "32856135"
       ],
-      "lastAttemptAt": "2026-12-11T00:58:15Z",
+      "lastAttemptAt": "2026-12-11T05:58:12Z",
       "status": "ok",
       "upcoming": 10,
       "lastError": null,
@@ -141,7 +141,7 @@
     },
     "santa-ana-work-center": {
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-11T00:58:15Z",
+      "lastSuccessAt": "2026-12-11T05:58:12Z",
       "organizer": "City of Santa Ana WORK Center",
       "county": "Orange County",
       "adapter": "ics",
@@ -149,7 +149,7 @@
       "centerIds": [
         "32499766"
       ],
-      "lastAttemptAt": "2026-12-11T00:58:15Z",
+      "lastAttemptAt": "2026-12-11T05:58:12Z",
       "status": "ok",
       "upcoming": 0,
       "lastError": null,
@@ -157,7 +157,7 @@
     },
     "watch-oakland-pic": {
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-11T00:58:15Z",
+      "lastSuccessAt": "2026-12-11T05:58:12Z",
       "organizer": "Oakland Private Industry Council",
       "county": "Alameda County",
       "adapter": "watch",
@@ -165,14 +165,14 @@
       "centerIds": [
         "32747961"
       ],
-      "lastAttemptAt": "2026-12-11T00:58:15Z",
+      "lastAttemptAt": "2026-12-11T05:58:12Z",
       "backsListings": [
         "oakland-in-person"
       ],
       "watch": {
         "hash": "1ca61ab3c250f7e1",
         "excerpt": "be an Oakland resident You must be willing to be evaluated prior to consideration for training in the career path or area of interest. What do I do next? To learn more, attend one of our Workforce Innovation and Opportunity Act (W.I.O.A.) Orientation/Enrollment Sessions When: 3rd Tuesday of every month at 1:00PM. Sign in at the reception desk 30 minutes prior to the start and be prepared to stay for up to 3 hours for each session Where: 1720 Broadway Ave 3rd Floor/Oakland, CA 94607 For",
-        "checkedAt": "2026-12-11T00:58:15Z",
+        "checkedAt": "2026-12-11T05:58:12Z",
         "baselineHash": "1ca61ab3c250f7e1",
         "baselineExcerpt": "be an Oakland resident You must be willing to be evaluated prior to consideration for training in the career path or area of interest. What do I do next? To learn more, attend one of our Workforce Innovation and Opportunity Act (W.I.O.A.) Orientation/Enrollment Sessions When: 3rd Tuesday of every month at 1:00PM. Sign in at the reception desk 30 minutes prior to the start and be prepared to stay for up to 3 hours for each session Where: 1720 Broadway Ave 3rd Floor/Oakland, CA 94607 For",
         "baselineAt": "2026-12-07T23:40:36Z"
@@ -183,7 +183,7 @@
     },
     "watch-unity-council": {
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-11T00:58:15Z",
+      "lastSuccessAt": "2026-12-11T05:58:12Z",
       "organizer": "The Unity Council",
       "county": "Alameda County",
       "adapter": "watch",
@@ -192,12 +192,12 @@
         "31255880",
         "59590"
       ],
-      "lastAttemptAt": "2026-12-11T00:58:15Z",
+      "lastAttemptAt": "2026-12-11T05:58:12Z",
       "backsListings": [],
       "watch": {
         "hash": "8406cca1c828a79f",
         "excerpt": "hone at (510) 535-6101 or email careercenter@unitycouncil.org Hours : Our staff offers services over the phone or in-person appointments Monday to Friday, 9:00 AM – 5:00 PM. To know more about us and receive the services, attend one of our orientations! In Spanish: Mond ays at 2:00 PM In English: Wednesdays at 2:00PM The Workforce Innovation Opportunity Act What is WIOA? The Workforce Innovation and Opportunity Act (WIOA) passed into law on July 22, 2014. WIOA is designed to help job se",
-        "checkedAt": "2026-12-11T00:58:15Z",
+        "checkedAt": "2026-12-11T05:58:12Z",
         "baselineHash": "8406cca1c828a79f",
         "baselineExcerpt": "hone at (510) 535-6101 or email careercenter@unitycouncil.org Hours : Our staff offers services over the phone or in-person appointments Monday to Friday, 9:00 AM – 5:00 PM. To know more about us and receive the services, attend one of our orientations! In Spanish: Mond ays at 2:00 PM In English: Wednesdays at 2:00PM The Workforce Innovation Opportunity Act What is WIOA? The Workforce Innovation and Opportunity Act (WIOA) passed into law on July 22, 2014. WIOA is designed to help job se",
         "baselineAt": "2026-12-07T23:40:36Z"
@@ -208,7 +208,7 @@
     },
     "watch-monterey": {
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-11T00:58:15Z",
+      "lastSuccessAt": "2026-12-11T05:58:12Z",
       "organizer": "Monterey County Works",
       "county": "Monterey County",
       "adapter": "watch",
@@ -218,14 +218,14 @@
         "32802176",
         "32819958"
       ],
-      "lastAttemptAt": "2026-12-11T00:58:15Z",
+      "lastAttemptAt": "2026-12-11T05:58:12Z",
       "backsListings": [
         "monterey-wioa-online"
       ],
       "watch": {
         "hash": "bc5da80d4e8184c5",
         "excerpt": "WIOA Online Orientation | Monterey County Works Job Seekers WIOA Online Orientation We are here to help you succeed! Employers are interested in finding the right person with the right attitude and skills. Our staff at our America’s Job Center of California can help with career planning, assessments, training, and re-entry into the workforce. We have workshops, training programs, resume tools, and more – all at no cost – to help you with your job search effort. We are here to help you become job-ready and develop the skills you need. Virtual WIOA Orientation Watch the virtual WIOA Orientation Video",
-        "checkedAt": "2026-12-11T00:58:15Z",
+        "checkedAt": "2026-12-11T05:58:12Z",
         "baselineHash": "bc5da80d4e8184c5",
         "baselineExcerpt": "WIOA Online Orientation | Monterey County Works Job Seekers WIOA Online Orientation We are here to help you succeed! Employers are interested in finding the right person with the right attitude and skills. Our staff at our America’s Job Center of California can help with career planning, assessments, training, and re-entry into the workforce. We have workshops, training programs, resume tools, and more – all at no cost – to help you with your job search effort. We are here to help you become job-ready and develop the skills you need. Virtual WIOA Orientation Watch the virtual WIOA Orientation Video",
         "baselineAt": "2026-12-07T23:40:36Z"
@@ -236,7 +236,7 @@
     },
     "watch-santa-cruz": {
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-11T00:58:15Z",
+      "lastSuccessAt": "2026-12-11T05:58:12Z",
       "organizer": "Workforce Santa Cruz County",
       "county": "Santa Cruz County",
       "adapter": "watch",
@@ -246,14 +246,14 @@
         "67924",
         "32838399"
       ],
-      "lastAttemptAt": "2026-12-11T00:58:15Z",
+      "lastAttemptAt": "2026-12-11T05:58:12Z",
       "backsListings": [
         "santa-cruz-on-demand"
       ],
       "watch": {
         "hash": "541642f575c04105",
         "excerpt": "(18+) job seekers and employees with access to a wide range of programs to improve skills, discover career pathways, participate in training, and so much more. Workforce Santa Cruz County is ready to help you achieve success! Step 1: WIOA Orientation Watch our informational video, available in English and Spanish, and then select the services below that best meet your needs. Let’s work together to achieve more! Step 2: Register for CalJOBS CalJOBS is California’s online resource to hel",
-        "checkedAt": "2026-12-11T00:58:15Z",
+        "checkedAt": "2026-12-11T05:58:12Z",
         "baselineHash": "541642f575c04105",
         "baselineExcerpt": "(18+) job seekers and employees with access to a wide range of programs to improve skills, discover career pathways, participate in training, and so much more. Workforce Santa Cruz County is ready to help you achieve success! Step 1: WIOA Orientation Watch our informational video, available in English and Spanish, and then select the services below that best meet your needs. Let’s work together to achieve more! Step 2: Register for CalJOBS CalJOBS is California’s online resource to hel",
         "baselineAt": "2026-12-07T23:40:36Z"
@@ -264,20 +264,20 @@
     },
     "watch-san-pablo": {
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-11T00:58:15Z",
+      "lastSuccessAt": "2026-12-11T05:58:12Z",
       "organizer": "San Pablo Economic Development Corporation",
       "county": "Contra Costa County",
       "adapter": "watch",
       "url": "https://www.eastbayworks.com/locations/",
       "centerIds": [],
-      "lastAttemptAt": "2026-12-11T00:58:15Z",
+      "lastAttemptAt": "2026-12-11T05:58:12Z",
       "backsListings": [
         "san-pablo-online"
       ],
       "watch": {
         "hash": "01d23615a390bae2",
         "excerpt": "County Concord AJCC - Rubicon Virtual/In-Person/Remote Services Available 4071 Port Chicago Hwy #250 Concord, CA 94520 Hours: M–F, 8:30 am – 5:00 pm Phone: ( 925) 671-4500 Email: hopet@rubiconprogragrams.org or monicag@rubiconprograms.org WIOA Orientations: Every 2nd week, 10:00 am to 11:00 am. Registration here or by emailing: concordajcc@rubiconprograms.org San Pablo Economic Development Corporation Virtual/In-Person Services Available 1000 Gateway Ave San Pablo, CA 94806 Hours: M-F, 8:30 am – 5:00 pm Phone: (510) 215-3209 Email: owenh@sanpabloedc.org WIOA Orientation: Tuesdays, 10:00 a.m. via Zoom -or- (669) 900-9128, meeting ID 881 9069 5708 -or- on-demand Opportunity Junction Virtual/In-Person/Remote Services Available 3102 Delta Fair Blvd Antioch, CA 94509 Hours: M-F, 8:30 am – 5:00 pm Phone: (925)",
-        "checkedAt": "2026-12-11T00:58:15Z",
+        "checkedAt": "2026-12-11T05:58:12Z",
         "baselineHash": "16f1265ef65658bb",
         "baselineExcerpt": "t County Concord AJCC - Rubicon Virtual/In-Person/Remote Services Available 4071 Port Chicago Hwy #250 Concord, CA 94520 Hours: M–F, 8:30 am – 5:00 pm Phone: ( 925) 671-4500 Email: leroyg@rubiconprograms.org or marissas@rubiconprograms.org WIOA Orientations: Every 2nd week, 10:00 am to 11:00 am. Registration here or by emailing: concordajcc@rubiconprograms.org Typing Test Inquiries: (925) 671-4500 marissas@rubiconprograms.org San Pablo Economic Development Corporation Virtual/In-Person Services Available 1000 Gateway Ave San Pablo, CA 94806 Hours: M-F, 8:30 am – 5:00 pm Phone: (510) 215-3209 Email: owenh@sanpabloedc.org WIOA Orientation: Tuesdays, 10:00 a.m. via Zoom -or- (669) 900-9128, meeting ID 881 9069 5708 -or- on-demand Opportunity Junction Virtual/In-Person/Remote Services Available 3102 Delta Fair Blvd Antioch, CA 94509 Hours: M-F, 8:30 am – 5:00 pm Phone: (925)",
         "baselineAt": "2026-12-07T23:40:36Z",
@@ -289,20 +289,20 @@
     },
     "watch-compton-youthbuild": {
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-11T00:58:15Z",
+      "lastSuccessAt": "2026-12-11T05:58:12Z",
       "organizer": "Entre Nous Empower (Compton YouthBuild)",
       "county": "Los Angeles County",
       "adapter": "watch",
       "url": "https://www.entrenousempower.org/apply/",
       "centerIds": [],
-      "lastAttemptAt": "2026-12-11T00:58:15Z",
+      "lastAttemptAt": "2026-12-11T05:58:12Z",
       "backsListings": [
         "compton-info"
       ],
       "watch": {
         "hash": "127e28e0627f7b32",
         "excerpt": "d a supportive community await you. STEP 1: Submit an Interest Form Obtain your High School Diploma Start Form Train for a career in Hospitality & Culinary Arts Start Form Start a career in Construction Start Form STEP 2 Attend a Mandatory Information Session In our Information Session, you can learn about our training programs, resources available, and ask questions. Attending one Information Session is required to begin the application process. Our Information Sessions are held Tuesdays from 4:00 PM to 5:00 PM at our office, located at 1108 N Oleander Avenue, Compton, CA 90222. Reserve your spot today by texting (310) 847-0854 or calling (310) 631-2000 . Questions? Contact us at (310) 631-2000. Are you",
-        "checkedAt": "2026-12-11T00:58:15Z",
+        "checkedAt": "2026-12-11T05:58:12Z",
         "baselineHash": "127e28e0627f7b32",
         "baselineExcerpt": "d a supportive community await you. STEP 1: Submit an Interest Form Obtain your High School Diploma Start Form Train for a career in Hospitality & Culinary Arts Start Form Start a career in Construction Start Form STEP 2 Attend a Mandatory Information Session In our Information Session, you can learn about our training programs, resources available, and ask questions. Attending one Information Session is required to begin the application process. Our Information Sessions are held Tuesdays from 4:00 PM to 5:00 PM at our office, located at 1108 N Oleander Avenue, Compton, CA 90222. Reserve your spot today by texting (310) 847-0854 or calling (310) 631-2000 . Questions? Contact us at (310) 631-2000. Are you",
         "baselineAt": "2026-12-07T23:40:36Z"
@@ -313,7 +313,7 @@
     },
     "watch-solano-fairfield": {
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-11T00:58:15Z",
+      "lastSuccessAt": "2026-12-11T05:58:12Z",
       "organizer": "Workforce Development Board of Solano County",
       "county": "Solano County",
       "adapter": "watch",
@@ -321,14 +321,14 @@
       "centerIds": [
         "75724"
       ],
-      "lastAttemptAt": "2026-12-11T00:58:15Z",
+      "lastAttemptAt": "2026-12-11T05:58:12Z",
       "backsListings": [
         "fairfield-meet-*"
       ],
       "watch": {
         "hash": "01c69bc1d3923135",
         "excerpt": "Meet & Greet – Fairfield | WDBSC - solanoemployment.org Community Outreach Recurring event Meet & Greet – Fairfield Wednesday, December 16, 2026 1:00 pm – 3:00 pm WDB Fairfield Career Center ← All events About this event Join us for MEET & GREET! Whether you are looking for a job, career change, or skill development, we can help! Learn how WDB can help you get back to work including free access to job search tools, access to basic services and enrolled services. Walk-ins are welco",
-        "checkedAt": "2026-12-11T00:58:15Z",
+        "checkedAt": "2026-12-11T05:58:12Z",
         "baselineHash": "01c69bc1d3923135",
         "baselineExcerpt": "Meet & Greet – Fairfield | WDBSC - solanoemployment.org Community Outreach Recurring event Meet & Greet – Fairfield Wednesday, December 16, 2026 1:00 pm – 3:00 pm WDB Fairfield Career Center ← All events About this event Join us for MEET & GREET! Whether you are looking for a job, career change, or skill development, we can help! Learn how WDB can help you get back to work including free access to job search tools, access to basic services and enrolled services. Walk-ins are welco",
         "baselineAt": "2026-12-07T23:40:36Z"
@@ -339,7 +339,7 @@
     },
     "watch-west-oakland": {
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-11T00:58:15Z",
+      "lastSuccessAt": "2026-12-11T05:58:12Z",
       "organizer": "West Oakland Job Resource Center",
       "county": "Alameda County",
       "adapter": "watch",
@@ -347,12 +347,12 @@
       "centerIds": [
         "32765942"
       ],
-      "lastAttemptAt": "2026-12-11T00:58:15Z",
+      "lastAttemptAt": "2026-12-11T05:58:12Z",
       "backsListings": [],
       "watch": {
         "hash": "24a83a183d777e7b",
         "excerpt": "Home | West Oakland Job Resource Center top of page WEEKLY ORIENTATIONS WILL NOT BE HELD UNTIL JANUARY 13, 2027. We are committed to connecting skilled workers with local jobs in construction and Transportation Distribution and Logistics sector at the City and Port of Oakland. Home: List Do you need training or a job ? Join us at an orientation. There is one every Tuesday at 9:30 AM. Forty-five minute presentation and 1 hour for individual assessment. MORE ON ORIENTATIONS Do you need skilled employees? We screen and train our associates so that they have the skills required to get the job done. We'll only refer skilled, reliable individuals who you can build lasting working relationships with. HOW WE HELP",
-        "checkedAt": "2026-12-11T00:58:15Z",
+        "checkedAt": "2026-12-11T05:58:12Z",
         "baselineHash": "24a83a183d777e7b",
         "baselineExcerpt": "Home | West Oakland Job Resource Center top of page WEEKLY ORIENTATIONS WILL NOT BE HELD UNTIL JANUARY 13, 2027. We are committed to connecting skilled workers with local jobs in construction and Transportation Distribution and Logistics sector at the City and Port of Oakland. Home: List Do you need training or a job ? Join us at an orientation. There is one every Tuesday at 9:30 AM. Forty-five minute presentation and 1 hour for individual assessment. MORE ON ORIENTATIONS Do you need skilled employees? We screen and train our associates so that they have the skills required to get the job done. We'll only refer skilled, reliable individuals who you can build lasting working relationships with. HOW WE HELP",
         "baselineAt": "2026-12-08T00:57:31Z"
@@ -363,7 +363,7 @@
     },
     "watch-eden-area": {
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-11T00:58:15Z",
+      "lastSuccessAt": "2026-12-11T05:58:12Z",
       "organizer": "Eden Area AJCC",
       "county": "Alameda County",
       "adapter": "watch",
@@ -371,12 +371,12 @@
       "centerIds": [
         "95249"
       ],
-      "lastAttemptAt": "2026-12-11T00:58:15Z",
+      "lastAttemptAt": "2026-12-11T05:58:12Z",
       "backsListings": [],
       "watch": {
         "hash": "5363d1a71686d6f8",
         "excerpt": "anagement, E-mail, and how to navigate through the Internet. Job seekers are encouraged to attend all of the sessions to get the benefit of the workshop, but they can choose any of the sessions based on their needs. Eden Area AJCC and WIOA Orientation The Eden Area AJCC and Workforce Innovation and Opportunity Act (WIOA) program orientation provides a comprehensive overview and specific details of the Eden Area AJCC and WIOA program, including the resources and benefits offered to universal and potential WIOA job seekers. This overview provides the necessary steps job seekers",
-        "checkedAt": "2026-12-11T00:58:15Z",
+        "checkedAt": "2026-12-11T05:58:12Z",
         "baselineHash": "5363d1a71686d6f8",
         "baselineExcerpt": "anagement, E-mail, and how to navigate through the Internet. Job seekers are encouraged to attend all of the sessions to get the benefit of the workshop, but they can choose any of the sessions based on their needs. Eden Area AJCC and WIOA Orientation The Eden Area AJCC and Workforce Innovation and Opportunity Act (WIOA) program orientation provides a comprehensive overview and specific details of the Eden Area AJCC and WIOA program, including the resources and benefits offered to universal and potential WIOA job seekers. This overview provides the necessary steps job seekers",
         "baselineAt": "2026-12-07T23:40:36Z"
@@ -387,18 +387,18 @@
     },
     "watch-south-bay": {
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-11T00:58:15Z",
+      "lastSuccessAt": "2026-12-11T05:58:12Z",
       "organizer": "South Bay Workforce Investment Board",
       "county": "Los Angeles County",
       "adapter": "watch",
       "url": "https://www.sbwib.org/workshops",
       "centerIds": [],
-      "lastAttemptAt": "2026-12-11T00:58:15Z",
+      "lastAttemptAt": "2026-12-11T05:58:12Z",
       "backsListings": [],
       "watch": {
         "hash": "edfe8ed2254abaa7",
         "excerpt": "Workshops top of page One Stop Career Centers Monthly Workshops INGLEWOOD 1-Stop Linked-In Workshop WIOA Info Session (must sign up) Resume & Interview Workshop Typing Assessment EDD Rep. and Veteran Rep. On-site Expungement (must sign up) Youth Job Club (Rm. 301) GARDENA 1-Stop DOR Rep. Onsite Typing Assessment WIA Info Session (must sign up) Veteran Rep. Onsite TORRANCE 1-Stop WIOA Info Session (must sign up) Career Coach Youth Orientation (Mondays 5-6) Resume & Interview Workshop CARSON 1-Stop Typing Assement Job Search and Readiness Workpop provides tools to enable businesses to easily create job listings by filling out require",
-        "checkedAt": "2026-12-11T00:58:15Z",
+        "checkedAt": "2026-12-11T05:58:12Z",
         "baselineHash": "edfe8ed2254abaa7",
         "baselineExcerpt": "Workshops top of page One Stop Career Centers Monthly Workshops INGLEWOOD 1-Stop Linked-In Workshop WIOA Info Session (must sign up) Resume & Interview Workshop Typing Assessment EDD Rep. and Veteran Rep. On-site Expungement (must sign up) Youth Job Club (Rm. 301) GARDENA 1-Stop DOR Rep. Onsite Typing Assessment WIA Info Session (must sign up) Veteran Rep. Onsite TORRANCE 1-Stop WIOA Info Session (must sign up) Career Coach Youth Orientation (Mondays 5-6) Resume & Interview Workshop CARSON 1-Stop Typing Assement Job Search and Readiness Workpop provides tools to enable businesses to easily create job listings by filling out require",
         "baselineAt": "2026-12-07T23:40:36Z"
@@ -409,18 +409,18 @@
     },
     "watch-tri-valley": {
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-11T00:58:15Z",
+      "lastSuccessAt": "2026-12-11T05:58:12Z",
       "organizer": "Tri-Valley Career Center",
       "county": "Alameda County",
       "adapter": "watch",
       "url": "https://www.trivalleycareercenter.org/virtual-workshops/",
       "centerIds": [],
-      "lastAttemptAt": "2026-12-11T00:58:15Z",
+      "lastAttemptAt": "2026-12-11T05:58:12Z",
       "backsListings": [],
       "watch": {
         "hash": "edec639488dc70bb",
         "excerpt": "y clicking “ Sign Up “ in the top right hand corner. New users, select “ I do not have a key tag “ . Once you create an account, you will be in our system and can easily register for all workshops! Workshop Name Date Time Registration Link Orientation Tue, Dec 1 3:00PM Register Here Ace the Interview Wed, Dec 2 3:00PM Register Here Computer Basics Drop-In Mon, Dec 7 10:30AM Drop-In Job Club Mon, Dec 7 1:00PM Register Here Wellness Workshop Mon, Dec 7 2:30PM Register Here Dynamic Resumes … Thu, Dec 10 3:00PM Drop-In Job Club Mon, Dec 14 1:00PM Register Here Wellness Workshop Mon, Dec 14 2:30PM Register Here Ace the Interview Tue, Dec 15 12:00PM Register Here Dynamic Resumes and Cover Letters Wed, Dec 16 3:00PM Register Here Orientation Thu, Dec 17 10:30AM Register Here Computer Basics Drop-In Thu, Dec 17 3:00PM Drop-In Computer Basics Drop-In Mon, Dec 21 10:30AM Drop-In A service of the Chabot-Las Positas Community College District and a partner of EastBay Works Page loa",
-        "checkedAt": "2026-12-11T00:58:15Z",
+        "checkedAt": "2026-12-11T05:58:12Z",
         "baselineHash": "edec639488dc70bb",
         "baselineExcerpt": "y clicking “ Sign Up “ in the top right hand corner. New users, select “ I do not have a key tag “ . Once you create an account, you will be in our system and can easily register for all workshops! Workshop Name Date Time Registration Link Orientation Tue, Dec 1 3:00PM Register Here Ace the Interview Wed, Dec 2 3:00PM Register Here Computer Basics Drop-In Mon, Dec 7 10:30AM Drop-In Job Club Mon, Dec 7 1:00PM Register Here Wellness Workshop Mon, Dec 7 2:30PM Register Here Dynamic Resumes … Thu, Dec 10 3:00PM Drop-In Job Club Mon, Dec 14 1:00PM Register Here Wellness Workshop Mon, Dec 14 2:30PM Register Here Ace the Interview Tue, Dec 15 12:00PM Register Here Dynamic Resumes and Cover Letters Wed, Dec 16 3:00PM Register Here Orientation Thu, Dec 17 10:30AM Register Here Computer Basics Drop-In Thu, Dec 17 3:00PM Drop-In Computer Basics Drop-In Mon, Dec 21 10:30AM Drop-In A service of the Chabot-Las Positas Community College District and a partner of EastBay Works Page loa",
         "baselineAt": "2026-12-07T23:40:36Z"
@@ -431,18 +431,18 @@
     },
     "watch-elk-grove": {
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-11T00:58:15Z",
+      "lastSuccessAt": "2026-12-11T05:58:12Z",
       "organizer": "Elk Grove Adult and Community Education Job Center",
       "county": "Sacramento County",
       "adapter": "watch",
       "url": "https://egace.egusd.net/Job-Center/Job-Center/index.html",
       "centerIds": [],
-      "lastAttemptAt": "2026-12-11T00:58:15Z",
+      "lastAttemptAt": "2026-12-11T05:58:12Z",
       "backsListings": [],
       "watch": {
         "hash": "382a2fc4c9847674",
         "excerpt": "Services Resume development with an Employment Training Specialist Customized job search and application assistance Career pathway development One-on-one case management Partial training scholarships (if meet WIOA eligibility) Attending an orientation is the first step to enrollment Orientations are typically held on the 1st & 3rd Friday each month** **Please check our calendar for dates and times we are closed Click here for more orientation information Community Resources Resources for: Income Assistance Child Care Referrals Utility Housing Food Healthcare Disability Employment and Income Assistance Programs Other Community Resources Employment Resources Career Exploration Jo … resume assistance and interview preparation. Other Youth Services include: leadership skill development, mentoring for academic completion and goals, assistance with transportation cost, and incentives for program completion. Youth Program Orientations Wednesdays at 1 pm Please arrive by 12:45 pm to sign in Click here to find other Youth Program Providers in the Sacramento Area. Refugee Support Services Program Resume development Job search and application assistance Priority access to … onnections to comm",
-        "checkedAt": "2026-12-11T00:58:15Z",
+        "checkedAt": "2026-12-11T05:58:12Z",
         "baselineHash": "382a2fc4c9847674",
         "baselineExcerpt": "Services Resume development with an Employment Training Specialist Customized job search and application assistance Career pathway development One-on-one case management Partial training scholarships (if meet WIOA eligibility) Attending an orientation is the first step to enrollment Orientations are typically held on the 1st & 3rd Friday each month** **Please check our calendar for dates and times we are closed Click here for more orientation information Community Resources Resources for: Income Assistance Child Care Referrals Utility Housing Food Healthcare Disability Employment and Income Assistance Programs Other Community Resources Employment Resources Career Exploration Jo … resume assistance and interview preparation. Other Youth Services include: leadership skill development, mentoring for academic completion and goals, assistance with transportation cost, and incentives for program completion. Youth Program Orientations Wednesdays at 1 pm Please arrive by 12:45 pm to sign in Click here to find other Youth Program Providers in the Sacramento Area. Refugee Support Services Program Resume development Job search and application assistance Priority access to … onnections to comm",
         "baselineAt": "2026-12-07T23:40:36Z"
@@ -453,7 +453,7 @@
     }
   },
   "schemaVersion": 1,
-  "lastRunAt": "2026-12-11T00:58:15Z",
+  "lastRunAt": "2026-12-11T05:58:12Z",
   "today": "2026-12-10",
   "summary": {
     "organizerCalendars": 9,
@@ -513,7 +513,7 @@
   ],
   "staffChanges": {
     "feedUrl": "https://script.google.com/macros/s/AKfycbz95iUVLWVz9AM6oG6WPPhg65l6aFLK1qig7KPXrTIWTJVM788kVhmZwcdoSWZG3V_n9Q/exec",
-    "checkedAt": "2026-12-11T01:00:57+00:00",
+    "checkedAt": "2026-12-11T06:00:56+00:00",
     "state": "ok",
     "changes": 1,
     "live": 1,
@@ -575,7 +575,7 @@
     "unverified": []
   },
   "published": {
-    "at": "2026-12-11T01:00:57+00:00",
+    "at": "2026-12-11T06:00:56+00:00",
     "centers": 183,
     "programs": 63,
     "orientations": 78
