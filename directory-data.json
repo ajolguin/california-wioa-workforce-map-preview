@@ -5375,6 +5375,19 @@
       "lng": -122.751082
     },
     {
+      "id": "oc-workforce-solutions-2027-01-16-1000",
+      "sourceId": "oc-workforce-solutions",
+      "name": "Career Services Information Session",
+      "type": "Orientation",
+      "venue": "OC Workforce Solutions",
+      "county": "Orange County",
+      "sourceUrl": "https://www.ocworkforcesolutions.com/event-details/career-services-information-session-2027-01-16-10-00",
+      "when": "10–10:30 a.m. PT",
+      "date": "2027-01-16",
+      "endsAt": "2027-01-16T10:30:00-08:00",
+      "delivery": "Online"
+    },
+    {
       "id": "ebw-oakland-virtual-2027-01-20-1400",
       "sourceId": "ebw-oakland-virtual",
       "name": "Virtual WIOA Orientation",
