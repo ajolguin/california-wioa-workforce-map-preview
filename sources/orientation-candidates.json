@@ -1,4 +1,25 @@
 {
-  "checkedOn": "2026-12-07",
-  "candidates": []
+  "checkedOn": "2026-12-15",
+  "candidates": [
+    {
+      "id": "morenovalleybusiness.com:job-corps-information-session",
+      "site": "morenovalleybusiness.com",
+      "title": "Job Corps Information Session",
+      "url": "https://morenovalleybusiness.com/event/job-corps-information-session-2/",
+      "centerIds": [
+        "32691243"
+      ],
+      "note": "Orientation-titled event in a structured feed; not covered by the registry"
+    },
+    {
+      "id": "morenovalleybusiness.com:solaris-paper-hiring-info-session",
+      "site": "morenovalleybusiness.com",
+      "title": "Solaris Paper Hiring Info Session",
+      "url": "https://morenovalleybusiness.com/event/solaris-paper-hiring-info-session-12/",
+      "centerIds": [
+        "32691243"
+      ],
+      "note": "Orientation-titled event in a structured feed; not covered by the registry"
+    }
+  ]
 }
