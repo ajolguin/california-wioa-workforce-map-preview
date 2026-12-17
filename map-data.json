@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "publishedAt": "2026-12-17T07:29:02+00:00",
+  "publishedAt": "2026-12-17T15:00:18+00:00",
   "centers": [
     {
       "id": "27358",
@@ -4704,19 +4704,6 @@
       "lng": -122.083756
     },
     {
-      "id": "oc-workforce-solutions-2026-12-16-1000",
-      "sourceId": "oc-workforce-solutions",
-      "name": "Career Services Information Session",
-      "type": "Orientation",
-      "venue": "OC Workforce Solutions",
-      "county": "Orange County",
-      "sourceUrl": "https://www.ocworkforcesolutions.com/event-details/career-services-information-session-2026-12-16-10-00",
-      "when": "10–10:30 a.m. PT",
-      "date": "2026-12-16",
-      "endsAt": "2026-12-16T10:30:00-08:00",
-      "delivery": "Online"
-    },
-    {
       "id": "crcd-vernon-central-2026-12-17-1000",
       "sourceId": "crcd-vernon-central",
       "name": "WIOA Orientation",
@@ -5243,6 +5230,24 @@
       "delivery": "Online"
     },
     {
+      "id": "crcd-vernon-central-2027-01-14-1000",
+      "sourceId": "crcd-vernon-central",
+      "name": "WIOA Orientation",
+      "type": "Orientation",
+      "venue": "Vernon-Central/LATTC WorkSource Center",
+      "county": "Los Angeles County",
+      "sourceUrl": "https://coalitionrcd.org/event/workforce-development-for-adults-orientation/2027-01-14/",
+      "when": "10 a.m.–12 p.m. PT",
+      "date": "2027-01-14",
+      "endsAt": "2027-01-14T12:00:00-08:00",
+      "delivery": "In person",
+      "address": "400 W. Washington Blvd., Tom Bradley Center for Student Life",
+      "city": "Los Angeles",
+      "zip": "90015",
+      "lat": 34.033161,
+      "lng": -118.269646
+    },
+    {
       "id": "fwdb-pasadena-2027-01-14-1000",
       "sourceId": "fwdb-pasadena",
       "name": "FWDB Orientation",
@@ -5635,6 +5640,19 @@
       "zip": "95407",
       "lat": 38.424496,
       "lng": -122.751082
+    },
+    {
+      "id": "ebw-oakland-virtual-2027-02-17-1400",
+      "sourceId": "ebw-oakland-virtual",
+      "name": "Virtual WIOA Orientation",
+      "type": "Orientation",
+      "venue": "Oakland Career Center West & Downtown",
+      "county": "Alameda County",
+      "sourceUrl": "https://www.eastbayworks.com/events/opic-wioa-orientation-wednesday-at-2pm-via-zoom/",
+      "when": "2 p.m. PT",
+      "date": "2027-02-17",
+      "endsAt": "2027-02-17T14:00:00-08:00",
+      "delivery": "Online"
     },
     {
       "id": "sonoma-job-link-2027-02-18-1100",
