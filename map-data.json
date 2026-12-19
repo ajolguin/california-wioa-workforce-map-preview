@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "publishedAt": "2026-12-19T06:36:34+00:00",
+  "publishedAt": "2026-12-19T15:00:18+00:00",
   "centers": [
     {
       "id": "27358",
@@ -5335,6 +5335,19 @@
       "zip": "95407",
       "lat": 38.424496,
       "lng": -122.751082
+    },
+    {
+      "id": "oc-workforce-solutions-2027-01-23-1000",
+      "sourceId": "oc-workforce-solutions",
+      "name": "Career Services Information Session",
+      "type": "Orientation",
+      "venue": "OC Workforce Solutions",
+      "county": "Orange County",
+      "sourceUrl": "https://www.ocworkforcesolutions.com/event-details/career-services-information-session-2027-01-23-10-00",
+      "when": "10–10:30 a.m. PT",
+      "date": "2027-01-23",
+      "endsAt": "2027-01-23T10:30:00-08:00",
+      "delivery": "Online"
     },
     {
       "id": "antelope-valley-2027-01-25-0900",
