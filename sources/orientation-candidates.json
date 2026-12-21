@@ -1,21 +1,41 @@
 {
-  "checkedOn": "2026-12-15",
+  "checkedOn": "2026-12-21",
   "candidates": [
     {
-      "id": "morenovalleybusiness.com:job-corps-information-session",
+      "id": "goldensierra.com:medical-assistant-info-session",
+      "site": "goldensierra.com",
+      "title": "Medical Assistant Info Session",
+      "url": "https://goldensierra.com/event/medical-assistant-info-session",
+      "centerIds": [
+        "14199"
+      ],
+      "note": "Orientation-titled event in a structured feed; not covered by the registry"
+    },
+    {
+      "id": "morenovalleybusiness.com:grow-with-google-career-scholarship-information-session",
       "site": "morenovalleybusiness.com",
-      "title": "Job Corps Information Session",
-      "url": "https://morenovalleybusiness.com/event/job-corps-information-session-2/",
+      "title": "Grow with Google Career Scholarship Information Session",
+      "url": "https://morenovalleybusiness.com/event/grow-with-google-career-scholarship-information-session-6/",
       "centerIds": [
         "32691243"
       ],
       "note": "Orientation-titled event in a structured feed; not covered by the registry"
     },
     {
-      "id": "morenovalleybusiness.com:solaris-paper-hiring-info-session",
+      "id": "morenovalleybusiness.com:ihss-hiring-info-session",
       "site": "morenovalleybusiness.com",
-      "title": "Solaris Paper Hiring Info Session",
-      "url": "https://morenovalleybusiness.com/event/solaris-paper-hiring-info-session-12/",
+      "title": "IHSS Hiring Info Session",
+      "url": "https://morenovalleybusiness.com/event/ihss-hiring-info-session-21/",
+      "centerIds": [
+        "32691243"
+      ],
+      "note": "Orientation-titled event in a structured feed; not covered by the registry"
+    },
+    {
+      "id": "morenovalleybusiness.com:job-corps-information-session",
+      "site": "morenovalleybusiness.com",
+      "title": "Job Corps Information Session",
+      "url": "https://morenovalleybusiness.com/event/job-corps-information-session-2/",
       "centerIds": [
         "32691243"
       ],
