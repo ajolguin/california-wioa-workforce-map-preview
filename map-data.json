@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "publishedAt": "2026-12-22T07:41:48+00:00",
+  "publishedAt": "2026-12-22T14:59:45+00:00",
   "centers": [
     {
       "id": "27358",
@@ -4704,40 +4704,6 @@
       "lng": -122.083756
     },
     {
-      "id": "antelope-valley-2026-12-21-0900",
-      "sourceId": "antelope-valley",
-      "name": "WIOA Orientation",
-      "type": "Orientation",
-      "venue": "Antelope Valley AJCC",
-      "county": "Los Angeles County",
-      "sourceUrl": "https://avworklocal.com/event/wioa-orientation-2026-12-21/",
-      "when": "9 a.m. and 2 p.m. PT",
-      "date": "2026-12-21",
-      "endsAt": "2026-12-21T14:00:00-08:00",
-      "delivery": "In person",
-      "address": "1420 W. Avenue I",
-      "city": "Lancaster",
-      "zip": "93534",
-      "lat": 34.703937,
-      "lng": -118.15556
-    },
-    {
-      "id": "fwdb-pasadena-2026-12-21-1000",
-      "sourceId": "fwdb-pasadena",
-      "name": "FWDB Orientation",
-      "type": "Orientation",
-      "venue": "Foothill Employment and Training Connection",
-      "county": "Los Angeles County",
-      "sourceUrl": "https://fwdbworks.org/wp/event/fwdb-orientation-160/",
-      "when": "10–11 a.m. PT",
-      "date": "2026-12-21",
-      "endsAt": "2026-12-21T11:00:00-08:00",
-      "delivery": "In person",
-      "address": "1207 E. Green St.",
-      "city": "Pasadena",
-      "zip": "91106"
-    },
-    {
       "id": "crcd-vernon-central-2026-12-22-1000",
       "sourceId": "crcd-vernon-central",
       "name": "WIOA Orientation",
@@ -5244,6 +5210,24 @@
       "date": "2027-01-16",
       "endsAt": "2027-01-16T10:30:00-08:00",
       "delivery": "Online"
+    },
+    {
+      "id": "crcd-vernon-central-2027-01-19-1000",
+      "sourceId": "crcd-vernon-central",
+      "name": "WIOA Orientation",
+      "type": "Orientation",
+      "venue": "Vernon-Central/LATTC WorkSource Center",
+      "county": "Los Angeles County",
+      "sourceUrl": "https://coalitionrcd.org/event/workforce-development-for-adults-orientation/2027-01-19/",
+      "when": "10 a.m.–12 p.m. PT",
+      "date": "2027-01-19",
+      "endsAt": "2027-01-19T12:00:00-08:00",
+      "delivery": "In person",
+      "address": "400 W. Washington Blvd., Tom Bradley Center for Student Life",
+      "city": "Los Angeles",
+      "zip": "90015",
+      "lat": 34.033161,
+      "lng": -118.269646
     },
     {
       "id": "ebw-oakland-virtual-2027-01-20-1400",
